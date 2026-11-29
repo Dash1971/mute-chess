@@ -11,8 +11,8 @@ Native [PR #14](https://github.com/Dash1971/lila/pull/14) cherry-picks upstream
 untrusted `tag` parameter; relay image upload/delete and notifications operate
 on the fixed image field. This branch builds on the waiting native chart PR #13.
 The Mute companion is stacked on the chart companion PR #414 and targets native
-commit `35bbff6c1cd0345dfde508b072954ba7bcdba500`, tree
-`3266d79b7926eecd368a29d8e44c5a76bc3312e8`.
+commit `32eb48940ef581630c758e1bd94d5c6fc6ca8a63`, tree
+`7b6fb579506c0227d60c619799bbfeadb3efff8d`.
 
 These are release targets, not installation evidence. Before merge, require
 native/companion CI and review. Merge native #13 then #14, update the companion
