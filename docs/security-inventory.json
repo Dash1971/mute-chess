@@ -115,7 +115,7 @@
     "hostOS": {
       "kernel": "7.0.0-44-generic",
       "kernelPackageVersion": "7.0.0-44.44",
-      "python3-jwt": "2.10.1-4ubuntu1.4",
+      "python3-jwt": "2.10.1-4ubuntu1.5",
       "openjdk-21": "21.0.13.1+2-1~26.04.1",
       "securityNotices": [
         "USN-9166-1",

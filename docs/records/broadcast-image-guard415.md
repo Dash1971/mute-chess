@@ -21,3 +21,15 @@ by this PR. Build and deploy the combined verified source through the existing
 procedure. Refresh actual release/security verification and OpenClaw's reviewed
 inventory only after activation; keep the live advisory visible until then.
 No direct destructive exploit test or new public broadcast route is included.
+
+## Release preflight, November 29
+
+The serving release's security check detected that Ubuntu had already upgraded
+`python3-jwt` from `2.10.1-4ubuntu1.4` to `2.10.1-4ubuntu1.5` on November 28.
+The installed package changelog identifies the official security fix for
+CVE-2026-102265 (recursive JWS headers). APT lists the installed/candidate
+version in Ubuntu's security repository and `dpkg -V python3-jwt` is clean.
+The release target records that observed version. Refreshing the serving
+inventory/verification and one preflight retry require the owner's bounded
+approval; no package install, service restart or acceptance-rule change is
+proposed. Games remain open pending that correction.
