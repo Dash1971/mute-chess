@@ -188,13 +188,15 @@ Current-position move colors follow Maia's complete legal-move evaluation and
 ranked palettes. Cards and Moves by Rating share the same colors; opening Others
 only expands the list. Move-hover details show Maia probability, White-perspective
 Stockfish evaluation, mover win rate and evaluation loss. These estimates remain
-separate from whole-game classifications. See the [source audit](maia-rating-chart.md).
+separate from whole-game classifications. See the [Moves by Rating guide](maia-rating-chart.md)
+for candidate selection, labels, percentages and interactions.
 
 ## Maia Lab and position descriptions
 
 Open **Maia Lab** beside **Moves by Rating** on the analysis board, in post-game
-analysis, or once a puzzle has entered review. Compare six or eight candidate moves,
-view rating curves from 600 to 2600, or use **Move map** to compare how likely a
+analysis, or once a puzzle has entered review. Lab opens in **Automatic**; optional
+**6 moves** and **8 moves** views include additional strong answers and likely
+choices. View rating curves from 600 to 2600, or use **Move map** to compare how likely a
 move is with how strong Stockfish considers it. The Lab slider changes only its
 viewing rating; it does not change your saved analysis settings.
 

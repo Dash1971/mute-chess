@@ -81,9 +81,9 @@ If an earlier deployment missed this step, first verify the active commit agains
 
 ## Current evidence and open findings
 
-- **Latest evidence:** the [November 26 verified deployment](records/release-2026-11-26.md)
-  records the serving identities, deployed lobby/Racer/SRI guards and matching
-  security verification. Later releases still require their own verification.
+- **Latest evidence:** the [November 29 verified deployment](records/release-2026-11-29.md)
+  records the serving identities, broadcast image field guard, retained
+  lobby/Racer/SRI guards and matching security verification. Later releases still require their own verification.
 - **Open finding:** the [reviewed inventory](security-inventory.json) still lists
   deepmerge 4.3.1 (GHSA-gcqx-w48m-w2h4) as affected, with no fixed release in that
   review. It is used through shepherd.js tours. Inspected merge options are

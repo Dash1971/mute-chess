@@ -17,6 +17,13 @@ authorize new runs or override the current [site manual](../site-manual.md).
 
 ## Guide history and verification records
 
+- [Verified chart and broadcast-guard deployment, November 29](release-2026-11-29.md)
+- [Verified stacked deployment, November 26](release-2026-11-26.md)
+- [Chart presentation comparison, November 27](2026-11-27-rating-chart413.md)
+- [Chart styling alignment, November 29](2026-11-29-chart414-alignment.md)
+- [Optional Lab candidate modes, November 29](2026-11-29-lab-candidate-modes.md)
+- [Broadcast image guard source and preflight review](broadcast-image-guard415.md)
+
 - [Original design exploration](design-2026-10-29.md)
 - [Rebrand preparation](mute-chess-rebrand-2026-10-29.md)
 - [Account branding audit snapshot](account-branding-audit-2026-11-24-snapshot.md)

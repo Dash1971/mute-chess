@@ -93,7 +93,8 @@ probabilities and shared board arrows. Click a candidate to explore it in the
 native analysis tree. See [arrow behavior and classification badges](docs/arrow-behavior.md)
 for the overlap rules, retained Lichess tapering and cross-app screenshot comparisons.
 
-**Moves by Rating** shows how a move's likelihood changes from Maia 600 to 2600.
+**[Moves by Rating](docs/maia-rating-chart.md)** shows how a move's likelihood
+changes from Maia 600 to 2600.
 Review a whole game with the familiar Lichess graph, accuracy and mistake-review
 controls. Maia likelihood, [expected score](docs/maia-score-percentage.md) and
 Stockfish evaluation describe different things; a popular human move is not
@@ -113,8 +114,9 @@ Maia Lab builds on [maiachess.com](https://www.maiachess.com/) and its
 [open-source frontend](https://github.com/CSSLab/maia-platform-frontend), including
 adapted position-description logic and inspiration for the Move map.
 
-Compare six or eight candidate moves and slide the Maia rating from **600 to
-2600**. **Moves by rating** shows how their popularity changes; **Move map** puts
+Maia Lab opens in **Automatic**, with optional **6 moves** and **8 moves** views.
+Slide the Maia rating from **600 to 2600**. **Moves by rating** shows how move
+popularity changes; **Move map** puts
 Maia's likely choices beside Stockfish's assessment of their strength. A short
 position description points out strong continuations and tempting mistakes.
 
