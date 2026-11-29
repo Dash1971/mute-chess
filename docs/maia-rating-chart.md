@@ -14,19 +14,44 @@ GPL-3.0, revision `325b85c3b6427f2e8e691e1dcf4ab9d4dbf94ec3`.
 | [useEngineAnalysis.ts](https://github.com/CSSLab/maia-platform-frontend/blob/325b85c3b6427f2e8e691e1dcf4ab9d4dbf94ec3/src/hooks/useAnalysisController/useEngineAnalysis.ts) | Matched self/opponent rating sweep |
 | [utils.ts](https://github.com/CSSLab/maia-platform-frontend/blob/325b85c3b6427f2e8e691e1dcf4ab9d4dbf94ec3/src/hooks/useAnalysisController/utils.ts) and [constants/analysis.ts](https://github.com/CSSLab/maia-platform-frontend/blob/325b85c3b6427f2e8e691e1dcf4ab9d4dbf94ec3/src/constants/analysis.ts) | Stockfish win-rate-loss quality boundaries and exact palettes |
 
+## November presentation update (unreleased)
+
+The draft for [#413](https://github.com/Dash1971/mute-chess/issues/413) follows
+Maia's November chart presentation at
+[`50083f295d7043b54eeaa2f53f459b1c5aee9937`](https://github.com/CSSLab/maia-platform-frontend/tree/50083f295d7043b54eeaa2f53f459b1c5aee9937).
+This section describes the unmerged candidate source, not the public release. The earlier
+reference above still supplies the unchanged quality/search behavior.
+
+| November source | Adapted behavior |
+| --- | --- |
+| [useMoveRecommendations.ts](https://github.com/CSSLab/maia-platform-frontend/blob/50083f295d7043b54eeaa2f53f459b1c5aee9937/src/hooks/useAnalysisController/useMoveRecommendations.ts) | At most six natural compact-chart candidates |
+| [MovesByRatingArea.tsx](https://github.com/CSSLab/maia-platform-frontend/blob/50083f295d7043b54eeaa2f53f459b1c5aee9937/src/components/Analysis/MovesByRatingArea.tsx) | Lighter nested curves, selected-rating shares and emphasis |
+| [movesByRatingLayout.ts](https://github.com/CSSLab/maia-platform-frontend/blob/50083f295d7043b54eeaa2f53f459b1c5aee9937/src/components/Analysis/movesByRatingLayout.ts) | Standard axis tops, endpoint/strong interior-peak labels and collision avoidance |
+
 ## Selection and probabilities
 
-Take the selected rating’s top three Maia moves, then Stockfish’s actual top
-three roots, then the top Maia move at every sampled rating (600 through 2600 in
-100-point steps). Deduplicate by UCI in that order. There is no three/four-move
-cap or aggregate popularity ranking: four is the outcome in the reference
-screenshot, not a rule.
+In the compact chart, retain Stockfish's best evaluated move and Maia's
+highest-peak-probability move. Add other moves whose peak across the full rating
+sweep reaches 15%, ordered by peak probability, up to six total. When there is
+room and no selected blunder, add the most likely Stockfish-classified blunder
+whose peak reaches 5%. Deduplicate by UCI. Changing the selected rating does not
+change this compact candidate set. An uncommon engine-best answer is retained
+even when its model probability is very small.
+
+This deliberately shows fewer moves than the previous uncapped union. The
+[Maia Lab](maia-lab.md) chart, table and Move map default to the same Automatic
+set. Optional six/eight views reserve the best three evaluated moves, a known
+native puzzle answer and the most likely blunder peaking at 5% or more, then fill
+by the highest peak probabilities across all ratings. Duplicates count once;
+these optional views do not affect the compact chart or its Automatic selection. Available Stockfish evidence can still change
+which move is best or qualifies as a tempting blunder while analysis completes.
 
 Each sample uses the same rating for self and opponent, independent of advanced
 card opponent settings. Keep the original legal-policy probability; never
-renormalize the plotted subset. The Y domain is 0–60% unless any plotted sample
-exceeds 60%, then 0–100%. Missing/nonfinite samples are gaps. Position changes
-clear old curves immediately; delayed/canceled inference cannot republish them.
+renormalize the plotted subset. The Y domain is the smallest fitting standard
+top: 20%, 40%, 60%, 80% or 100%. Missing/nonfinite samples remain gaps. Position
+changes clear old curves immediately; delayed/canceled inference cannot
+republish them. Model weights, input history and opening-book policy are unchanged.
 
 ## Quality and search evidence
 
@@ -39,8 +64,10 @@ at four. The palettes, in rank order, are:
 - Acceptable: `#ffffcc #ffeda0 #fed976 #feb24c #ec7014`
 - Blunder: `#fcbba1 #fc9272 #fb6a4a #ef3b2c #cb181d`
 
-One move uses the same color in its curve, translucent area, points, legend,
-endpoint and tooltip. Unknown scores stay neutral. These are quick current-
+Curves, translucent areas and points retain the exact quality color. Chart text
+(legend, endpoint/peak names, percentages and hover readout) follows Maia's
+same-hue lightening toward 4.5:1 contrast against the native panel background.
+This changes text brightness, not quality classification. Unknown scores stay neutral. These are quick current-
 position estimates, separate from full-game classifications and raw likelihoods.
 
 Shade ranking uses the complete legal-root pool rather than changing when Others
@@ -78,10 +105,26 @@ shared probability tooltip remains separate, matching Maia's chart interaction.
 
 ## Compact native integration
 
-Keep the existing 190px frame and 149px plot. Every curve and legend item remains
-available; a horizontal legend scroll and collision-adjusted endpoint labels
-handle larger unions. Dense endpoint labels alone are bounded by available
-height. Areas fade from 0.5 to zero opacity as in the reference.
+Keep the existing 190px frame and 149px compact plot. Line widths follow Maia's
+selected-rating probability order: 4, 3, 2.25, 1.75, 1.5 and 1.25 pixels.
+There is no extra top-three or Stockfish-best emphasis. All curves have full
+base opacity, and every wash fades from 0.20 to zero. All washes are drawn behind
+all curves, in Maia's ordering. Hover fades other curves to 0.18 and their washes
+to 0.15. Only the chosen rating has visible dots; other samples retain keyboard
+and pointer targets.
+
+Endpoint names are separated vertically and connected back to their true values.
+A strong interior peak may receive a SAN label. Selected-rating percentage labels
+appear only where they fit without colliding with other labels or curves; the
+shared tooltip retains all selected moves and precise raw probabilities. Hover
+or focus raises the active curve and dims other curves without moving native
+keyed chart elements. Curves retain native exact quality colors; text gets the
+contrast adjustment described above. Chart labels and hover probabilities follow
+Maia's precision: below 0.05% show `<0.1%`, below 9.95% show one decimal (including
+`8.0%`), and otherwise round to a whole percent. Decimal/percent notation follows
+the native locale. Raw probabilities and detailed candidate values are unchanged.
+Long translated axis captions fit the compact plot; all prose uses existing
+native catalog entries.
 
 Hover/focus uses native `ceval.hovering` and `setAutoShapes` without playing or
 altering the tree. Ownership checks preserve a newer engine/explorer hover,
@@ -95,8 +138,9 @@ preview/return action. These interactions are compact/native adaptations.
 ## Verification and maintenance
 
 Run all native UI tests and build/type checks, targeted formatting/typed lint,
-and departure-register checks. Regressions cover uncapped union order, raw
-probabilities, 60/100 boundaries, gaps, tooltip/keyboard behavior, quality shades,
+and departure-register checks. Regressions cover six-move selection, rare engine answers, likely-blunder
+thresholds, shared automatic Lab candidates, contrast/rounding boundaries, raw probabilities, all five axis tops,
+label spacing, gaps, tooltip/keyboard behavior, quality shades,
 complete all-root protocol publication, exact matched inputs, cancellation,
 castling normalization, expansion-independent shading, merged-root ordering,
 mate/Black parity, popup metrics/lifecycle, watchdog recovery and hover ownership. Automated/browser evidence is distinct from human acceptance testing.
@@ -105,6 +149,12 @@ After an upstream merge, compare opt-in all-root screening with native worker ha
 `ceval.hovering` ownership and key propagation. No private Maia API, remote
 inference, new dependency, rules, ratings or classification change is involved.
 
+
+The [November 27 draft comparison](records/2026-11-27-rating-chart413.md) records
+the original real-position renderer screenshots, locale checks and validation limits.
+The [November 29 alignment follow-up](records/2026-11-29-chart414-alignment.md)
+supersedes its initial styling choices. The [optional Lab modes follow-up](records/2026-11-29-lab-candidate-modes.md)
+records the final Automatic-default plus optional six/eight selection.
 
 The [October 31 validation record](records/docs398-maia-rating-chart-history.md#october-31-local-evidence)
 retains the original test counts, source footprint, screenshots and study hold.
