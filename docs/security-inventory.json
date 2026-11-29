@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-11-26",
+  "reviewedAt": "2026-11-29",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
@@ -9,8 +9,8 @@
       "commit": "b071608bc4ce71b31cda36ffa493100e3dc3580f",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "f042367d18dac287dbfde5f9d20a0be088b3a11a",
-        "tree": "6f338e6d31a325cad77171400ce2e9fd0b5ff29c"
+        "commit": "35bbff6c1cd0345dfde508b072954ba7bcdba500",
+        "tree": "3266d79b7926eecd368a29d8e44c5a76bc3312e8"
       },
       "securityBackports": [
         {
@@ -68,6 +68,13 @@
           "file": "ui/lobby/src/lobby.ts",
           "fix": "Validate eight-character native GameId before either lobby request branch; preserve mixed-case IDs and the fixed Mute endpoint.",
           "provenance": "Cherry-picked with -x in native PR #10, with explicit exported RegExp type for isolated declarations. Both real lobby-init regressions pass; require the merged pin, full UI build and deployed bundle hashes before claiming installation."
+        },
+        {
+          "commit": "9e8cc36cd8ca6377ab3bc656176e6091b5362195",
+          "advisory": "GHSA-grr9-822p-jwvx",
+          "file": "app/controllers/RelayTour.scala; conf/routes; modules/relay/src/main/RelayApi.scala; modules/relay/src/main/RelayNotifierAdmin.scala",
+          "fix": "Remove untrusted broadcast image tag selection. Upload/delete and notifier touch only the image field.",
+          "provenance": "Cherry-picked with -x in native fork commit 35bbff6c1cd0345dfde508b072954ba7bcdba500; target only until matching release is deployed and verified."
         }
       ]
     },
@@ -398,6 +405,13 @@
       ],
       "status": "fixed-in-pinned-source",
       "evidence": "Release target applies upstream WS bee9229a6d75f97386a9194bd5ca06eaa508076f. Four regressions exercise the inherited Option bypass, real request parsing, browser/mobile SRIs and real anonymous Auth fallback. Require exact patched source, compiled Auth/Controller/Sri hashes and runtime verification before claiming installation."
+    },
+    {
+      "ids": [
+        "GHSA-grr9-822p-jwvx"
+      ],
+      "status": "fixed-in-pinned-source",
+      "evidence": "Release target native commit 35bbff6c1cd0345dfde508b072954ba7bcdba500 cherry-picks upstream 9e8cc36cd8ca6377ab3bc656176e6091b5362195. RelayTour image route takes no tag; RelayApi image upload/delete updates only the image field. Require matching active native commit/tree, compiled controller/relay classes and current security verification before clearing. Public gateway also denies POST /upload/image/broadcast/:id."
     }
   ],
   "dailyReportRules": [
