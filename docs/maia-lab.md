@@ -20,11 +20,9 @@ separate from Maia3, through the ten supported native catalogs. The
 separate credits on the live page.
 
 1. Pick a position on the analysis board, then open **Maia Lab**.
-2. Use **Show candidates** to choose the view. In the unreleased update,
+2. Use **Show candidates** to choose the view.
    **Automatic** is the default; optional **6 moves** and **8 moves** expand the
    comparison with the strong answers and likely choices described below.
-   The current public release retains its earlier six/eight selector until
-   this update is deployed.
 3. Move the **Maia rating** slider from 600 to 2600 in steps of 100. This changes
    the Lab view without changing your saved Maia ratings. The slider works on
    both tabs; keyboard users can use the arrow keys and Home/End.
@@ -53,10 +51,12 @@ Move map, use the candidate list to select each move. The preview board highligh
 the selected move's source and destination; hover or keyboard focus can also
 preview a move through the analysis board's normal preview behavior.
 
-### November chart presentation (unreleased)
+<a id="november-chart-presentation-unreleased"></a>
 
-The candidate update for [#413](https://github.com/Dash1971/mute-chess/issues/413)
-shares the lighter line/fill rendering, standard 20/40/60/80/100% axes,
+### Chart presentation
+
+The shared chart follows Maia's November presentation with lighter lines and fills,
+standard 20/40/60/80/100% axes,
 collision-aware move names and selected-rating shares described in
 [Moves by Rating](maia-rating-chart.md#november-presentation-update-unreleased).
 It defaults to **Automatic**, the same candidate set as the compact chart.
@@ -67,8 +67,9 @@ fill remaining places by peak probability across the sweep, including further
 blunders. Duplicate moves occupy one place. Positions with fewer available
 candidates show fewer than the chosen limit. Returning to Automatic restores its
 original selection; reopening Lab starts in Automatic again. Raw probabilities
-are unchanged. Crowded share labels are omitted; hover/focus still exposes the values. The slider remains below the chart. This update
-has not been deployed; the live examples below show the earlier rendering.
+are unchanged. Crowded share labels are omitted; hover/focus still exposes the
+values. The slider remains below the chart. The examples below retain their
+capture date and show the earlier rendering.
 
 ## Understand the position description
 
@@ -109,7 +110,7 @@ the existing browser Maia models/Stockfish worker and the same current-position
 evidence. No inference is sent to a server. There is no additional model download
 beyond the model chosen in Engine settings.
 
-In the unreleased November update, the larger chart defaults to the same
+The larger chart defaults to the same
 automatic selection as the compact chart: at most six natural legal moves,
 including the best evaluated root, with a likely blunder when appropriate.
 Six/eight are optional richer views rather than changes to the compact chart.
@@ -200,3 +201,6 @@ presentation review. These are distinct from the dated live examples above.
 - [November 19 presentation correction (#340)](records/docs398-maia-lab-history.md#november-19-presentation-correction-340)
 
 </details>
+
+The [November 29 deployment record](records/release-2026-11-29.md) confirms
+the serving source and verification for this presentation.

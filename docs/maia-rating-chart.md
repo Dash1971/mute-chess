@@ -14,13 +14,13 @@ GPL-3.0, revision `325b85c3b6427f2e8e691e1dcf4ab9d4dbf94ec3`.
 | [useEngineAnalysis.ts](https://github.com/CSSLab/maia-platform-frontend/blob/325b85c3b6427f2e8e691e1dcf4ab9d4dbf94ec3/src/hooks/useAnalysisController/useEngineAnalysis.ts) | Matched self/opponent rating sweep |
 | [utils.ts](https://github.com/CSSLab/maia-platform-frontend/blob/325b85c3b6427f2e8e691e1dcf4ab9d4dbf94ec3/src/hooks/useAnalysisController/utils.ts) and [constants/analysis.ts](https://github.com/CSSLab/maia-platform-frontend/blob/325b85c3b6427f2e8e691e1dcf4ab9d4dbf94ec3/src/constants/analysis.ts) | Stockfish win-rate-loss quality boundaries and exact palettes |
 
-## November presentation update (unreleased)
+<a id="november-presentation-update-unreleased"></a>
 
-The draft for [#413](https://github.com/Dash1971/mute-chess/issues/413) follows
-Maia's November chart presentation at
+## Chart presentation
+
+The chart follows Maia's November presentation at
 [`50083f295d7043b54eeaa2f53f459b1c5aee9937`](https://github.com/CSSLab/maia-platform-frontend/tree/50083f295d7043b54eeaa2f53f459b1c5aee9937).
-This section describes the unmerged candidate source, not the public release. The earlier
-reference above still supplies the unchanged quality/search behavior.
+The earlier reference above supplies the unchanged quality/search behavior.
 
 | November source | Adapted behavior |
 | --- | --- |
@@ -170,3 +170,6 @@ Those dated notes do not place the deployed chart on hold.
 - [October 31 local evidence](records/docs398-maia-rating-chart-history.md#october-31-local-evidence)
 
 </details>
+
+The [November 29 deployment record](records/release-2026-11-29.md) confirms
+the serving source and verification for this presentation.
