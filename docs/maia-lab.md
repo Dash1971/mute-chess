@@ -20,9 +20,11 @@ separate from Maia3, through the ten supported native catalogs. The
 separate credits on the live page.
 
 1. Pick a position on the analysis board, then open **Maia Lab**.
-2. Compare the automatically chosen moves in the chart and candidate list.
-   The draft update below removes **Show candidates**; the public release still
-   has its earlier six/eight selector until that update is deployed.
+2. Use **Show candidates** to choose the view. In the unreleased update,
+   **Automatic** is the default; optional **6 moves** and **8 moves** expand the
+   comparison with the strong answers and likely choices described below.
+   The current public release retains its earlier six/eight selector until
+   this update is deployed.
 3. Move the **Maia rating** slider from 600 to 2600 in steps of 100. This changes
    the Lab view without changing your saved Maia ratings. The slider works on
    both tabs; keyboard users can use the arrow keys and Home/End.
@@ -57,9 +59,15 @@ The candidate update for [#413](https://github.com/Dash1971/mute-chess/issues/41
 shares the lighter line/fill rendering, standard 20/40/60/80/100% axes,
 collision-aware move names and selected-rating shares described in
 [Moves by Rating](maia-rating-chart.md#november-presentation-update-unreleased).
-It removes Lab's six/eight selector and uses the same automatic candidate set as
-the compact chart, retaining the best evaluated move and raw probabilities. Crowded share labels are omitted; hover/focus
-still exposes the exact values. The slider remains below the chart. This update
+It defaults to **Automatic**, the same candidate set as the compact chart.
+Optional **6 moves** and **8 moves** retain the best three available evaluated
+moves and a known native puzzle-solution continuation when available. They also
+reserve the most likely blunder reaching 5% anywhere in the rating sweep, then
+fill remaining places by peak probability across the sweep, including further
+blunders. Duplicate moves occupy one place. Positions with fewer available
+candidates show fewer than the chosen limit. Returning to Automatic restores its
+original selection; reopening Lab starts in Automatic again. Raw probabilities
+are unchanged. Crowded share labels are omitted; hover/focus still exposes the values. The slider remains below the chart. This update
 has not been deployed; the live examples below show the earlier rendering.
 
 ## Understand the position description
@@ -101,10 +109,15 @@ the existing browser Maia models/Stockfish worker and the same current-position
 evidence. No inference is sent to a server. There is no additional model download
 beyond the model chosen in Engine settings.
 
-In the unreleased November update, the larger chart uses the same automatic
-selection as the compact chart: at most six natural legal moves, including the
-best evaluated root, with a likely blunder when appropriate. It does not fill
-unused spaces with arbitrary moves. It samples both
+In the unreleased November update, the larger chart defaults to the same
+automatic selection as the compact chart: at most six natural legal moves,
+including the best evaluated root, with a likely blunder when appropriate.
+Six/eight are optional richer views rather than changes to the compact chart.
+Only the optional views fill additional places using the most probable other
+moves across the rating range. Strong-move reservations use available finite
+engine evidence; the final selection can change while search results arrive.
+A puzzle answer is reserved only when the native reviewed position has a known
+correct continuation, not on unrelated variations or while solving. It samples both
 players at the same rating from 600 through 2600 in steps of 100, preserving raw
 legal policy probabilities; displayed candidates are not renormalized. Missing
 rating samples remain gaps. The slider and chart keyboard interaction select a

@@ -39,9 +39,11 @@ change this compact candidate set. An uncommon engine-best answer is retained
 even when its model probability is very small.
 
 This deliberately shows fewer moves than the previous uncapped union. The
-[Maia Lab](maia-lab.md) chart, table and Move map use the same automatic set,
-without a six/eight selector. Neither view adds arbitrary moves to reach six;
-the actual number can be smaller. Available Stockfish evidence can still change
+[Maia Lab](maia-lab.md) chart, table and Move map default to the same Automatic
+set. Optional six/eight views reserve the best three evaluated moves, a known
+native puzzle answer and the most likely blunder peaking at 5% or more, then fill
+by the highest peak probabilities across all ratings. Duplicates count once;
+these optional views do not affect the compact chart or its Automatic selection. Available Stockfish evidence can still change
 which move is best or qualifies as a tempting blunder while analysis completes.
 
 Each sample uses the same rating for self and opponent, independent of advanced
@@ -151,7 +153,8 @@ inference, new dependency, rules, ratings or classification change is involved.
 The [November 27 draft comparison](records/2026-11-27-rating-chart413.md) records
 the original real-position renderer screenshots, locale checks and validation limits.
 The [November 29 alignment follow-up](records/2026-11-29-chart414-alignment.md)
-supersedes its six/eight selection and emphasis choices.
+supersedes its initial styling choices. The [optional Lab modes follow-up](records/2026-11-29-lab-candidate-modes.md)
+records the final Automatic-default plus optional six/eight selection.
 
 The [October 31 validation record](records/docs398-maia-rating-chart-history.md#october-31-local-evidence)
 retains the original test counts, source footprint, screenshots and study hold.
