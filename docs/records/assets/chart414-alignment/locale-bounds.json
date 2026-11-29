@@ -1,0 +1,142 @@
+[
+  {
+    "locale": "en-US",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34%",
+      "17%"
+    ]
+  },
+  {
+    "locale": "de-DE",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34 %",
+      "17 %"
+    ]
+  },
+  {
+    "locale": "es-ES",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34 %",
+      "17 %"
+    ]
+  },
+  {
+    "locale": "fr-FR",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34 %",
+      "17 %"
+    ]
+  },
+  {
+    "locale": "hi-IN",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34%",
+      "17%"
+    ]
+  },
+  {
+    "locale": "ja-JP",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34%",
+      "17%"
+    ]
+  },
+  {
+    "locale": "ko-KR",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34%",
+      "17%"
+    ]
+  },
+  {
+    "locale": "pt-BR",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34%",
+      "17%"
+    ]
+  },
+  {
+    "locale": "ru-RU",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34 %",
+      "17 %"
+    ]
+  },
+  {
+    "locale": "zh-CN",
+    "colors": [
+      "#fc9272",
+      "#fcbba1",
+      "#4fa564",
+      "#f5665a"
+    ],
+    "inside": true,
+    "percentages": [
+      "34%",
+      "17%"
+    ]
+  }
+]
