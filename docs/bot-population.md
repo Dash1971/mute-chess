@@ -40,7 +40,7 @@ History on uses the current board plus up to seven prior positions; off repeats 
 
 ## Timing
 
-Timing starts from Mobile Maia's lognormal distribution and original-control tiers documented in [bot-timing.md](bot-timing.md). Five style multipliers are applied to that target:
+Timing starts from Mobile Maia's lognormal distribution and Lichess control ranges documented in [bot-timing.md](bot-timing.md). Five style multipliers are applied to that target:
 
 | Style | Multiplier |
 | --- | ---: |
@@ -50,13 +50,12 @@ Timing starts from Mobile Maia's lognormal distribution and original-control tie
 | Slow | 1.30 |
 | Very slow | 1.60 |
 
-Total targets are capped at 3 seconds for 1+0, 4.5 seconds for 2+1 / 3+0 / 3+2, and 9 seconds otherwise. Actual added waiting subtracts elapsed inference/queue time, spends at most 5% of the remaining clock and retains the existing 250 ms reserve. Human timing off adds no artificial wait; it does not remove inference or transport latency. A style remains assigned but inactive while timing is off. Effects on flag rates and strength are not yet calibrated.
+New personality-bearing policies classify the configured clock as initial seconds + 40 × increment seconds. Total targets are capped at 3 seconds below 180 estimated seconds, 4.5 seconds from 180 through 479, and 9 seconds from 480 upward. Actual added waiting subtracts elapsed inference/queue time, spends at most 5% of the remaining clock and retains the existing 250 ms reserve. Human timing off adds no artificial wait; it does not remove inference or transport latency. A style remains assigned but inactive while timing is off. Effects on flag rates and strength are not yet calibrated.
 
-The [unreleased v4 correction](bot-timing.md#lichess-ranges-for-new-policies-draft-not-deployed)
-uses Lichess's initial-seconds + 40 × increment ranges for new snapshots,
-including custom controls. Previously frozen v2/v3 games keep the timing
-described above and remain valid; personalities and move-sampling inputs stay
-unchanged.
+The [v4 timing policy](bot-timing.md#lichess-ranges-for-new-policies) applies
+these ranges to presets and custom controls. Previously frozen v2/v3 games keep
+their [historical tiers](bot-timing.md#historical-v2v3-timing), caps and hashes
+and remain valid; personalities and move-sampling inputs stay unchanged.
 
 Move sampling gets its own fresh per-game seed. Timing randomness and assignment hashes never consume the move sampler's random stream. Each game freezes the model hash, policy version and personality settings. Previously frozen version-2 games still use their original per-game history choice and version-2 timing; adding personality fields does not invalidate them.
 
