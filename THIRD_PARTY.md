@@ -61,8 +61,11 @@ sanitized. See `learning/README.md` and `catalog.json` for reproduction and hash
 
 Mobile Maia's full control-dependent human timing and independent Dart vectors
 are pinned, with GPL-3.0, in [third-party/mobile-maia-timing](third-party/mobile-maia-timing/README.md).
-The adapter port preserves configured-control tiers and counts inference inside
-the total target; its existing low-clock cap on additional waiting remains.
+Frozen v2/v3 policies preserve those configured-control tiers. The draft v4
+range correction follows Mobile Maia Preview #290 at
+`e5049743185516cfc3591891883b9e0b967827ad`, under the same GPL-3.0 license.
+Inference counts inside the total target; the existing low-clock cap on
+additional waiting remains.
 
 Maia candidate quality uses the empirical Stockfish CP/winrate lookup and category
 boundaries from CSSLab/maia-platform-frontend at
