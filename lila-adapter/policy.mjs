@@ -4,7 +4,8 @@ import { AdapterError } from './nostr-auth.mjs';
 import { TIMING_STYLES, validatePersonality } from './personality.mjs';
 
 export const LEGACY_TIMING_VERSION = 'lognormal-mobile-controls-clock-cap-v2';
-export const TIMING_VERSION = 'lognormal-mobile-controls-personality-v3';
+export const PREVIOUS_TIMING_VERSION = 'lognormal-mobile-controls-personality-v3';
+export const TIMING_VERSION = 'lognormal-lichess-controls-personality-v4';
 export const HUMAN_OPPONENT_CONDITIONING = 'human-speed-rating-v1';
 export const AUTOMATIC_POLICY_VERSION = 'public-bot-human-timing-v1';
 
@@ -41,9 +42,9 @@ export function arenaTargetTime(policy, clock, random) {
   return targetTimeForPolicy({ ...arenaProduction(policy), humanTiming: true }, clock, random);
 }
 
-function humanVersionFor(bot, opponentElo) {
+function humanVersionFor(bot, opponentElo, timingVersion = TIMING_VERSION) {
   return 'maia79-lila-v4-' + createHash('sha256').update(JSON.stringify({
-    botVersion: versionFor(bot), conditioning: HUMAN_OPPONENT_CONDITIONING, opponentElo,
+    botVersion: versionFor(bot, timingVersion), conditioning: HUMAN_OPPONENT_CONDITIONING, opponentElo,
   })).digest('hex').slice(0, 16);
 }
 
@@ -64,11 +65,12 @@ function legacyVersionFor(bot) {
   return 'maia79-lila-v2-' + createHash('sha256').update(JSON.stringify({ bot: legacyBot, model: MODEL_SHA256,
     sampler: 'softmax-categorical-numpy-pcg64-inclusive-nucleus-v1', timing: LEGACY_TIMING_VERSION })).digest('hex').slice(0, 16);
 }
-export function versionFor(bot) {
+// The hash includes timing; retain the same schema and exact hashes for old games.
+export function versionFor(bot, timingVersion = TIMING_VERSION) {
   if (!bot.personality) return legacyVersionFor(bot);
   validatePersonality(bot.personality);
   return 'maia79-lila-v3-' + createHash('sha256').update(JSON.stringify({ bot, model: MODEL_SHA256,
-    sampler: 'softmax-categorical-numpy-pcg64-inclusive-nucleus-v1', timing: TIMING_VERSION })).digest('hex').slice(0, 16);
+    sampler: 'softmax-categorical-numpy-pcg64-inclusive-nucleus-v1', timing: timingVersion })).digest('hex').slice(0, 16);
 }
 export function freeze(bot) {
   const personality = bot.personality && validatePersonality(bot.personality);
@@ -88,8 +90,9 @@ export function effectivePolicy(policy, ply, roster) {
   const legacy = bot && policy.version === legacyVersionFor(bot) && policy.timingVersion === LEGACY_TIMING_VERSION;
   const human = bot && policy.opponentConditioning === HUMAN_OPPONENT_CONDITIONING &&
     Number.isInteger(policy.opponentElo) && policy.opponentElo >= 600 && policy.opponentElo <= 2600 &&
-    policy.version === humanVersionFor(bot, policy.opponentElo);
-  const current = bot?.personality && (policy.version === versionFor(bot) || human) && policy.timingVersion === TIMING_VERSION &&
+    policy.version === humanVersionFor(bot, policy.opponentElo, policy.timingVersion);
+  const personalityTiming = policy.timingVersion === TIMING_VERSION || policy.timingVersion === PREVIOUS_TIMING_VERSION;
+  const current = bot?.personality && (policy.version === versionFor(bot, policy.timingVersion) || human) && personalityTiming &&
     policy.history === bot.personality.history && policy.humanTiming === bot.personality.humanTiming &&
     policy.timingStyle === bot.personality.timingStyle;
   const legacyHuman = human && !bot.personality && policy.timingVersion === LEGACY_TIMING_VERSION;
@@ -104,27 +107,43 @@ export function effectivePolicy(policy, ply, roster) {
 }
 
 export function targetTimeForPolicy(policy, clock, random) {
-  if (policy.timingVersion === LEGACY_TIMING_VERSION) return targetTime(clock, random);
-  if (policy.timingVersion !== TIMING_VERSION || typeof policy.humanTiming !== 'boolean' ||
+  if (policy.timingVersion === LEGACY_TIMING_VERSION) return sampleTargetTime(legacyTimingTier(clock), random);
+  const previous = policy.timingVersion === PREVIOUS_TIMING_VERSION;
+  if ((!previous && policy.timingVersion !== TIMING_VERSION) || typeof policy.humanTiming !== 'boolean' ||
       !Object.hasOwn(TIMING_STYLES, policy.timingStyle)) throw new AdapterError(503, 'Timing policy unavailable');
   if (!policy.humanTiming) return 0;
-  const cap = clock?.baseSeconds === 60 && !clock.incrementSeconds ? 3000 :
+  const tier = previous ? legacyTimingTier(clock) : timingTier(clock);
+  // Preserve v3's cap expression as well as its sampler, including partial clocks.
+  let cap = TIMING_CAPS[tier];
+  if (previous) cap = clock?.baseSeconds === 60 && !clock.incrementSeconds ? 3000 :
     ((clock?.baseSeconds === 120 && clock.incrementSeconds === 1) ||
       (clock?.baseSeconds === 180 && [0, 2].includes(clock.incrementSeconds))) ? 4500 : 9000;
-  return Math.min(cap, Math.round(targetTime(clock, random) * TIMING_STYLES[policy.timingStyle]));
+  return Math.min(cap, Math.round(sampleTargetTime(tier, random) * TIMING_STYLES[policy.timingStyle]));
 }
 
-// Port of Mobile Maia sampleHumanMoveTime (preview 8563954429c2...), with a
-// separately versioned cap on added waiting. The human and bot clocks are Lila's.
-export function targetTime({ baseSeconds = null, incrementSeconds = 0 } = {},
+const TIMING_CAPS = [3000, 4500, 9000];
+function timingTier({ baseSeconds = null, incrementSeconds = 0 } = {}) {
+  // Lichess categories use the configured clock, never the remaining time.
+  const estimated = baseSeconds === null ? null : baseSeconds + 40 * incrementSeconds;
+  return estimated !== null && estimated < 180 ? 0 : estimated !== null && estimated < 480 ? 1 : 2;
+}
+function legacyTimingTier({ baseSeconds = null, incrementSeconds = 0 } = {}) {
+  return baseSeconds === 60 && incrementSeconds === 0 ? 0 :
+    ((baseSeconds === 120 && incrementSeconds === 1) ||
+      (baseSeconds === 180 && (incrementSeconds === 0 || incrementSeconds === 2))) ? 1 : 2;
+}
+
+// Mobile Maia's unchanged distribution; v4 follows Preview #290's control ranges.
+export function targetTime(clock, random) {
+  return sampleTargetTime(timingTier(clock), random);
+}
+function sampleTargetTime(tier,
   random = () => randomInt(0x100000000) / 0x100000000) {
   const gaussian = Math.sqrt(-2 * Math.log(Math.max(random(), 0.000001))) * Math.cos(2 * Math.PI * random());
   let seconds = Math.min(4.5, Math.max(0.55, Math.exp(0.50 + gaussian * 0.44)));
   if (random() < 0.06) seconds += 1.5 + random() * 3;
-  if (baseSeconds === 60 && incrementSeconds === 0) seconds = Math.min(seconds / 2, 3);
-  else if ((baseSeconds === 120 && incrementSeconds === 1) ||
-      (baseSeconds === 180 && (incrementSeconds === 0 || incrementSeconds === 2)))
-    seconds = Math.min(seconds * 0.75, 4.5);
+  if (tier === 0) seconds = Math.min(seconds / 2, 3);
+  else if (tier === 1) seconds = Math.min(seconds * 0.75, 4.5);
   return Math.round(seconds * 1000);
 }
 export function addedWait(targetMs, elapsedMs, remainingMs) {
