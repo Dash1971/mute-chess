@@ -10,7 +10,7 @@ the rare pause: 1+0 halves/caps at 3 seconds; 2+1, 3+0 and 3+2 use 75%/4.5 secon
 Other controls retain the original distribution. The input is the configured
 initial time and increment, never the remaining clock. Inference consumes the total
 target; our additional low-clock waiting cap remains separately documented.
-The draft v4 range correction follows Mobile Maia Preview
+The v4 range correction follows Mobile Maia Preview
 [#290](https://github.com/Dash1971/maia-chess-android-preview/pull/290), source
 `e5049743185516cfc3591891883b9e0b967827ad`, under the same GPL-3.0 license.
 It keeps the distribution and replaces exact-preset matching with Lichess's

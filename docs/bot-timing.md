@@ -1,9 +1,12 @@
 # Control-dependent Maia timing
 
-## Lichess ranges for new policies (draft, not deployed)
+<a id="lichess-ranges-for-new-policies-draft-not-deployed"></a>
+
+## Lichess ranges for new policies
 
 [Issue #418](https://github.com/Dash1971/mute-chess/issues/418) corrects the
-exact-preset matching inherited from Mobile Maia. New production snapshots use
+exact-preset matching inherited from Mobile Maia. New personality-bearing
+production snapshots use
 `lognormal-lichess-controls-personality-v4`, following
 [Mobile Maia Preview #290](https://github.com/Dash1971/maia-chess-android-preview/pull/290)
 and [Lichess's categories](https://lichess.org/faq#time-controls):
@@ -30,8 +33,10 @@ rating categories, bot personalities and move-sampling seeds are not changed.
 Previously frozen v2/v3 policies retain their exact version hashes, old
 control tiers, caps and inference inputs. Human-opponent conditioning and
 automatic/Arena/study wrappers accept their original snapshots without rewriting
-them. Only newly frozen production snapshots receive v4. This is an unreleased
-source change, not a claim that the live site already uses these ranges.
+them. Newly frozen personality-bearing production snapshots receive v4. The
+[November 30 verified deployment](records/release-2026-11-30.md) records its
+activation; the [dated validation](records/timing-ranges418.md) retains the
+pre-deployment compatibility and boundary results.
 
 ## Historical v2/v3 timing
 
