@@ -1,5 +1,40 @@
 # Control-dependent Maia timing
 
+## Lichess ranges for new policies (draft, not deployed)
+
+[Issue #418](https://github.com/Dash1971/mute-chess/issues/418) corrects the
+exact-preset matching inherited from Mobile Maia. New production snapshots use
+`lognormal-lichess-controls-personality-v4`, following
+[Mobile Maia Preview #290](https://github.com/Dash1971/maia-chess-android-preview/pull/290)
+and [Lichess's categories](https://lichess.org/faq#time-controls):
+estimated seconds = configured initial seconds + 40 × increment seconds.
+
+| Estimated seconds | Base target, including inference | Final personality cap |
+| --- | --- | --- |
+| Below 180 | Half the base sample, capped at 3 seconds | 3 seconds |
+| 180–479 | 75% of the base sample, capped at 4.5 seconds | 4.5 seconds |
+| 480 or more | Original base sample | 9 seconds |
+
+Thus 1+1, 2+0 and 2+1 use bullet pacing; 2+2, 3+0, 3+2, 5+0,
+5+3 and 7+1 use blitz pacing; 7+2 and 8+0 use the default distribution.
+Rapid and classical share that default distribution. A missing configured clock
+retains the default for historical clockless contracts; no unsupported game
+type or sub-minute starting clock is enabled by this change.
+
+The same category selects the sampler scaling and all five style caps.
+The rare pause is added before scaling, millisecond rounding stays unchanged,
+and timing off consumes no random sample or added wait. Inference/queue elapsed
+time and the low-clock wait limit remain unchanged. Native clocks, increments,
+rating categories, bot personalities and move-sampling seeds are not changed.
+
+Previously frozen v2/v3 policies retain their exact version hashes, old
+control tiers, caps and inference inputs. Human-opponent conditioning and
+automatic/Arena/study wrappers accept their original snapshots without rewriting
+them. Only newly frozen production snapshots receive v4. This is an unreleased
+source change, not a claim that the live site already uses these ranges.
+
+## Historical v2/v3 timing
+
 Version 3 adds fixed per-bot timing on/off and five timing styles on top of these
 control tiers. See [bot-population.md](bot-population.md) for the current settings
 and migration behavior. The version-2 algorithm below remains supported for

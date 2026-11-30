@@ -17,6 +17,8 @@ authorize new runs or override the current [site manual](../site-manual.md).
 
 ## Guide history and verification records
 
+- [Lichess timing ranges and frozen-policy compatibility, November 30](timing-ranges418.md)
+
 - [Verified chart and broadcast-guard deployment, November 29](release-2026-11-29.md)
 - [Verified stacked deployment, November 26](release-2026-11-26.md)
 - [Chart presentation comparison, November 27](2026-11-27-rating-chart413.md)

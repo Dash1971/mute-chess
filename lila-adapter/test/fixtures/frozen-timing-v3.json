@@ -1,0 +1,561 @@
+{
+  "sourceMain": "813edfb827d2ea81d5299e052d42349740a57b1f",
+  "policySha256": "51d9cc3cc0f5694815fc2601a771a9d1da54736f5724e6958e7aaff60d81f4d8",
+  "snapshots": {
+    "direct": {
+      "version": "maia79-lila-v3-6a0fa5836ee42941",
+      "bot": "copper-byte",
+      "name": "Copper Byte",
+      "modelSha256": "3454b03ae78baa64a87b345fdb1a457265d912caec531039b074f07eda0d8010",
+      "encoderRevision": "CSSLab-1e13597c-numpy-history-v1",
+      "selfElo": 800,
+      "opponentElo": 800,
+      "history": false,
+      "historyMixture": "fixed per bot",
+      "profile": "full",
+      "openingFullMoves": 0,
+      "temperature": 1,
+      "topP": 1,
+      "timingVersion": "lognormal-mobile-controls-personality-v3",
+      "humanTiming": true,
+      "timingStyle": "slow",
+      "samplingSeed": "00112233445566778899aabbccddeeff",
+      "rated": false,
+      "calibration": "unvalidated-provisional"
+    },
+    "human": {
+      "version": "maia79-lila-v4-56dd62d1ac7e56da",
+      "bot": "copper-byte",
+      "name": "Copper Byte",
+      "modelSha256": "3454b03ae78baa64a87b345fdb1a457265d912caec531039b074f07eda0d8010",
+      "encoderRevision": "CSSLab-1e13597c-numpy-history-v1",
+      "selfElo": 800,
+      "opponentElo": 1737,
+      "history": false,
+      "historyMixture": "fixed per bot",
+      "profile": "full",
+      "openingFullMoves": 0,
+      "temperature": 1,
+      "topP": 1,
+      "timingVersion": "lognormal-mobile-controls-personality-v3",
+      "humanTiming": true,
+      "timingStyle": "slow",
+      "samplingSeed": "00112233445566778899aabbccddeeff",
+      "rated": false,
+      "calibration": "human-opponent-conditioning-unvalidated",
+      "opponentConditioning": "human-speed-rating-v1"
+    },
+    "automatic": {
+      "version": "public-bot-human-timing-v1",
+      "addedHumanWait": true,
+      "rated": true,
+      "production": {
+        "version": "maia79-lila-v3-6a0fa5836ee42941",
+        "bot": "copper-byte",
+        "name": "Copper Byte",
+        "modelSha256": "3454b03ae78baa64a87b345fdb1a457265d912caec531039b074f07eda0d8010",
+        "encoderRevision": "CSSLab-1e13597c-numpy-history-v1",
+        "selfElo": 800,
+        "opponentElo": 800,
+        "history": false,
+        "historyMixture": "fixed per bot",
+        "profile": "full",
+        "openingFullMoves": 0,
+        "temperature": 1,
+        "topP": 1,
+        "timingVersion": "lognormal-mobile-controls-personality-v3",
+        "humanTiming": true,
+        "timingStyle": "slow",
+        "samplingSeed": "00112233445566778899aabbccddeeff",
+        "rated": true,
+        "calibration": "unvalidated-provisional"
+      }
+    },
+    "arena": {
+      "version": "arena-human-timing-v1",
+      "addedHumanWait": true,
+      "rated": true,
+      "production": {
+        "version": "maia79-lila-v4-56dd62d1ac7e56da",
+        "bot": "copper-byte",
+        "name": "Copper Byte",
+        "modelSha256": "3454b03ae78baa64a87b345fdb1a457265d912caec531039b074f07eda0d8010",
+        "encoderRevision": "CSSLab-1e13597c-numpy-history-v1",
+        "selfElo": 800,
+        "opponentElo": 1737,
+        "history": false,
+        "historyMixture": "fixed per bot",
+        "profile": "full",
+        "openingFullMoves": 0,
+        "temperature": 1,
+        "topP": 1,
+        "timingVersion": "lognormal-mobile-controls-personality-v3",
+        "humanTiming": true,
+        "timingStyle": "slow",
+        "samplingSeed": "00112233445566778899aabbccddeeff",
+        "rated": true,
+        "calibration": "human-opponent-conditioning-unvalidated",
+        "opponentConditioning": "human-speed-rating-v1"
+      }
+    },
+    "study": {
+      "version": "native-no-wait-study-v1",
+      "runId": "compat_418",
+      "addedHumanWait": false,
+      "rated": true,
+      "production": {
+        "version": "maia79-lila-v3-6a0fa5836ee42941",
+        "bot": "copper-byte",
+        "name": "Copper Byte",
+        "modelSha256": "3454b03ae78baa64a87b345fdb1a457265d912caec531039b074f07eda0d8010",
+        "encoderRevision": "CSSLab-1e13597c-numpy-history-v1",
+        "selfElo": 800,
+        "opponentElo": 800,
+        "history": false,
+        "historyMixture": "fixed per bot",
+        "profile": "full",
+        "openingFullMoves": 0,
+        "temperature": 1,
+        "topP": 1,
+        "timingVersion": "lognormal-mobile-controls-personality-v3",
+        "humanTiming": true,
+        "timingStyle": "slow",
+        "samplingSeed": "00112233445566778899aabbccddeeff",
+        "rated": false,
+        "calibration": "unvalidated-provisional"
+      }
+    }
+  },
+  "effective": {
+    "direct": {
+      "selfElo": 800,
+      "opponentElo": 800,
+      "history": false,
+      "temperature": 1,
+      "topP": 1,
+      "seed": "5b834e740c4c8b9d"
+    },
+    "human": {
+      "selfElo": 800,
+      "opponentElo": 1737,
+      "history": false,
+      "temperature": 1,
+      "topP": 1,
+      "seed": "5b834e740c4c8b9d"
+    },
+    "automatic": {
+      "selfElo": 800,
+      "opponentElo": 800,
+      "history": false,
+      "temperature": 1,
+      "topP": 1,
+      "seed": "5b834e740c4c8b9d"
+    },
+    "arena": {
+      "selfElo": 800,
+      "opponentElo": 1737,
+      "history": false,
+      "temperature": 1,
+      "topP": 1,
+      "seed": "5b834e740c4c8b9d"
+    },
+    "study": {
+      "selfElo": 800,
+      "opponentElo": 800,
+      "history": false,
+      "temperature": 1,
+      "topP": 1,
+      "seed": "5b834e740c4c8b9d"
+    }
+  },
+  "timingCases": [
+    {
+      "clock": {
+        "baseSeconds": 60,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 824,
+      "direct": 1071,
+      "human": 1071,
+      "automatic": 1071,
+      "arena": 1071
+    },
+    {
+      "clock": {
+        "baseSeconds": 60,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 3000,
+      "direct": 3000,
+      "human": 3000,
+      "automatic": 3000,
+      "arena": 3000
+    },
+    {
+      "clock": {
+        "baseSeconds": 60,
+        "incrementSeconds": 1
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1649,
+      "direct": 2144,
+      "human": 2144,
+      "automatic": 2144,
+      "arena": 2144
+    },
+    {
+      "clock": {
+        "baseSeconds": 60,
+        "incrementSeconds": 1
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 9000,
+      "direct": 9000,
+      "human": 9000,
+      "automatic": 9000,
+      "arena": 9000
+    },
+    {
+      "clock": {
+        "baseSeconds": 120,
+        "incrementSeconds": 1
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1237,
+      "direct": 1608,
+      "human": 1608,
+      "automatic": 1608,
+      "arena": 1608
+    },
+    {
+      "clock": {
+        "baseSeconds": 120,
+        "incrementSeconds": 1
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 4500,
+      "direct": 4500,
+      "human": 4500,
+      "automatic": 4500,
+      "arena": 4500
+    },
+    {
+      "clock": {
+        "baseSeconds": 180,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1237,
+      "direct": 1608,
+      "human": 1608,
+      "automatic": 1608,
+      "arena": 1608
+    },
+    {
+      "clock": {
+        "baseSeconds": 180,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 4500,
+      "direct": 4500,
+      "human": 4500,
+      "automatic": 4500,
+      "arena": 4500
+    },
+    {
+      "clock": {
+        "baseSeconds": 300,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1649,
+      "direct": 2144,
+      "human": 2144,
+      "automatic": 2144,
+      "arena": 2144
+    },
+    {
+      "clock": {
+        "baseSeconds": 300,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 9000,
+      "direct": 9000,
+      "human": 9000,
+      "automatic": 9000,
+      "arena": 9000
+    },
+    {
+      "clock": {
+        "baseSeconds": 300,
+        "incrementSeconds": 3
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1649,
+      "direct": 2144,
+      "human": 2144,
+      "automatic": 2144,
+      "arena": 2144
+    },
+    {
+      "clock": {
+        "baseSeconds": 300,
+        "incrementSeconds": 3
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 9000,
+      "direct": 9000,
+      "human": 9000,
+      "automatic": 9000,
+      "arena": 9000
+    },
+    {
+      "clock": {
+        "baseSeconds": 420,
+        "incrementSeconds": 1
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1649,
+      "direct": 2144,
+      "human": 2144,
+      "automatic": 2144,
+      "arena": 2144
+    },
+    {
+      "clock": {
+        "baseSeconds": 420,
+        "incrementSeconds": 1
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 9000,
+      "direct": 9000,
+      "human": 9000,
+      "automatic": 9000,
+      "arena": 9000
+    },
+    {
+      "clock": {
+        "baseSeconds": 480,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1649,
+      "direct": 2144,
+      "human": 2144,
+      "automatic": 2144,
+      "arena": 2144
+    },
+    {
+      "clock": {
+        "baseSeconds": 480,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 9000,
+      "direct": 9000,
+      "human": 9000,
+      "automatic": 9000,
+      "arena": 9000
+    },
+    {
+      "clock": {
+        "baseSeconds": 900,
+        "incrementSeconds": 10
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1649,
+      "direct": 2144,
+      "human": 2144,
+      "automatic": 2144,
+      "arena": 2144
+    },
+    {
+      "clock": {
+        "baseSeconds": 900,
+        "incrementSeconds": 10
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 9000,
+      "direct": 9000,
+      "human": 9000,
+      "automatic": 9000,
+      "arena": 9000
+    },
+    {
+      "clock": {
+        "baseSeconds": null,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1649,
+      "direct": 2144,
+      "human": 2144,
+      "automatic": 2144,
+      "arena": 2144
+    },
+    {
+      "clock": {
+        "baseSeconds": null,
+        "incrementSeconds": 0
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 9000,
+      "direct": 9000,
+      "human": 9000,
+      "automatic": 9000,
+      "arena": 9000
+    },
+    {
+      "clock": {
+        "baseSeconds": 180
+      },
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1237,
+      "direct": 1608,
+      "human": 1608,
+      "automatic": 1608,
+      "arena": 1608
+    },
+    {
+      "clock": {
+        "baseSeconds": 180
+      },
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 4500,
+      "direct": 5850,
+      "human": 5850,
+      "automatic": 5850,
+      "arena": 5850
+    },
+    {
+      "clock": {},
+      "draws": [
+        1,
+        0,
+        0.5
+      ],
+      "v2": 1649,
+      "direct": 2144,
+      "human": 2144,
+      "automatic": 2144,
+      "arena": 2144
+    },
+    {
+      "clock": {},
+      "draws": [
+        0,
+        0,
+        0,
+        0.999999999
+      ],
+      "v2": 9000,
+      "direct": 9000,
+      "human": 9000,
+      "automatic": 9000,
+      "arena": 9000
+    }
+  ]
+}
