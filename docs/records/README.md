@@ -17,6 +17,8 @@ authorize new runs or override the current [site manual](../site-manual.md).
 
 ## Guide history and verification records
 
+- [Upstream cleanup #423, December 2](upstream-cleanup423.md) — draft source changes and validation; no deployment.
+
 - [Verified timing-range deployment, November 30](release-2026-11-30.md)
 
 - [Lichess timing ranges and frozen-policy compatibility, November 30](timing-ranges418.md)

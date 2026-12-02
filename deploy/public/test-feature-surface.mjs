@@ -119,6 +119,8 @@ for (const [method, path, action] of [
     'Existing UI route missing from native allowlist: ' + path);
 }
 const reverse = reverseCoverage(routes, policy.routes, new Map([
+  ['GET /insights Insight.home',
+    'Restore the upstream declaration without exposing it. The gateway also recognizes insights as an eight-character game ID; the native feature list intentionally denies Insight.home.'],
   [String.raw`POST /$gameId<\w{8}>/request-analysis Analyse.requestAnalysis`,
     'The legacy mobile alias is not supported; analysis is also an eight-character game ID match. The broad /analysis gateway family passes that collision, which the native list intentionally closes. The supported /game/:id/request-analysis path is unchanged.'],
 ]));

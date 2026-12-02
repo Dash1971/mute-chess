@@ -6,6 +6,43 @@ Run with games open before maintenance; use matching fresh smoke outputs.
 import re
 
 
+def verify_chat_timeout(source):
+ # The serving release has a test helper; upstream keeps the same guard inline.
+ marker = '    private def publishModerationTimeout(' if '    private def publishModerationTimeout(' in source else '    private def doTimeout('
+ assert marker in source
+ publication = source.split(marker, 1)[1].split('    def delete(', 1)[0]
+ gates = re.findall(r'(?m)^( +)if isMod \|\| isRelayMod then$', publication)
+ assert len(gates) == 1
+ indent = gates[0]
+ expected = '\n'.join([
+  indent + 'if isMod || isRelayMod then',
+  indent + '  Bus.pub:',
+  indent + '    lila.core.mod.ChatTimeout(mod = mod.userId, user = user.id, reason = reason, text = text)',
+  indent + '  if isNew then Bus.pub(lila.core.security.DeletePublicChats(user.id))',
+ ])
+ assert expected in publication
+ assert publication.count('lila.core.security.DeletePublicChats(user.id)') == 1
+ assert publication.count('lila.core.mod.ChatTimeout(') == 1
+
+
+def verify_structured_data(bits, blog, organization, asset, view):
+ if 'def structuredData(tpe: String)' in bits:
+  # Keep the same check usable for the old-release baseline before maintenance.
+  assert 'script(st.tpe := "application/ld+json")(raw(js))' in bits
+  assert '.replace("<", "\\\\u003c")' in bits
+  assert '.ifTrue(false)' in blog
+  assert 'safeJsonValue(json)' in blog or 'untrustedFrag(json)' in blog
+  return []
+ assert 'def structuredDataTrusted(tpe: String)' in bits
+ assert '.structuredDataTrusted("Organization")' in organization
+ assert 'def structuredData(json: JsObject): Frag =' in asset
+ assert 'st.script(tpe := "application/ld+json"):' in asset
+ assert 'raw(lila.common.String.html.safeJsonValue(json).value)' in asset
+ assert 'UblogStructuredData(helpers, netConfig, structuredData)' in view
+ assert 'untrustedFrag(json)' in blog
+ return ['lila/web/ui/AssetFullHelper.class', 'lila/common/String$html$.class', 'views/ublog/ublog$package$.class']
+
+
 def verify_jars(names,role,expected):
  selected=[n for n in names if n.startswith(('io.netty.','com.fasterxml.jackson.','org.jsoup.jsoup-','com.google.guava.guava-','com.sun.mail.jakarta.mail-'))]
  for name in selected:
@@ -150,20 +187,17 @@ def main():
  assert public_health['revision']==release['gitCommit'] and public_health['racerUpgradeRefused'] and public_health['websocketStatus']==101
  assert build['regressionOldBehaviorReproduced']=={'expectedAssertionsFailed':True,'exitCodes':{'CHAT':1,'BLOG':1}}
  chat_source=(root/'lila/modules/chat/src/main/ChatApi.scala').read_text()
- chat_publication=chat_source.split('    private def publishModerationTimeout(',1)[1].split('    def delete(',1)[0]
- assert '      if isMod || isRelayMod then' in chat_publication
- assert '        if isNew then Bus.pub(lila.core.security.DeletePublicChats(user.id))' in chat_publication
- assert '\n      if isNew then' not in chat_publication
+ verify_chat_timeout(chat_source)
  structured_source=(root/'lila/modules/ui/src/main/ui/bits.scala').read_text()
- assert 'script(st.tpe := "application/ld+json")(raw(js))' in structured_source
- assert '.replace("<", "\\\\u003c")' in structured_source
- assert 'def structuredData(tpe: String)(json: JsObject) = raw:' not in structured_source
  blog_source=(root/'lila/modules/ublog/src/main/ui/UblogStructuredData.scala').read_text()
- assert '.ifTrue(false)' in blog_source and 'safeJsonValue(json)' in blog_source
+ upstream_json_classes=verify_structured_data(
+  structured_source,blog_source,(root/'lila/modules/web/src/main/NoSweatStaticContent.scala').read_text(),
+  (root/'lila/modules/web/src/main/helper/AssetFullHelper.scala').read_text(),
+  (root/'lila/app/views/ublog.scala').read_text())
  analysis_source=(root/'lila/modules/analyse/src/main/JsonView.scala').read_text()
  assert 'Json.obj("nodesPerMove" -> e.nodesPerMove, "version" -> e.engineVersion)' in analysis_source
  assert 'fishnetKey' not in analysis_source
- for name in ['lila/chat/ChatApi$userChat$.class','lila/ui/bits$.class','lila/ublog/ui/UblogStructuredData.class','lila/web/NoSweatStaticContent$.class']:
+ for name in ['lila/chat/ChatApi$userChat$.class','lila/ui/bits$.class','lila/ublog/ui/UblogStructuredData.class','lila/web/NoSweatStaticContent$.class',*upstream_json_classes]:
   actual=None
   for jar in (root/'lila/lib').glob('*.jar'):
    with zipfile.ZipFile(jar) as z:

@@ -19,6 +19,54 @@ inventory = json.loads((Path(__file__).resolve().parents[2] / 'docs/security-inv
 
 
 class LiveExpectationsTests(unittest.TestCase):
+    def test_timeout_guard_accepts_serving_helper_and_upstream_inline_form(self):
+        for method, indent in [('publishModerationTimeout', '      '), ('doTimeout', '            ')]:
+            with self.subTest(method=method):
+                source = '\n'.join([
+                    '    private def ' + method + '(',
+                    indent + 'if isMod || isRelayMod then',
+                    indent + '  Bus.pub:',
+                    indent + '    lila.core.mod.ChatTimeout(mod = mod.userId, user = user.id, reason = reason, text = text)',
+                    indent + '  if isNew then Bus.pub(lila.core.security.DeletePublicChats(user.id))',
+                    '    def delete(',
+                ])
+                artifacts.verify_chat_timeout(source)
+                # Reproduce the advisory: deletion moved outside the permission guard.
+                unsafe = source.replace(indent + '  if isNew then', indent + 'if isNew then')
+                with self.assertRaises(AssertionError):
+                    artifacts.verify_chat_timeout(unsafe)
+                with self.assertRaises(AssertionError):
+                    artifacts.verify_chat_timeout(source.replace('if isMod || isRelayMod then', 'if true then'))
+
+    def test_serving_json_guard_still_rejects_unescaped_serialization(self):
+        bits = r'''def structuredData(tpe: String)
+script(st.tpe := "application/ld+json")(raw(js))
+.replace("<", "\\u003c")'''
+        blog = '.ifTrue(false) safeJsonValue(json)'
+        self.assertEqual(artifacts.verify_structured_data(bits, blog, '', '', ''), [])
+        with self.assertRaises(AssertionError):
+            artifacts.verify_structured_data(bits.replace(r'.replace("<", "\\u003c")', ''), blog, '', '', '')
+        with self.assertRaises(AssertionError):
+            artifacts.verify_structured_data(bits, blog.replace('.ifTrue(false)', ''), '', '', '')
+
+    def test_upstream_json_guard_requires_untrusted_writer_and_current_artifact_hashes(self):
+        args = [
+            'def structuredDataTrusted(tpe: String)',
+            'untrustedFrag(json)',
+            '.structuredDataTrusted("Organization")',
+            'def structuredData(json: JsObject): Frag =\nst.script(tpe := "application/ld+json"):\nraw(lila.common.String.html.safeJsonValue(json).value)',
+            'UblogStructuredData(helpers, netConfig, structuredData)',
+        ]
+        self.assertEqual(artifacts.verify_structured_data(*args), [
+            'lila/web/ui/AssetFullHelper.class', 'lila/common/String$html$.class', 'views/ublog/ublog$package$.class',
+        ])
+        for index, replacement in [(1, 'raw(json)'), (3, args[3].replace('safeJsonValue(json)', 'Json.stringify(json)')),
+                                   (4, args[4].replace('structuredData)', 'structuredDataTrusted)'))]:
+            with self.subTest(index=index), self.assertRaises(AssertionError):
+                bad = list(args)
+                bad[index] = replacement
+                artifacts.verify_structured_data(*bad)
+
     def test_reviewed_jvm_upgrade_accepts_new_jars_and_rejects_stale_duplicates(self):
         expected = copy.deepcopy(inventory['runtime']['jvm'])
         upgraded = dict(expected, Netty='4.3.0.Final', Jackson='2.19.0')

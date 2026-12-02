@@ -9,8 +9,8 @@
       "commit": "22180fa12c0a03e872ab33f3aba93df1eede22dc",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "1aad4848cc930d2a071c88fc64dd16f75b661f2e",
-        "tree": "ddb03bb6ecf21c0c41c31b534b70f6f9a7a5b974"
+        "commit": "ce26f4a410b862ad21bd74e85588bd31e6babc90",
+        "tree": "0b31d045c8afed1a3d78893521b7c9afc5da34ef"
       },
       "securityBackports": [
         {
@@ -53,14 +53,14 @@
           "advisory": "GHSA-m2c6-9p38-6473",
           "file": "modules/chat/src/main/ChatApi.scala",
           "fix": "Publish DeletePublicChats only inside the native ChatTimeout/BroadcastTimeout permission gate; ordinary local room moderation remains local.",
-          "provenance": "Cherry-picked with -x for #381; the private publication boundary is extracted only for direct event regression testing. Verify the exact deployed class and matching full build receipt."
+          "provenance": "Included in selected upstream ancestry. Issue #423 restores its inline permission and new-timeout gates exactly, removing the private reflection-test helper. Existing permission tests and companion negative source regressions cover the gates; verify actual deployed classes against the matching real build receipt before claiming installation."
         },
         {
           "commit": "1aa437dc5ae7983aad537cb7ead0c69ce381352b",
           "advisory": "GHSA-gj2c-24vm-2v39",
-          "file": "modules/ui/src/main/ui/bits.scala",
-          "fix": "Escape script tag-openers in native serialized JSON, preserving parseable metadata, and retain disabled Ublog structured data. Keep the Mute organization renderer with the new Frag return type.",
-          "provenance": "Cherry-picked with -x for #381; the Mute StaticContent hook and renderer retain branding. A bounded follow-up retains the helper API and uses native Json.stringify with JSON Unicode escaping for HTML tag-openers; context: upstream safe JSON script rendering 44695041c92372a2a4ec33f153a37e1df48af943. Verify actual compiled classes and JSON round-trip regressions."
+          "file": "modules/web/src/main/helper/AssetFullHelper.scala; modules/common/src/main/String.scala; modules/ublog/src/main/ui/UblogStructuredData.scala; app/views/ublog.scala",
+          "fix": "Use upstream safeJsonValue for untrusted Ublog JSON via the native AssetFullHelper callback. The Mute Organization renderer uses upstream structuredDataTrusted only for constant/server-configured metadata.",
+          "provenance": "Issue #423 removes the duplicate Mute serializer and disabled-Ublog workaround because selected upstream already supplies safe JSON rendering (44695041c92372a2a4ec33f153a37e1df48af943). Direct malicious JSON round-trip and real Mute metadata tests remain. Source target only; require actual serializer/wiring class hashes in a later release receipt."
         },
         {
           "commit": "c45261e09272b6fb78f6884419ecccdf8705ee09",
@@ -79,9 +79,9 @@
         {
           "commit": "089ddcde2ac9d8caac18bc35788dabd08c9c1b2e",
           "advisory": "GHSA-wf7m-9289-27hf",
-          "file": "modules/forum/src/main/ForumAccess.scala; app/controllers/ForumTopic.scala; modules/activity/src/main/ActivityReadApi.scala",
-          "fix": "Upstream requires exact diagnostic topic ownership and checks participants. Mute additionally excludes diagnostic post text from public activity views; gateway denies diagnostic forum routes.",
-          "provenance": "Upstream 089ddcde and follow-up eaaf620 are ancestors of selected upstream; Mute activity-feed guard is fork commit 50653a960c8c6bc60dc72771685109bd3c59c670. Source target only until matching release is deployed and verified."
+          "file": "modules/forum/src/main/ForumAccess.scala; app/controllers/ForumTopic.scala; modules/forum/src/main/ForumPostApi.scala",
+          "fix": "Use upstream diagnostic topic ownership and participant checks, plus its creation-time quiet-category activity suppression. No existing diagnostic category, posts, topics or activity references were found in the 2 December read-only audit; remove the extra Mute activity-read filter. If a diagnostic forum category is ever created, it must use quiet: true; otherwise diagnostic post text can appear in public activity.",
+          "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. Source target only until a matching release is deployed and verified."
         }
       ],
       "targetStatus": "Source integration only; not evidence of deployment. Keep the serving release and its existing verification record authoritative until a separately approved deployment."
@@ -370,14 +370,14 @@
         "GHSA-m2c6-9p38-6473"
       ],
       "status": "fixed-in-pinned-source",
-      "evidence": "Release target cherry-picks fb5dcea873881c84909bd4aceb8d0f516e6f3454 with -x. NoSweatChatTimeoutTest observes the actual production Bus publication for ordinary room owners, ChatTimeout and BroadcastTimeout roles, repeated timeouts and unrelated roles. Only privileged new timeouts emit DeletePublicChats; preserve the audit behavior. Actual deployment and class hashes must be verified before treating this target as installed."
+      "evidence": "The source target uses upstream inline ChatTimeout/BroadcastTimeout permission and new-timeout gates. Issue #423 removes the private publication helper and reflection-only suite; existing PermissionTest and companion negative source regressions retain coverage of the permission boundary. Actual deployment and matching class hashes must be verified before treating this target as installed."
     },
     {
       "ids": [
         "GHSA-gj2c-24vm-2v39"
       ],
       "status": "fixed-in-pinned-source",
-      "evidence": "Release target cherry-picks 1aa437dc5ae7983aad537cb7ead0c69ce381352b with -x, followed by a bounded valid-JSON correction. NoSweatStructuredDataTest parses actual rendered script content: malicious text round-trips unchanged without creating a script element, and ordinary organization metadata remains valid JSON. NoSweatBrandingTest retains Mute identity. Ublog publishing and the supporting streamer challenge endpoint remain blocked. Verify actual deployed classes and matching build evidence before treating this target as installed."
+      "evidence": "The source target restores upstream safeJsonValue, AssetFullHelper and Ublog callback wiring. NoSweatStructuredDataTest round-trips malicious JSON keys and nested values through the actual upstream serializer and checks the real Mute Organization script. NoSweatBrandingTest retains Mute identity. Ublog publishing remains blocked. Verify actual deployed classes and matching build evidence before treating this target as installed."
     },
     {
       "ids": [
@@ -426,7 +426,7 @@
         "GHSA-wf7m-9289-27hf"
       ],
       "status": "fixed-in-unreleased-target",
-      "evidence": "The 2 December source target includes upstream 089ddcde2ac9d8caac18bc35788dabd08c9c1b2e and eaaf6204961450264906e6e7b5b9da04649ebcf3, plus Mute commit 50653a960c8c6bc60dc72771685109bd3c59c670 to exclude diagnostic post text from public activity pages. Existing site remains on its prior release; do not clear until target is deployed and verified."
+      "evidence": "The 2 December source target includes upstream 089ddcde2ac9d8caac18bc35788dabd08c9c1b2e and eaaf6204961450264906e6e7b5b9da04649ebcf3 and native quiet-category activity suppression. Issue #423 removes the duplicate read filter after a read-only audit found no diagnostic category, topics, posts or historical activity references. Existing site remains on its prior release; do not clear until target is deployed and verified."
     }
   ],
   "dailyReportRules": [
