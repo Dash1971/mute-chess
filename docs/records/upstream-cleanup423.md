@@ -19,7 +19,9 @@ No merge, deployment, service change or data mutation is authorized by this reco
   just to test that helper. Preserve Mute's separate native chat integration.
   Existing permission tests and negative verifier regressions remain.
 - Restore upstream activity reading. Upstream suppresses diagnostic activity
-  at creation; the read-only audit found no historical references to migrate.
+  at creation; the read-only audit found no historical references to migrate. If
+  a diagnostic forum category is ever created, it must use `quiet: true`;
+  otherwise diagnostic post text can appear in public activity.
 - Restore upstream's `GET /insights` declaration. Mute's existing native feature
   list still blocks `Insight.home`. The existing route-parity exception list
   documents the eight-character game-ID collision at the gateway; no feature
