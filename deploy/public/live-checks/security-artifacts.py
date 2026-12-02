@@ -40,7 +40,7 @@ def verify_structured_data(bits, blog, organization, asset, view):
  assert 'raw(lila.common.String.html.safeJsonValue(json).value)' in asset
  assert 'UblogStructuredData(helpers, netConfig, structuredData)' in view
  assert 'untrustedFrag(json)' in blog
- return ['lila/web/ui/AssetFullHelper.class', 'lila/common/String$html$.class', 'views/ublog$package$.class']
+ return ['lila/web/ui/AssetFullHelper.class', 'lila/common/String$html$.class', 'views/ublog/ublog$package$.class']
 
 
 def verify_jars(names,role,expected):

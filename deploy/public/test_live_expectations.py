@@ -58,7 +58,7 @@ script(st.tpe := "application/ld+json")(raw(js))
             'UblogStructuredData(helpers, netConfig, structuredData)',
         ]
         self.assertEqual(artifacts.verify_structured_data(*args), [
-            'lila/web/ui/AssetFullHelper.class', 'lila/common/String$html$.class', 'views/ublog$package$.class',
+            'lila/web/ui/AssetFullHelper.class', 'lila/common/String$html$.class', 'views/ublog/ublog$package$.class',
         ])
         for index, replacement in [(1, 'raw(json)'), (3, args[3].replace('safeJsonValue(json)', 'Json.stringify(json)')),
                                    (4, args[4].replace('structuredData)', 'structuredDataTrusted)'))]:
