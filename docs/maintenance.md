@@ -63,7 +63,11 @@ here then moves the pin. Details: [Native source in the Lila fork](native-fork.m
 
 ## Taking in new Lichess code
 
-We aim to merge Lichess into the fork about every two weeks.
+We aim to merge Lichess into the fork about every two weeks, and sooner when a
+relevant advisory or useful upstream fix warrants it. The two-week interval is a
+target, not a wait period; each merge still uses the reviewed fork and companion
+pin procedure below. If a full merge is blocked, an urgent security fix can use
+the documented cherry-pick route.
 
 1. Move the fork's `master` forward to the chosen Lichess commit.
 2. Merge it into `main` in its own pull request. It is never mixed with a
