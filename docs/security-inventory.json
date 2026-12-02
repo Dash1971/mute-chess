@@ -434,13 +434,6 @@
       ],
       "status": "fixed-in-pinned-source",
       "evidence": "The verified 2 December release 9628da7546bcd80d0a85589bc06fb24ded25212c includes native ce26f4a410b862ad21bd74e85588bd31e6babc90, upstream 089ddcde2ac9d8caac18bc35788dabd08c9c1b2e and eaaf6204961450264906e6b5b9da04649ebcf3, and quiet-category activity suppression. The point-in-time audit found no diagnostic category, topics, posts or historical activity references. See docs/records/release-2026-12-02.md. If a diagnostic category is created later, it must remain quiet: true. The new parser pin still requires separate deployment verification."
-    },
-    {
-      "ids": [
-        "GHSA-gxx3-358h-4cgg"
-      ],
-      "status": "reported-public-leak-fixed-in-pinned-source; socket-binding-hardening-open",
-      "evidence": "Upstream 9266b0ebffd980ac82ed7abeef649c2085c282d9 removed sri from Hook.render and is an ancestor of selected upstream 22180fa12c0a03e872ab33f3aba93df1eede22dc. The verified 2 December serving release uses native ce26f4a410b862ad21bd74e85588bd31e6babc90: Hook.render and Seek.render expose no sri, including the publicly allowed /lobby/seeks response. The public gateway denies Board API seek requests. The reported route for obtaining another player\u2019s sri is therefore absent in the reviewed release. The lobby WebSocket is public and lila-ws still accepts client-supplied sri; cached LobbySocket members are keyed by sri. This record does not claim server-side session binding. Re-review immediately if a new public sri exposure or route appears."
     }
   ],
   "dailyReportRules": [
