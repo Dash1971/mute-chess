@@ -9,8 +9,8 @@
       "commit": "22180fa12c0a03e872ab33f3aba93df1eede22dc",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "f8288f3a19ff0e49da8cf9118700b7d4aaab458f",
-        "tree": "df90db83c904f8fbc6709aebdf0a94c313511d40"
+        "commit": "015ba2712d3f82c74941038e18b68a123ef3a206",
+        "tree": "ddb03bb6ecf21c0c41c31b534b70f6f9a7a5b974"
       },
       "securityBackports": [
         {
