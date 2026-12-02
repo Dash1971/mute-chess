@@ -79,7 +79,7 @@
         {
           "commit": "089ddcde2ac9d8caac18bc35788dabd08c9c1b2e",
           "advisory": "GHSA-wf7m-9289-27hf",
-          "file": "modules/forum/src/main/ForumAccess.scala; app/controllers/ForumTopic.scala; modules/activity/src/main/ActivityWriteApi.scala",
+          "file": "modules/forum/src/main/ForumAccess.scala; app/controllers/ForumTopic.scala; modules/forum/src/main/ForumPostApi.scala",
           "fix": "Use upstream diagnostic topic ownership and participant checks, plus its creation-time quiet-category activity suppression. No existing diagnostic category, posts, topics or activity references were found in the 2 December read-only audit; remove the extra Mute activity-read filter.",
           "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. Source target only until a matching release is deployed and verified."
         }
