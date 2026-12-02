@@ -9,7 +9,10 @@ The maintained release targets are [security-inventory.json](security-inventory.
 OpenClaw can read these files using its existing authorized host access as part of its existing daily report. No extra scanner, scheduler or broader access is introduced. Compare advisory affected ranges with the actual runtime versions, upstream pins **and local patches**, and label browser, service-runtime and build/installation-tooling findings separately. Do not report upstream security keyword matches, resolved advisories or CI-only changes as new server vulnerabilities. Do report inventory drift and unresolved applicability rather than guessing.
 
 
-For the unreleased #423 upstream cleanup, see the [source and verifier compatibility record](records/upstream-cleanup423.md), including the additional serializer class hashes required in a future real build receipt. This does not update the serving release or its verification.
+The [December 2 verified deployment](records/release-2026-12-02.md) includes the
+#423 upstream cleanup and its additional serializer class hashes. The
+[source and verifier compatibility record](records/upstream-cleanup423.md)
+retains the original decisions and validation.
 
 ## At each release or private runtime update
 
@@ -83,11 +86,12 @@ If an earlier deployment missed this step, first verify the active commit agains
 
 ## Current evidence and open findings
 
-- **Latest evidence:** the [November 30 verified deployment](records/release-2026-11-30.md)
-  records the serving identities, timing correction, retained broadcast and
-  lobby/Racer/SRI guards and matching security verification. Its collection
-  also records a separate pending rsyslog host security update. Later releases
-  still require their own verification.
+- **Latest evidence:** the [December 2 verified deployment](records/release-2026-12-02.md)
+  records the serving identities, upstream cleanup, installed OS reconciliation,
+  actual artifact verification and fresh classifier acceptance. The scan's
+  dependency matches and upstream advisory candidates remain tracked in
+  [#426](https://github.com/Dash1971/mute-chess/issues/426); verification does not
+  clear them. Later releases still require their own verification.
 - **Open finding:** the [reviewed inventory](security-inventory.json) still lists
   deepmerge 4.3.1 (GHSA-gcqx-w48m-w2h4) as affected, with no fixed release in that
   review. It is used through shepherd.js tours. Inspected merge options are

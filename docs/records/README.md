@@ -17,9 +17,11 @@ authorize new runs or override the current [site manual](../site-manual.md).
 
 ## Guide history and verification records
 
+- [Verified upstream-sync deployment, December 2](release-2026-12-02.md).
+
 - [Installed OS library reconciliation, December 2](os-library-reconciliation-2026-12-02.md).
 
-- [Upstream cleanup #423, December 2](upstream-cleanup423.md) — draft source changes and validation; no deployment.
+- [Upstream cleanup #423, December 2](upstream-cleanup423.md) — source decisions and validation, followed by the verified December 2 deployment.
 
 - [Verified timing-range deployment, November 30](release-2026-11-30.md)
 

@@ -1,9 +1,11 @@
 # Upstream cleanup #423 — 2 December 2026
 
-This is an unreleased source change for
-[#423](https://github.com/Dash1971/mute-chess/issues/423). The native work is
-[draft Lila PR #16](https://github.com/Dash1971/lila/pull/16).
-No merge, deployment, service change or data mutation is authorized by this record.
+This record preserves the source decisions and initial validation for
+[#423](https://github.com/Dash1971/mute-chess/issues/423), implemented by
+[Lila PR #16](https://github.com/Dash1971/lila/pull/16) and Mute PR #424.
+Both were subsequently merged and included in the owner-authorized
+[verified December 2 deployment](release-2026-12-02.md). The original source
+record itself did not authorize operations or data changes.
 
 ## Decisions
 
@@ -71,7 +73,7 @@ The candidate route-parity test passed on the existing Mini Node runtime:
 requests, with only the explicit closed-route exceptions. It used task-owned
 scratch files and made no service/configuration changes.
 
-A future deployment must retain the original build receipts and produce real
+The deployment contract requires retaining original build receipts and real
 current-build evidence, including hashes for these upstream serializer/wiring
 classes in addition to the existing chat, bits, Ublog and Mute branding classes:
 
@@ -88,5 +90,6 @@ never populate receipt booleans without matching checks. No classifier,
 publication path, monitor baseline, scheduler or runtime record changes are
 part of #423.
 
-Native and companion CI results are linked in their draft PRs. Human review is
-still required; no manual browser testing is claimed for this source cleanup.
+Native and companion CI results are linked in their merged PRs. This source
+validation did not claim manual browser testing. The linked deployment record
+separately documents the later owner acceptance and actual production checks.

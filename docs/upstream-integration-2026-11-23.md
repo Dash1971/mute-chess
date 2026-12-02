@@ -1,5 +1,10 @@
 # Lichess integration — 23 November 2026
 
+**Historical integration review:** the candidate/draft statements below describe
+the original November 23 review. Subsequent verified deployments are recorded
+in the [release history](releases.md); this report does not identify today's
+serving revision.
+
 Candidate implementation for [#365](https://github.com/Dash1971/mute-chess/issues/365):
 [native draft PR](https://github.com/Dash1971/lila/pull/1) and
 [Mute companion draft PR](https://github.com/Dash1971/mute-chess/pull/372).

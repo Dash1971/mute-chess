@@ -202,5 +202,6 @@ presentation review. These are distinct from the dated live examples above.
 
 </details>
 
-The [November 29 deployment record](records/release-2026-11-29.md) confirms
-the serving source and verification for this presentation.
+The [November 29 deployment record](records/release-2026-11-29.md) records the
+introduction of this presentation. The [release history](releases.md) identifies
+the subsequently verified serving application.
