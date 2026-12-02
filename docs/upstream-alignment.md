@@ -66,8 +66,10 @@ The register uses complete source paths within the [pinned native fork](https://
 The [23 November 2026 trial report](upstream-merge-2026-11-23.md) records the
 initial fork-based conflict inventory for #365. Those conflicts are now resolved;
 see the [integration report](upstream-integration-2026-11-23.md) for the resolved integration and its dated validation evidence.
+The [2 December integration record](records/upstream-integration-2026-12-02.md)
+tracks the next reviewed source merge and its deployment boundary.
 
-1. Record old/new upstream commits and review intervening changes. Fast-forward the fork's untouched `master` mirror, then **merge** the selected upstream commit into native `main` through a reviewed PR. Never rebase or force-push native history. The owner selected a two-week cadence after the first upstream merge (#365).
+1. Record old/new upstream commits and review intervening changes. Fast-forward the fork's untouched `master` mirror, then **merge** the selected upstream commit into native `main` through a reviewed PR. Never rebase or force-push native history. Aim for a merge about every two weeks after the first upstream merge (#365), or sooner when relevant advisories or useful fixes warrant it; the interval is not a reason to delay a security review.
 2. Resolve conflicts against each departure's documented reason, adopt native equivalents, and remove obsolete hooks. Record the reason when declining an upstream change. Keep new behavior in namespaced files and edits to upstream files small; avoid reformatting or whole-file rewrites. Urgent security backports use `git cherry-pick -x` so their provenance is retained.
    For registered `derivedCopies`, compare their `derivedFrom` source at the new upstream base, port applicable changes, and update `upstreamBlob` in the same PR; the departure check rejects an unreviewed upstream blob change.
 3. Run the fork's `mute.yml` native checks and affected integration checks. Exercise login, pairing, clocks, results/ratings, premoves, analysis, profiles and reconnect behavior as relevant. Preserve licenses and exact source provenance.

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-11-29",
+  "reviewedAt": "2026-12-02",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
       "repository": "https://github.com/lichess-org/lila",
-      "commit": "b071608bc4ce71b31cda36ffa493100e3dc3580f",
+      "commit": "22180fa12c0a03e872ab33f3aba93df1eede22dc",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "32eb48940ef581630c758e1bd94d5c6fc6ca8a63",
-        "tree": "7b6fb579506c0227d60c619799bbfeadb3efff8d"
+        "commit": "1aad4848cc930d2a071c88fc64dd16f75b661f2e",
+        "tree": "ddb03bb6ecf21c0c41c31b534b70f6f9a7a5b974"
       },
       "securityBackports": [
         {
@@ -74,9 +74,17 @@
           "advisory": "GHSA-grr9-822p-jwvx",
           "file": "app/controllers/RelayTour.scala; conf/routes; modules/relay/src/main/RelayApi.scala; modules/relay/src/main/RelayNotifierAdmin.scala",
           "fix": "Remove untrusted broadcast image tag selection. Upload/delete and notifier touch only the image field.",
-          "provenance": "Cherry-picked with -x in native fork commit 35bbff6c1cd0345dfde508b072954ba7bcdba500, retained in integrated target 32eb48940ef581630c758e1bd94d5c6fc6ca8a63; target only until matching release is deployed and verified."
+          "provenance": "Included in selected upstream 22180fa12c0a03e872ab33f3aba93df1eede22dc ancestry; remove the obsolete local broadcast image departure. Source target only until matching release is deployed and verified."
+        },
+        {
+          "commit": "089ddcde2ac9d8caac18bc35788dabd08c9c1b2e",
+          "advisory": "GHSA-wf7m-9289-27hf",
+          "file": "modules/forum/src/main/ForumAccess.scala; app/controllers/ForumTopic.scala; modules/activity/src/main/ActivityReadApi.scala",
+          "fix": "Upstream requires exact diagnostic topic ownership and checks participants. Mute additionally excludes diagnostic post text from public activity views; gateway denies diagnostic forum routes.",
+          "provenance": "Upstream 089ddcde and follow-up eaaf620 are ancestors of selected upstream; Mute activity-feed guard is fork commit 50653a960c8c6bc60dc72771685109bd3c59c670. Source target only until matching release is deployed and verified."
         }
-      ]
+      ],
+      "targetStatus": "Source integration only; not evidence of deployment. Keep the serving release and its existing verification record authoritative until a separately approved deployment."
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",
@@ -217,7 +225,7 @@
     "js-yaml": "4.3.2",
     "source-map-js": "1.2.2",
     "fast-uri": "3.1.9",
-    "minimatch": "11.0.1 (override only >=7 <11.0.1)",
+    "minimatch": "11.0.9 (selected by upstream lock; obsolete 11.0.1 override removed)",
     "pip": "26.2.0",
     "pnpm": "12.9.0",
     "lock": "native pnpm-lock.yaml and pnpm-workspace.yaml",
@@ -411,7 +419,14 @@
         "GHSA-grr9-822p-jwvx"
       ],
       "status": "fixed-in-pinned-source",
-      "evidence": "Release target native commit 32eb48940ef581630c758e1bd94d5c6fc6ca8a63 cherry-picks upstream 9e8cc36cd8ca6377ab3bc656176e6091b5362195. RelayTour image route takes no tag; RelayApi image upload/delete updates only the image field. Require matching active native commit/tree, compiled controller/relay classes and current security verification before clearing. Public gateway also denies POST /upload/image/broadcast/:id."
+      "evidence": "The 2 December source target includes upstream 9e8cc36cd8ca6377ab3bc656176e6091b5362195 in its ancestry. RelayTour image route takes no tag; RelayApi image upload/delete updates only the image field. This target is not deployed evidence; require matching active native commit/tree, compiled classes and current security verification before clearing. Public gateway also denies POST /upload/image/broadcast/:id."
+    },
+    {
+      "ids": [
+        "GHSA-wf7m-9289-27hf"
+      ],
+      "status": "fixed-in-unreleased-target",
+      "evidence": "The 2 December source target includes upstream 089ddcde2ac9d8caac18bc35788dabd08c9c1b2e and eaaf6204961450264906e6e7b5b9da04649ebcf3, plus Mute commit 50653a960c8c6bc60dc72771685109bd3c59c670 to exclude diagnostic post text from public activity pages. Existing site remains on its prior release; do not clear until target is deployed and verified."
     }
   ],
   "dailyReportRules": [
