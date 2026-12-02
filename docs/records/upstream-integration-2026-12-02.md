@@ -4,7 +4,7 @@
 `22180fa12c0a03e872ab33f3aba93df1eede22dc`, advancing the prior base
 `b071608bc4ce71b31cda36ffa493100e3dc3580f` by 375 commits. The native
 fork merges this upstream commit as a second parent. The companion pin names
-native commit `015ba2712d3f82c74941038e18b68a123ef3a206` and tree
+merged native `main` commit `1aad4848cc930d2a071c88fc64dd16f75b661f2e` and tree
 `ddb03bb6ecf21c0c41c31b534b70f6f9a7a5b974`. This is source integration;
 the serving release and its security verification remain authoritative until a
 separately authorized deployment.
