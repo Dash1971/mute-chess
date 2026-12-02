@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-12-02",
+  "reviewedAt": "2026-12-03",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
@@ -9,8 +9,8 @@
       "commit": "22180fa12c0a03e872ab33f3aba93df1eede22dc",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "ce26f4a410b862ad21bd74e85588bd31e6babc90",
-        "tree": "0b31d045c8afed1a3d78893521b7c9afc5da34ef"
+        "commit": "4cf6d0a2cd6006e4746c89cfb3b9d0066029dc72",
+        "tree": "baada99d5c809afded579956fa5d195efcac0474"
       },
       "securityBackports": [
         {
@@ -81,10 +81,10 @@
           "advisory": "GHSA-wf7m-9289-27hf",
           "file": "modules/forum/src/main/ForumAccess.scala; app/controllers/ForumTopic.scala; modules/forum/src/main/ForumPostApi.scala",
           "fix": "Use upstream diagnostic topic ownership and participant checks, plus its creation-time quiet-category activity suppression. No existing diagnostic category, posts, topics or activity references were found in the 2 December read-only audit; remove the extra Mute activity-read filter. If a diagnostic forum category is ever created, it must use quiet: true; otherwise diagnostic post text can appear in public activity.",
-          "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. Source target only until a matching release is deployed and verified."
+          "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained in the 2 December verified release. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. See docs/records/release-2026-12-02.md; reverify this control for each later release."
         }
       ],
-      "targetStatus": "Source integration only; not evidence of deployment. Keep the serving release and its existing verification record authoritative until a separately approved deployment."
+      "targetStatus": "The 2 December native source ce26f4a410b862ad21bd74e85588bd31e6babc90 was deployed and verified. The new 4cf6d0a2cd6006e4746c89cfb3b9d0066029dc72 parser pin is a release target only; verify its actual build and runtime evidence before claiming deployment."
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",
@@ -231,10 +231,17 @@
     "lock": "native pnpm-lock.yaml and pnpm-workspace.yaml",
     "note": "cheerio/jsdom fetch and CSS/YAML/glob processing are build/test paths. pip is installation tooling. Node embedded Undici is a separate component.",
     "fast-xml-parser": {
-      "version": "5.12.0",
-      "advisory": "GHSA-474x-hrwr-fgx4",
-      "status": "fixed-installed-build-dependency; verified release evidence 2026-11-23",
-      "context": "Issue #318 pins bin/package.json and the native frozen lock to fixed version 5.12.0. The active bc226308e6b7c77801dc3d120b5b34872a8fa0c9 release verification records the installed translation-generation build dependency, frozen install and package/manifest/lock hashes. Read-only evidence checked on 2026-11-24; see docs/records/documentation-review-evidence-2026-11-24.md. This is build tooling, not a runtime service. Translation options remain unchanged without stopNodes. Future releases still require actual matching verification; this documentation correction does not refresh host records or suppress advisories."
+      "version": "5.12.1",
+      "advisory": "GHSA-7cfw-w2rf-f3jc",
+      "priorAdvisory": "GHSA-474x-hrwr-fgx4",
+      "status": "fixed-in-unreleased-source-target; serving release remains at 5.12.0",
+      "context": "Issue #426 raises the translation-build parser from 5.12.0 to 5.12.1 for the new validator scanner advisory; the older #318 advisory was already fixed at 5.12.0. The generator uses XMLParser.parse(txt) without validation and reads checked-in XML, not user input. The frozen lock also selects fast-xml-builder 1.3.2. Verify installed package, frozen install and native build receipts at deployment; do not clear the live finding before then."
+    },
+    "ws": {
+      "version": "8.23.0",
+      "advisory": "GHSA-37g9-w4hg-h9qr",
+      "status": "fixed-in-unreleased-source-target; serving test lock remains at 8.22.0",
+      "context": "Issue #426 updates the adapter test-only dependency. The deployed adapter installs with npm ci --omit=dev and has no ws package. Confirm the frozen test install and deployed package absence when this target is released."
     }
   },
   "knownAdvisoryDecisions": [
@@ -425,8 +432,8 @@
       "ids": [
         "GHSA-wf7m-9289-27hf"
       ],
-      "status": "fixed-in-unreleased-target",
-      "evidence": "The 2 December source target includes upstream 089ddcde2ac9d8caac18bc35788dabd08c9c1b2e and eaaf6204961450264906e6e7b5b9da04649ebcf3 and native quiet-category activity suppression. Issue #423 removes the duplicate read filter after a read-only audit found no diagnostic category, topics, posts or historical activity references. Existing site remains on its prior release; do not clear until target is deployed and verified."
+      "status": "fixed-in-pinned-source",
+      "evidence": "The verified 2 December release 9628da7546bcd80d0a85589bc06fb24ded25212c includes native ce26f4a410b862ad21bd74e85588bd31e6babc90, upstream 089ddcde2ac9d8caac18bc35788dabd08c9c1b2e and eaaf6204961450264906e6b5b9da04649ebcf3, and quiet-category activity suppression. The point-in-time audit found no diagnostic category, topics, posts or historical activity references. See docs/records/release-2026-12-02.md. If a diagnostic category is created later, it must remain quiet: true. The new parser pin still requires separate deployment verification."
     }
   ],
   "dailyReportRules": [
