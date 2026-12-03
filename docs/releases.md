@@ -7,6 +7,7 @@ ahead of the site. To identify the serving release, check the site's
 
 | Observed deployment | Mute main | Native fork | Upstream base | Headline and evidence |
 | --- | --- | --- | --- | --- |
+| December 3, 2026 | `c52c007ad71a5afeca071d517363eba299ad5bc7` | `4cf6d0a2cd6006e4746c89cfb3b9d0066029dc72` | `22180fa12c0a03e872ab33f3aba93df1eede22dc` | Translation parser 5.12.1 and test-only adapter WebSocket dependency 8.23.0; [verified deployment record](records/release-2026-12-03.md) |
 | December 2, 2026 | `9628da7546bcd80d0a85589bc06fb24ded25212c` | `ce26f4a410b862ad21bd74e85588bd31e6babc90` | `22180fa12c0a03e872ab33f3aba93df1eede22dc` | Upstream sync, focused #423 cleanup and installed OS inventory reconciliation; [verified deployment record](records/release-2026-12-02.md) |
 | November 30, 2026 | `2a285541a8b47e6a76dba1581d1e1fe15815f1b1` | `32eb48940ef581630c758e1bd94d5c6fc6ca8a63` | `b071608bc4ce71b31cda36ffa493100e3dc3580f` | Lichess timing ranges with frozen-policy compatibility; [verified deployment record](records/release-2026-11-30.md) |
 | November 29, 2026 | `95ed7c9ab634b3b380f86d5ade25559a5a62da36` | `32eb48940ef581630c758e1bd94d5c6fc6ca8a63` | `b071608bc4ce71b31cda36ffa493100e3dc3580f` | Maia chart/Lab selection and broadcast image field guard; [verified deployment record](records/release-2026-11-29.md) |
