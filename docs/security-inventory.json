@@ -9,8 +9,8 @@
       "commit": "22180fa12c0a03e872ab33f3aba93df1eede22dc",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "4cf6d0a2cd6006e4746c89cfb3b9d0066029dc72",
-        "tree": "baada99d5c809afded579956fa5d195efcac0474"
+        "commit": "238309ebd0766a7b716d4fbb7ac87dd7de79c62a",
+        "tree": "c70beb8ffe9d7462474cc134518f2455591e13ae"
       },
       "securityBackports": [
         {
@@ -84,7 +84,7 @@
           "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained in the 2 December verified release. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. See docs/records/release-2026-12-02.md; reverify this control for each later release."
         }
       ],
-      "targetStatus": "The 2 December native source ce26f4a410b862ad21bd74e85588bd31e6babc90 was deployed and verified. The new 4cf6d0a2cd6006e4746c89cfb3b9d0066029dc72 parser pin is a release target only; verify its actual build and runtime evidence before claiming deployment."
+      "targetStatus": "The 3 December native source 4cf6d0a2cd6006e4746c89cfb3b9d0066029dc72 was deployed and verified. The new 238309ebd0766a7b716d4fbb7ac87dd7de79c62a sanitizer pin is a release target only; verify actual build and runtime evidence before claiming deployment."
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",
@@ -208,7 +208,7 @@
   },
   "browser": {
     "dompurify": {
-      "version": "3.4.17",
+      "version": "3.4.18",
       "via": "@toast-ui/editor3.2.2",
       "important": "Toast UI ships bundled DOMPurify2.3.3. Our existing Toast UI patch imports the maintained package instead; a lockfile override alone is insufficient."
     },
@@ -434,6 +434,13 @@
       ],
       "status": "fixed-in-pinned-source",
       "evidence": "The verified 2 December release 9628da7546bcd80d0a85589bc06fb24ded25212c includes native ce26f4a410b862ad21bd74e85588bd31e6babc90, upstream 089ddcde2ac9d8caac18bc35788dabd08c9c1b2e and eaaf6204961450264906e6b5b9da04649ebcf3, and quiet-category activity suppression. The point-in-time audit found no diagnostic category, topics, posts or historical activity references. See docs/records/release-2026-12-02.md. If a diagnostic category is created later, it must remain quiet: true. The new parser pin still requires separate deployment verification."
+    },
+    {
+      "ids": [
+        "GHSA-pvph-fgvp-c6j2"
+      ],
+      "status": "fixed-in-pinned-source",
+      "evidence": "The deployed 3 December native pin and this new source target both keep ForumPostApi.makePost from calling onCreate for anonMod posts; only logAnonPost runs. The timeline event and interested-user fanout described by this advisory therefore do not occur for anonymous moderator posts. Verify the matching native commit/tree and compiled forum class at deployment before clearing."
     }
   ],
   "dailyReportRules": [
