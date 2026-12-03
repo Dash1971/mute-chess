@@ -9,8 +9,10 @@ The maintained release targets are [security-inventory.json](security-inventory.
 OpenClaw can read these files using its existing authorized host access as part of its existing daily report. No extra scanner, scheduler or broader access is introduced. Compare advisory affected ranges with the actual runtime versions, upstream pins **and local patches**, and label browser, service-runtime and build/installation-tooling findings separately. Do not report upstream security keyword matches, resolved advisories or CI-only changes as new server vulnerabilities. Do report inventory drift and unresolved applicability rather than guessing.
 
 
-The [December 2 verified deployment](records/release-2026-12-02.md) includes the
-#423 upstream cleanup and its additional serializer class hashes. The
+The [December 3 verified deployment](records/release-2026-12-03.md) includes
+the translation parser and adapter test dependency updates. The earlier
+[December 2 deployment](records/release-2026-12-02.md) records the #423 upstream
+cleanup and its additional serializer class hashes; its
 [source and verifier compatibility record](records/upstream-cleanup423.md)
 retains the original decisions and validation.
 
@@ -86,12 +88,13 @@ If an earlier deployment missed this step, first verify the active commit agains
 
 ## Current evidence and open findings
 
-- **Latest evidence:** the [December 2 verified deployment](records/release-2026-12-02.md)
-  records the serving identities, upstream cleanup, installed OS reconciliation,
-  actual artifact verification and fresh classifier acceptance. The scan's
-  dependency matches and upstream advisory candidates remain tracked in
-  [#426](https://github.com/Dash1971/mute-chess/issues/426); verification does not
-  clear them. Later releases still require their own verification.
+- **Latest evidence:** the [December 3 verified deployment](records/release-2026-12-03.md)
+  records the serving identities, parser and test dependency updates, actual
+  artifact verification and fresh classifier acceptance. The two dependency
+  matches tracked in [#426](https://github.com/Dash1971/mute-chess/issues/426)
+  no longer recur at the deployed versions; five upstream candidates still
+  require review. The [December 2 record](records/release-2026-12-02.md)
+  preserves the earlier upstream cleanup and OS reconciliation evidence.
 - **Open finding:** the [reviewed inventory](security-inventory.json) still lists
   deepmerge 4.3.1 (GHSA-gcqx-w48m-w2h4) as affected, with no fixed release in that
   review. It is used through shepherd.js tours. Inspected merge options are

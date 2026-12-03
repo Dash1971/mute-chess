@@ -234,14 +234,14 @@
       "version": "5.12.1",
       "advisory": "GHSA-7cfw-w2rf-f3jc",
       "priorAdvisory": "GHSA-474x-hrwr-fgx4",
-      "status": "fixed-in-unreleased-source-target; serving release remains at 5.12.0",
-      "context": "Issue #426 raises the translation-build parser from 5.12.0 to 5.12.1 for the new validator scanner advisory; the older #318 advisory was already fixed at 5.12.0. The generator uses XMLParser.parse(txt) without validation and reads checked-in XML, not user input. The frozen lock also selects fast-xml-builder 1.3.2. Verify installed package, frozen install and native build receipts at deployment; do not clear the live finding before then."
+      "status": "fixed-in-deployed-release; verify matching build and active-release evidence",
+      "context": "Issue #426 raised the translation-build parser from 5.12.0 to 5.12.1 for GHSA-7cfw-w2rf-f3jc. The frozen native lock selects fast-xml-builder 1.3.2. The generator reads checked-in XML without user-supplied validation. The installed package, full native build and active-release security receipt were verified at deployment."
     },
     "ws": {
       "version": "8.23.0",
       "advisory": "GHSA-37g9-w4hg-h9qr",
-      "status": "fixed-in-unreleased-source-target; serving test lock remains at 8.22.0",
-      "context": "Issue #426 updates the adapter test-only dependency. The deployed adapter installs with npm ci --omit=dev and has no ws package. Confirm the frozen test install and deployed package absence when this target is released."
+      "status": "fixed-in-deployed-release; test-only dependency",
+      "context": "Issue #426 raised the adapter test dependency to 8.23.0 for GHSA-37g9-w4hg-h9qr. The frozen test install passed. The deployed adapter uses npm ci --omit=dev and the ws package is absent from its runtime modules."
     }
   },
   "knownAdvisoryDecisions": [
