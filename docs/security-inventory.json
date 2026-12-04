@@ -84,7 +84,7 @@
           "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained in the 2 December verified release. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. See docs/records/release-2026-12-02.md; reverify this control for each later release."
         }
       ],
-      "targetStatus": "The 3 December native source 4cf6d0a2cd6006e4746c89cfb3b9d0066029dc72 was deployed and verified. The new 238309ebd0766a7b716d4fbb7ac87dd7de79c62a sanitizer pin is a release target only; verify actual build and runtime evidence before claiming deployment."
+      "targetStatus": "Deployed and verified in the active release."
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",

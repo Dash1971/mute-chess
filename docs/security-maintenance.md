@@ -9,6 +9,9 @@ The maintained release targets are [security-inventory.json](security-inventory.
 OpenClaw can read these files using its existing authorized host access as part of its existing daily report. No extra scanner, scheduler or broader access is introduced. Compare advisory affected ranges with the actual runtime versions, upstream pins **and local patches**, and label browser, service-runtime and build/installation-tooling findings separately. Do not report upstream security keyword matches, resolved advisories or CI-only changes as new server vulnerabilities. Do report inventory drift and unresolved applicability rather than guessing.
 
 
+The [December 4 verified deployment](records/release-2026-12-04.md) updates
+DOMPurify to 3.4.18 in the native browser build.
+
 The [December 3 verified deployment](records/release-2026-12-03.md) includes
 the translation parser and adapter test dependency updates. The earlier
 [December 2 deployment](records/release-2026-12-02.md) records the #423 upstream
