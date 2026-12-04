@@ -17,6 +17,8 @@ authorize new runs or override the current [site manual](../site-manual.md).
 
 ## Guide history and verification records
 
+- [Verified DOMPurify deployment, December 4](release-2026-12-04.md).
+
 - [Verified parser and test dependency deployment, December 3](release-2026-12-03.md).
 
 - [Verified upstream-sync deployment, December 2](release-2026-12-02.md).
