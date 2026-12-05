@@ -7,6 +7,7 @@ ahead of the site. To identify the serving release, check the site's
 
 | Observed deployment | Mute main | Native fork | Upstream base | Headline and evidence |
 | --- | --- | --- | --- | --- |
+| December 5, 2026 | `94fd3106c2ed81bdd9ba1279bccea33194c4a90e` | `238309ebd0766a7b716d4fbb7ac87dd7de79c62a` | `22180fa12c0a03e872ab33f3aba93df1eede22dc` | Bot presence and stale game-room cleanup; [verified deployment record](records/release-2026-12-05.md) |
 | December 4, 2026 | `1178880584257182aab40cceb3b91932af2cbfd0` | `238309ebd0766a7b716d4fbb7ac87dd7de79c62a` | `22180fa12c0a03e872ab33f3aba93df1eede22dc` | DOMPurify 3.4.18; [verified deployment record](records/release-2026-12-04.md) |
 | December 3, 2026 | `c52c007ad71a5afeca071d517363eba299ad5bc7` | `4cf6d0a2cd6006e4746c89cfb3b9d0066029dc72` | `22180fa12c0a03e872ab33f3aba93df1eede22dc` | Translation parser 5.12.1 and test-only adapter WebSocket dependency 8.23.0; [verified deployment record](records/release-2026-12-03.md) |
 | December 2, 2026 | `9628da7546bcd80d0a85589bc06fb24ded25212c` | `ce26f4a410b862ad21bd74e85588bd31e6babc90` | `22180fa12c0a03e872ab33f3aba93df1eede22dc` | Upstream sync, focused #423 cleanup and installed OS inventory reconciliation; [verified deployment record](records/release-2026-12-02.md) |

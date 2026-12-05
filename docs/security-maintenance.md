@@ -9,6 +9,9 @@ The maintained release targets are [security-inventory.json](security-inventory.
 OpenClaw can read these files using its existing authorized host access as part of its existing daily report. No extra scanner, scheduler or broader access is introduced. Compare advisory affected ranges with the actual runtime versions, upstream pins **and local patches**, and label browser, service-runtime and build/installation-tooling findings separately. Do not report upstream security keyword matches, resolved advisories or CI-only changes as new server vulnerabilities. Do report inventory drift and unresolved applicability rather than guessing.
 
 
+The [December 5 verified deployment](records/release-2026-12-05.md) records
+the bot-presence fix, matching build provenance and fresh classifier acceptance.
+
 The [December 4 verified deployment](records/release-2026-12-04.md) updates
 DOMPurify to 3.4.18 in the native browser build.
 
@@ -91,12 +94,14 @@ If an earlier deployment missed this step, first verify the active commit agains
 
 ## Current evidence and open findings
 
-- **Latest evidence:** the [December 3 verified deployment](records/release-2026-12-03.md)
-  records the serving identities, parser and test dependency updates, actual
-  artifact verification and fresh classifier acceptance. The two dependency
-  matches tracked in [#426](https://github.com/Dash1971/mute-chess/issues/426)
-  no longer recur at the deployed versions; five upstream candidates still
-  require review. The [December 2 record](records/release-2026-12-02.md)
+- **Latest evidence:** the [December 5 verified deployment](records/release-2026-12-05.md)
+  records the serving identities, actual artifact verification and fresh
+  classifier acceptance. Four upstream flags remain visible, although source
+  ancestry includes their named fixes. The new DOMPurify template-mode advisory
+  also remains visible for follow-up; the dated record distinguishes the
+  inspected usage from a dependency upgrade or clearance. Earlier dependency
+  follow-up is tracked in [#426](https://github.com/Dash1971/mute-chess/issues/426).
+  The [December 2 record](records/release-2026-12-02.md)
   preserves the earlier upstream cleanup and OS reconciliation evidence.
 - **Open finding:** the [reviewed inventory](security-inventory.json) still lists
   deepmerge 4.3.1 (GHSA-gcqx-w48m-w2h4) as affected, with no fixed release in that
