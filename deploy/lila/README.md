@@ -14,7 +14,8 @@ public deployment is described in [../public](../public/README.md).
 - Check out native Lila with `python3 native-fork.py checkout SOURCE_DIRECTORY`.
   Apply only `patches/lila-ws-bind-address.patch` to the pinned lila-ws source;
   it covers configurable loopback binding, Netty/Jackson dependency fixes, friend
-  public names, Racer room-existence checks and SRI validation; see the
+  public names, Racer room-existence checks, SRI validation and application-restart
+  presence cleanup; see the
   [exact departure register](upstream-departures.json).
   Verify the exact fork HEAD/tree and documented clean-source status before
   and after building. The remaining WebSocket patch is checked by `ws-source.py`.

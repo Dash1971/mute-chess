@@ -20,6 +20,47 @@ index bcc9765..c700a2c 100644
  
    def anonSecretFromReq(req: RequestHeader): Option[String] =
      sidFromReq(req) orElse sriFromReq(req).map(_.value)
+diff --git a/src/main/scala/Clients.scala b/src/main/scala/Clients.scala
+index e497f0c..9451ec5 100644
+--- a/src/main/scala/Clients.scala
++++ b/src/main/scala/Clients.scala
+@@ -7,13 +7,34 @@ object Clients:
+   enum Control:
+     case Start(behavior: ClientBehavior, promise: Promise[Client])
+     case Stop(client: Client)
++    case ApiOnline(user: User.Id, behavior: ClientBehavior)
++    case ApiOffline(user: User.Id)
++    case ResetApi
++    case ApiStopped(user: User.Id, client: Client)
+ 
+   def behavior =
+-    Behaviors.receive[Control]: (ctx, msg) =>
+-      msg match
++    Behaviors.setup[Control]: ctx =>
++      val apiClients = scala.collection.mutable.Map.empty[User.Id, Client]
++      Behaviors.receiveMessage:
+         case Control.Start(behavior, promise) =>
+           promise.success(ctx.spawnAnonymous(behavior))
+           Behaviors.same
+         case Control.Stop(client) =>
+           ctx.stop(client)
+           Behaviors.same
++        case Control.ApiOnline(user, behavior) =>
++          if !apiClients.contains(user) then
++            val client = ctx.spawnAnonymous(behavior)
++            apiClients(user) = client
++            ctx.watchWith(client, Control.ApiStopped(user, client))
++          Behaviors.same
++        case Control.ApiOffline(user) =>
++          apiClients.remove(user).foreach(ctx.stop)
++          Behaviors.same
++        case Control.ResetApi =>
++          apiClients.values.foreach(ctx.stop)
++          apiClients.clear()
++          Behaviors.same
++        case Control.ApiStopped(user, client) =>
++          if apiClients.get(user).contains(client) then apiClients.remove(user)
++          Behaviors.same
 diff --git a/src/main/scala/Controller.scala b/src/main/scala/Controller.scala
 index 6ca7370..08306b2 100644
 --- a/src/main/scala/Controller.scala
@@ -76,6 +117,33 @@ index 3ce3dda..8c1c615 100644
      def titleName = User.TitleName(name, title)
  
    case class UserView(id: User.Id, data: UserData, meta: SocialGraph.UserMeta)
+diff --git a/src/main/scala/LilaHandler.scala b/src/main/scala/LilaHandler.scala
+index 71b3f36..0546833 100644
+--- a/src/main/scala/LilaHandler.scala
++++ b/src/main/scala/LilaHandler.scala
+@@ -47,11 +47,8 @@ final class LilaHandler(
+     case UnFollow(left, right) => friendList.unFollow(left, right)
+ 
+     case ApiUserOnline(user, true) =>
+-      clients ! Clients.Control.Start(
+-        ApiActor.start(ApiActor.Deps(user, services)),
+-        Promise[_root_.lila.ws.Client]()
+-      )
+-    case ApiUserOnline(user, false) => users.tellOne(user, ClientCtrl.ApiDisconnect)
++      clients ! Clients.Control.ApiOnline(user, ApiActor.start(ApiActor.Deps(user, services)))
++    case ApiUserOnline(user, false) => clients ! Clients.Control.ApiOffline(user)
+ 
+     case Impersonate(mod, user, true) => Impersonations.start(mod, user)
+     case Impersonate(mod, _, false) => Impersonations.stop(mod)
+@@ -173,6 +170,8 @@ final class LilaHandler(
+       lila.emit.round(LilaIn.RoundLatency(millis))
+     case LilaBoot =>
+       logger.info("#################### LILA BOOT ####################")
++      clients ! Clients.Control.ResetApi
++      roundCrowd.resetBots()
+       lila.emit.round(LilaIn.RoomSetVersions(History.round.allVersions))
+     case VersioningReady =>
+       logger.info("#################### LILA VERSIONING READY ####################")
 diff --git a/src/main/scala/Mongo.scala b/src/main/scala/Mongo.scala
 index ec8364d..f996164 100644
 --- a/src/main/scala/Mongo.scala
@@ -114,6 +182,65 @@ index ec8364d..f996164 100644
    private def idExists[Id: BSONWriter](id: Id)(coll: BSONCollection): Future[Boolean] =
      exists(coll, BSONDocument("_id" -> id))
  
+diff --git a/src/main/scala/RoundCrowd.scala b/src/main/scala/RoundCrowd.scala
+index 1bb9279..5b4a0d9 100644
+--- a/src/main/scala/RoundCrowd.scala
++++ b/src/main/scala/RoundCrowd.scala
+@@ -44,14 +44,22 @@ final class RoundCrowd(
+   def getUsers(roomId: RoomId): Set[User.Id] =
+     rounds.get(roomId).fold(Set.empty)(_.room.users.keySet)
+ 
++  // HTTP streams belonged to the previous application process; browser sockets did not.
++  def resetBots(): Unit =
++    rounds.underlying.keySet.asScala.foreach: roomId =>
++      rounds.computeIfPresent(roomId): round =>
++        val next = round.withoutBots
++        publish(roomId, next)
++        Option.unless(next.isEmpty)(next)
++
+   def isPresent(roomId: RoomId, userId: User.Id): Boolean =
+     getUsers(roomId).contains(userId)
+ 
+   def emitAllOnline(): Unit =
+     val outputs = for
+       (id, round) <- rounds.underlying.asScala
+-      if round.players.exists(_ > 0)
+-    yield OutputForLila(id, round.players.map(_ > 0))
++      if round.connectedPlayers.exists(_ > 0)
++    yield OutputForLila(id, round.connectedPlayers.map(_ > 0))
+     logger.info(s"Emitting rounds with online players: ${outputs.size}")
+     outputs
+       .grouped(1024)
+@@ -85,13 +93,17 @@ object RoundCrowd:
+   def outputOf(roomId: RoomId, round: RoundState) = Output(
+     roomId = roomId,
+     users = round.room.users.keys,
+-    players = round.players
++    players = round.connectedPlayers
+   )
+ 
+   case class RoundState(
+       room: RoomCrowd.RoomState = RoomCrowd.RoomState(),
+-      players: ByColor[Int] = ByColor(0, 0)
++      players: ByColor[Int] = ByColor(0, 0),
++      bots: ByColor[Int] = ByColor(0, 0)
+   ):
++    def connectedPlayers = ByColor(color => players(color) + bots(color))
++    def withoutBots = copy(bots = ByColor(0, 0))
++
+     def connect(user: Option[User.Id], player: Option[Color]) =
+       copy(
+         room = if player.isDefined then room else room.connect(user),
+@@ -103,7 +115,6 @@ object RoundCrowd:
+         players = player.fold(players)(c => players.update(c, nb => Math.max(0, nb - 1)))
+       )
+     def botOnline(color: Color, online: Boolean): Option[RoundState] = Some:
+-      if online then connect(None, Some(color))
+-      else disconnect(None, Some(color))
++      copy(bots = bots.update(color, nb => if online then nb + 1 else Math.max(0, nb - 1)))
+ 
+-    def isEmpty = room.isEmpty && players.forall(1 > _)
++    def isEmpty = room.isEmpty && connectedPlayers.forall(1 > _)
 diff --git a/src/main/scala/ipc/ClientIn.scala b/src/main/scala/ipc/ClientIn.scala
 index a7524f9..a8599a6 100644
 --- a/src/main/scala/ipc/ClientIn.scala
@@ -211,6 +338,110 @@ index 0000000..1ac44b3
 +    Seq("jackson-datatype-jdk8", "jackson-datatype-jsr310")
 +      .map("com.fasterxml.jackson.datatype" % _ % jacksonVersion)
 +}
+diff --git a/src/test/scala/ApiPresenceRestartTest.scala b/src/test/scala/ApiPresenceRestartTest.scala
+new file mode 100644
+index 0000000..35b49d3
+--- /dev/null
++++ b/src/test/scala/ApiPresenceRestartTest.scala
+@@ -0,0 +1,98 @@
++package lila.ws
++
++import java.util.concurrent.{ LinkedBlockingQueue, TimeUnit }
++import org.apache.pekko.actor.typed.{ ActorSystem, PostStop }
++import org.apache.pekko.actor.typed.scaladsl.Behaviors
++
++import scala.concurrent.Await
++
++class ApiPresenceRestartTest extends munit.FunSuite:
++
++  private def withClients(run: ClientSystem => Unit): Unit =
++    val system = ActorSystem(Clients.behavior, "presence-restart")
++    try run(system)
++    finally
++      system.terminate()
++      Await.result(system.whenTerminated, 5.seconds)
++
++  private def tracked(started: LinkedBlockingQueue[Client], stopped: LinkedBlockingQueue[Client]) =
++    Behaviors.setup[ipc.ClientMsg]: ctx =>
++      started.add(ctx.self)
++      Behaviors
++        .receiveMessage[ipc.ClientMsg](_ => Behaviors.same)
++        .receiveSignal:
++          case (_, PostStop) =>
++            stopped.add(ctx.self)
++            Behaviors.same
++
++  private def next(queue: LinkedBlockingQueue[Client]): Client =
++    val client = queue.poll(5, TimeUnit.SECONDS)
++    assert(client != null, "actor lifecycle event did not arrive")
++    client
++
++  private def barrier(system: ClientSystem): Unit =
++    val promise = Promise[Client]()
++    system ! Clients.Control.Start(Behaviors.ignore, promise)
++    Await.result(promise.future, 5.seconds)
++
++  test("repeated online registrations create one API presence per user"):
++    withClients: system =>
++      val started = new LinkedBlockingQueue[Client]()
++      val stopped = new LinkedBlockingQueue[Client]()
++      val user = User.Id("bot")
++      val behavior = tracked(started, stopped)
++      for _ <- 1 to 100 do system ! Clients.Control.ApiOnline(user, behavior)
++      val client = next(started)
++      barrier(system)
++      system ! Clients.Control.ApiOffline(user)
++      assertEquals(next(stopped), client)
++      barrier(system)
++      assert(started.isEmpty)
++      assert(stopped.isEmpty)
++
++  test("app-only restarts discard old API presences and replay a roster once, preserving browser clients"):
++    withClients: system =>
++      val started = new LinkedBlockingQueue[Client]()
++      val stopped = new LinkedBlockingQueue[Client]()
++      val browserStarts = new LinkedBlockingQueue[Client]()
++      val browserStops = new LinkedBlockingQueue[Client]()
++      val browser = Promise[Client]()
++      system ! Clients.Control.Start(tracked(browserStarts, browserStops), browser)
++      next(browserStarts)
++      val users = (1 to 3).map(i => User.Id(s"bot$i"))
++      val behavior = tracked(started, stopped)
++      users.foreach(u => system ! Clients.Control.ApiOnline(u, behavior))
++      val old = users.map(_ => next(started)).toSet
++      system ! Clients.Control.ResetApi
++      users.foreach(u => system ! Clients.Control.ApiOnline(u, behavior))
++      val fresh = users.map(_ => next(started)).toSet
++      assertEquals(users.map(_ => next(stopped)).toSet, old)
++      assertEquals(old.intersect(fresh), Set.empty[Client])
++      // Delayed termination of an old generation must not remove its replacement.
++      users.foreach(u => system ! Clients.Control.ApiOnline(u, behavior))
++      barrier(system)
++      system ! Clients.Control.ResetApi
++      assertEquals(users.map(_ => next(stopped)).toSet, fresh)
++      barrier(system)
++      assert(started.isEmpty)
++      assert(browserStops.isEmpty)
++
++  test("offline, expiry and immediate reconnect cannot let an old termination erase new presence"):
++    withClients: system =>
++      val started = new LinkedBlockingQueue[Client]()
++      val stopped = new LinkedBlockingQueue[Client]()
++      val user = User.Id("bot")
++      val behavior = tracked(started, stopped)
++      system ! Clients.Control.ApiOnline(user, behavior)
++      val old = next(started)
++      system ! Clients.Control.ApiOffline(user)
++      system ! Clients.Control.ApiOnline(user, behavior)
++      val fresh = next(started)
++      assertEquals(next(stopped), old)
++      system ! Clients.Control.ApiStopped(user, old)
++      system ! Clients.Control.ApiOnline(user, behavior)
++      barrier(system)
++      system ! Clients.Control.ApiOffline(user)
++      assertEquals(next(stopped), fresh)
++      barrier(system)
++      assert(started.isEmpty)
 diff --git a/src/test/scala/FriendPayloadTest.scala b/src/test/scala/FriendPayloadTest.scala
 new file mode 100644
 index 0000000..9178981
@@ -242,6 +473,62 @@ index 0000000..9178981
 +    List(None, Some("")).foreach: name =>
 +      val entered = Json.parse(ipc.ClientIn.following.Enters(friend(name)).write)
 +      assertEquals((entered \ "displayName").as[String], "n123")
+diff --git a/src/test/scala/RoundRestartTest.scala b/src/test/scala/RoundRestartTest.scala
+new file mode 100644
+index 0000000..0b6be2a
+--- /dev/null
++++ b/src/test/scala/RoundRestartTest.scala
+@@ -0,0 +1,50 @@
++package lila.ws
++
++import chess.Color
++
++class RoundRestartTest extends munit.FunSuite:
++
++  private def bot(state: RoundCrowd.RoundState, color: Color, online: Boolean = true) =
++    state.botOnline(color, online).get
++
++  test("an application restart removes headless bot rooms, including duplicate stream references"):
++    val rooms = (1 to 5).map: _ =>
++      bot(bot(bot(RoundCrowd.RoundState(), Color.white), Color.white), Color.black)
++    assertEquals(rooms.count(!_.isEmpty), 5)
++    assert(rooms.map(_.withoutBots).forall(_.isEmpty))
++    assert(rooms.map(_.withoutBots.withoutBots).forall(_.isEmpty))
++
++  test("restart preserves human player connections and spectators in the same room"):
++    val human = User.Id("human")
++    val viewer = User.Id("viewer")
++    val before = bot(
++      RoundCrowd
++        .RoundState()
++        .connect(Some(human), Some(Color.white))
++        .connect(Some(viewer), None)
++        .connect(None, None),
++      Color.black
++    )
++    val after = before.withoutBots
++    assertEquals(after.connectedPlayers.white, 1)
++    assertEquals(after.connectedPlayers.black, 0)
++    assertEquals(after.room, before.room)
++    assert(!after.isEmpty)
++    assertEquals(RoundCrowd.outputOf(RoomId("game1234"), after).forLila.players.white, true)
++    assertEquals(RoundCrowd.outputOf(RoomId("game1234"), after).forLila.players.black, false)
++
++  test("bot reconnect and final disconnect remain balanced after repeated application restarts"):
++    val empty = RoundCrowd.RoundState()
++    val first = bot(empty, Color.black)
++    val second = bot(first.withoutBots, Color.black)
++    val third = bot(second.withoutBots, Color.black)
++    assertEquals(third.connectedPlayers.black, 1)
++    assert(bot(third, Color.black, online = false).isEmpty)
++    assert(bot(third.withoutBots, Color.black, online = false).isEmpty)
++
++  test("ordinary simultaneous bot streams retain native reference counting"):
++    val two = bot(bot(RoundCrowd.RoundState(), Color.white), Color.white)
++    val one = bot(two, Color.white, online = false)
++    assertEquals(one.connectedPlayers.white, 1)
++    assert(!one.isEmpty)
++    assert(bot(one, Color.white, online = false).isEmpty)
 diff --git a/src/test/scala/SriValidationTest.scala b/src/test/scala/SriValidationTest.scala
 new file mode 100644
 index 0000000..20e15f0
