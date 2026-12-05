@@ -8,7 +8,7 @@ def verify(source, built):
     expected={str(p.relative_to(source)):hashlib.sha256(p.read_bytes()).hexdigest() for p in source.rglob('*') if p.is_file()}
     config=json.loads((source/'config.json').read_text())
     for model in config['models'].values():expected['models/'+model['id']+'.onnx']=model['sha256']
-    expected['ort-wasm-simd-threaded.wasm']=config['runtime']['assets']['wasm']['sha256']
+    for asset in config['runtime']['assets'].values():expected[Path(asset['url']).name]=asset['sha256']
     actual={str(p.relative_to(built)) for p in built.rglob('*') if p.is_file()}
     if actual!=set(expected):raise ValueError('Analysis build has missing or extra assets: '+str(actual^set(expected)))
     for relative,digest in expected.items():
