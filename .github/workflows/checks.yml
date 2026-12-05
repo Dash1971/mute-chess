@@ -107,6 +107,29 @@ jobs:
           python "$GITHUB_WORKSPACE/deploy/lila/native-fork.py" restore-i18n /tmp/lila
           python "$GITHUB_WORKSPACE/deploy/lila/native-fork.py" verify /tmp/lila
 
+  websocket-presence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Prepare the pinned WebSocket presence sources
+        run: |
+          git init /tmp/lila-ws
+          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git 5089b84b5fe2da3f3e9e69d29363115cfddfc758
+          git -C /tmp/lila-ws checkout --detach FETCH_HEAD
+          git -C /tmp/lila-ws apply "$GITHUB_WORKSPACE/deploy/lila/patches/lila-ws-bind-address.patch"
+          python deploy/lila/ws-source.py /tmp/lila-ws deploy/lila/patches/lila-ws-bind-address.patch
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: sbt
+          cache-dependency-path: deploy/lila/patches/lila-ws-bind-address.patch
+      - uses: sbt/setup-sbt@f9efdb0d6d5959d3e1510935d4ff64a65821a256 # v1
+      - name: Check restart, reconnect and native presence regressions
+        working-directory: /tmp/lila-ws
+        run: sbt -J-Xms128m -J-Xmx1536m -J-XX:ActiveProcessorCount=2 -Dsbt.task.cpus=2 -Dsbt.supershell=false 'scalafmtCheckAll;test'
+
   native-forum:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

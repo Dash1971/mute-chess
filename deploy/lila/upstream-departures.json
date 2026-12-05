@@ -940,6 +940,22 @@
             "src/main/scala/model.scala",
             "src/test/scala/SriValidationTest.scala"
           ]
+        },
+        {
+          "id": "application-restart-presence435",
+          "rationale": "Issue #435 clears obsolete API-stream clients and headless bot room references when Lila announces a new application process, while retaining real browser/spectator sockets. API presence is keyed by user in the existing client supervisor, making repeated online events idempotent and ignoring delayed termination of replaced clients. Bot stream references remain counted separately from browser player connections, so an application restart clears only the HTTP-stream generation. Native game rules, outcomes, ratings, authentication, roster policy and counter definitions remain unchanged.",
+          "verification": [
+            "ApiPresenceRestartTest: duplicate online events, app-only restart with roster replay, browser preservation, expiry/offline and immediate reconnect with delayed old termination.",
+            "RoundRestartTest: five stale headless bot rooms, retained human and anonymous/signed-in spectators, repeated restarts/reconnects and unchanged simultaneous native bot-stream reference counting.",
+            "Existing WebSocket test suite and formatting; bounded private application-only restart comparison against the unmodified WebSocket baseline."
+          ],
+          "files": [
+            "src/main/scala/Clients.scala",
+            "src/main/scala/LilaHandler.scala",
+            "src/main/scala/RoundCrowd.scala",
+            "src/test/scala/ApiPresenceRestartTest.scala",
+            "src/test/scala/RoundRestartTest.scala"
+          ]
         }
       ]
     }
