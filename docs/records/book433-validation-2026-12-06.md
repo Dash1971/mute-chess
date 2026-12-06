@@ -84,3 +84,33 @@ The existing jsdom nonfatal indexedDB diagnostics remain. The browser fixture
 loads the native icon font normally supplied by the application page shell and
 waits for responsive fonts before measuring layout. No source changes were made
 to deployment tooling, services, classifier thresholds or runtime verification.
+
+## Review follow-up: optional opening metadata
+
+[Review finding](https://github.com/Dash1971/lila/pull/19#issuecomment-7452127256):
+a failed opening-table download propagated out of `verifyBrilliants()` and
+prevented its ordinary move-classification pass. Book metadata must be optional.
+The finding was confirmed against the code; the new integration regression
+failed with a network error on the preceding native candidate.
+
+Updated native candidate: `9c9beca848c826191f048ea1ed5ab94a4b4af643` / tree `61738d513e50b17544ac151bee814371aa759d73`.
+The loader rejection now falls back to no Book boundary. The existing
+abort/current-mainline check still runs immediately afterward, and successful
+opening-table loads retain the same Book behavior. Loader retry semantics are
+unchanged. The regression tests both network rejection and HTTP 404, checks
+successful classification/grade publication with Book unavailable, and verifies
+that temporary engine state is released. No user-facing string or UI changes.
+
+- Complete native UI suite: **528 tests, 38 suites, all passed**.
+- Focused `boardReview`, `bookReview`, `noSweatFullGame`: **25 tests passed**,
+  including loaded-table behavior and existing cancellation/evidence checks.
+- Analysis UI build passed TypeScript, JavaScript, Sass and i18n generation.
+  Focused type-aware Oxlint and Oxfmt passed, with zero lint warnings/errors.
+  `git diff --check` passed; checked i18n bootstrap restored after build.
+- Companion exact departure/source checks remain at 490 native paths and the
+  existing native-source helper suite passed all 16 tests.
+
+Existing UI/screenshots remain representative; no browser requalification was
+needed for this rejection-path-only change. No staging services, public runtime,
+release metadata or deployed verification records were modified. Original
+validation records and their commit identities above remain preserved.

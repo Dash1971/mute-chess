@@ -41,6 +41,8 @@ unchanged; evidence from opening positions is retained for grading later moves.
 Book is derived from the complete reviewed mainline, so edits, imports and
 clearing review cannot leave a label attached to a different line or variation.
 The existing opening-table download is shared and failed downloads can retry.
+If it is unavailable, move classification still completes normally without Book;
+opening metadata is optional, not a prerequisite for ordinary grades.
 Fresh review withholds computed grades on Book moves. Imported annotations remain
 stored and round-trip in annotated PGN, even when Book takes precedence in the
 review display. Book itself has no PGN annotation and is never exported as a NAG.
