@@ -1,0 +1,94 @@
+{
+  "scope": "Native component preview, fixture grades; no live Stockfish searches",
+  "viewports": [
+    390,
+    1200
+  ],
+  "browser": "Headless Google Chrome",
+  "records": [
+    {
+      "locale": "en-US",
+      "text": "Nxe4Book",
+      "title": "A known opening theory move.",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "de-DE",
+      "text": "Nxe4Theorie",
+      "title": "Ein bekannter Zug aus der Eröffnungstheorie.",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "es-ES",
+      "text": "Nxe4De libro",
+      "title": "Una jugada conocida de la teoría de aperturas.",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "fr-FR",
+      "text": "Nxe4Théorique",
+      "title": "Un coup connu de la théorie des ouvertures.",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "hi-IN",
+      "text": "Nxe4ओपनिंग सिद्धांत",
+      "title": "ओपनिंग सिद्धांत की एक ज्ञात चाल।",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "ja-JP",
+      "text": "Nxe4定跡",
+      "title": "定跡として知られている指し手です。",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "ko-KR",
+      "text": "Nxe4정석",
+      "title": "알려진 오프닝 이론의 수입니다.",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "pt-BR",
+      "text": "Nxe4Teórico",
+      "title": "Um lance conhecido da teoria de aberturas.",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "ru-RU",
+      "text": "Nxe4Теория",
+      "title": "Известный ход из теории дебютов.",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    },
+    {
+      "locale": "zh-CN",
+      "text": "Nxe4定式",
+      "title": "已知的开局理论着法。",
+      "scroll": 326,
+      "width": 326,
+      "bookIcons": 10
+    }
+  ],
+  "pageErrors": [],
+  "nativeCommit": "e979e47cfb7bbc9b1075426dda8fe343e0582565",
+  "nativeTree": "5acdc6acf620afb97616b9b00a1238bab12b3be0",
+  "date": "2026-12-06"
+}
