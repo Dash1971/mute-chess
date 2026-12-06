@@ -1,6 +1,6 @@
 # Book move implementation validation — December 6, 2026
 
-Native candidate: `e979e47cfb7bbc9b1075426dda8fe343e0582565` / tree `5acdc6acf620afb97616b9b00a1238bab12b3be0`.
+Initial native candidate: `e979e47cfb7bbc9b1075426dda8fe343e0582565` / tree `5acdc6acf620afb97616b9b00a1238bab12b3be0`.
 This record describes automated source and component checks; it is not a release,
 live Stockfish review, human manual test or runtime security verification.
 
@@ -50,3 +50,37 @@ existing release procedure and fresh active-release security verification.
 Implemented and checked with OpenAI Codex. The owner requested implementation of
 issue #433 following the agreed plan and opening both PRs, then requested mockups
 and authorized preview/testing/screenshots. No new general tooling was added.
+
+## Approved Book summary follow-up
+
+The owner approved the aligned Book row and requested clickable counts without
+the redundant footer. Updated native candidate: `491c1475dd0b4735749fef6c64be9d82fa99c62a` /
+tree `100e7a6f38d8f93294cc96ce80b00db716617c95`. The companion pin/inventory now identify this candidate;
+the earlier receipt above retains its original tested source identity.
+
+The row follows Brilliant, shares the existing symbol/label grid, and counts each
+color's reviewed Book moves once. Each count advances to the next Book move for
+that side, wrapping after the final one. Zero counts are disabled. The new
+count-action message ships in all ten native locale catalogs with matching
+`%1$s`/`%2$s` placeholders. Other grade totals still exclude Book; engine scores,
+accuracy and ACPL are unchanged. There is no added footer.
+
+- Complete native UI suite: **527 tests, 38 suites, all passed**.
+- Focused Book/summary suite: **14 tests passed**, including both-color counts,
+  imported-grade exclusion, next/wrap behavior from a nonzero initial ply,
+  cleared/empty state, native click callbacks, row placement and no footer.
+- Analysis UI build passed TypeScript, JavaScript, Sass and i18n. Focused
+  type-aware Oxlint/Oxfmt and `git diff --check` passed. The generated declaration
+  includes the new count key; the checked bootstrap declaration was restored.
+- [Actual summary browser checks](../screenshots/book433/summary-browser-checks.json)
+  passed for all ten locales at 736px, 390px and 320px, with localized action
+  names, native count navigation/wraparound, consistent alignment/spacing,
+  disabled zero counts, no added footer/overflow and no page errors.
+- [Updated summary captures](../screenshots/book433/README.md#approved-classifier-summary)
+  use the native summary renderer/navigation and fixture review data. They are
+  automated component evidence, not a live full-game review or human manual test.
+
+The existing jsdom nonfatal indexedDB diagnostics remain. The browser fixture
+loads the native icon font normally supplied by the application page shell and
+waits for responsive fonts before measuring layout. No source changes were made
+to deployment tooling, services, classifier thresholds or runtime verification.

@@ -31,3 +31,27 @@ The preview ran on a task-owned loopback HTTP server over an SSH tunnel. It did
 not start or modify the application, adapter, database or public host. The
 existing staging midnight timer was confirmed enabled and active. The temporary
 server and tunnel were stopped after capture. No human manual testing is claimed.
+
+## Approved classifier summary
+
+The summary follow-up uses native commit `491c1475dd0b4735749fef6c64be9d82fa99c62a`
+(tree `100e7a6f38d8f93294cc96ce80b00db716617c95`). These captures render the actual
+`roundTraining` summary, native CSS/icon font, native locale bundle and
+`NoSweatAnalysis.jumpToBook()` navigation method. The fixture supplies the same
+legal fork-trick line with ten Book moves (five per player), a Dubious grade on
+`6.Bd3`, and explicit example accuracy/ACPL values. These metrics and the later
+grade are fixtures, not fresh engine measurements.
+
+- [Desktop summary](summary-desktop.png).
+- [Mobile summary](summary-mobile.png).
+- [Japanese mobile summary](summary-japanese-mobile.png).
+- [Summary browser checks](summary-browser-checks.json): all ten locales at
+  736px, 390px and 320px; aligned labels and matching Book/grade row spacing;
+  white navigation `1,3,5,7,9,1` and black navigation `2,4,6,8,10,2`;
+  localized count actions; zero counts disabled after review is cleared;
+  no extra footer, overflow or JavaScript page errors.
+
+The ordinary native accuracy/ACPL rows and Learn from your mistakes button are
+retained. No duplicate Book-count footer or move-list footer is added. The
+loopback preview server and tunnel were stopped after capture; the task-owned
+source/build output was removed after archiving compact evidence.

@@ -29,8 +29,12 @@ at `5...d5` makes both `4...Nxe4` and `5.Nxe4` Book.
 
 Book replaces other move grades in the review display, with a book icon beside
 the move and on the board, and a translated label in the selected move's details.
-It is also announced in the nonvisual interface. These moves are excluded from
-other grade counts and their navigation. Later moves retain their normal grades.
+It is also announced in the nonvisual interface. The classifier summary includes
+Book directly below Brilliant, with a separate count for each player. Clicking a
+count advances through that player's Book moves and wraps to the first; zero
+counts are disabled. The icon shares the other symbols' alignment, and there is
+no extra summary footer. Book moves are excluded from other grade counts and
+their navigation. Later moves retain their normal grades.
 There is no new setting. Engine scores, graph, accuracy and centipawn loss stay
 unchanged; evidence from opening positions is retained for grading later moves.
 
