@@ -17,6 +17,8 @@ authorize new runs or override the current [site manual](../site-manual.md).
 
 ## Guide history and verification records
 
+- [Cloudflared installed-version reconciliation, December 6](cloudflared-inventory-2026-12-06.md).
+
 - [Verified bot-presence deployment, December 5](release-2026-12-05.md).
 
 - [Verified DOMPurify deployment, December 4](release-2026-12-04.md).

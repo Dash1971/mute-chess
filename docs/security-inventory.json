@@ -179,8 +179,8 @@
       "note": "Installed with production dependencies only; assess advisory ranges against this graph, not the retired archive/node-prototype application."
     },
     "cloudflared": {
-      "observedVersion": "2026.11.2",
-      "observedAt": "2026-11-25",
+      "observedVersion": "2026.12.0",
+      "observedAt": "2026-12-06",
       "embeddedOpenTelemetry": "1.47.0",
       "securityFix": {
         "ids": [
@@ -203,7 +203,8 @@
         ],
         "commit": "40553f3b6d8e0adc62c5a3c9f4f2ca41978259cc",
         "evidence": "Cloudflared 2026.11.2 upgrades x/crypto 0.58.0 to 0.59.0 and x/net 0.61.0 to 0.62.0. Verify actual embedded modules and matching installed/running executable hashes; preserve the earlier OpenTelemetry fix."
-      }
+      },
+      "observationEvidence": "Reviewed December 6 against the official 2026.12.0 release checksum and go.mod. Installed and running Linux amd64 SHA-256 55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef match. Embedded OpenTelemetry 1.47.0, x/crypto 0.59.0 and x/net 0.62.0 retain the reviewed security fixes. See docs/records/cloudflared-inventory-2026-12-06.md; this records an existing APT update, not a runtime upgrade."
     }
   },
   "browser": {
