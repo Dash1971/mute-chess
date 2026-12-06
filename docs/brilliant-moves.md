@@ -18,6 +18,35 @@ Stockfish searches, calls no service and does not learn during play.
 This is our open implementation, not Chess.com's unpublished formula.
 No human manual testing is claimed.
 
+## Book moves (pending release)
+
+Full review labels every move through the last named-opening position **Book**,
+for both colors. It uses the same Lichess opening table as the board's opening
+name, with the same position normalization. An intermediate position need not
+have its own entry: in
+`1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bc4 Nxe4 5. Nxe4 d5`, the named position
+at `5...d5` makes both `4...Nxe4` and `5.Nxe4` Book.
+
+Book replaces other move grades in the review display, with a book icon beside
+the move and on the board, and a translated label in the selected move's details.
+It is also announced in the nonvisual interface. These moves are excluded from
+other grade counts and their navigation. Later moves retain their normal grades.
+There is no new setting. Engine scores, graph, accuracy and centipawn loss stay
+unchanged; evidence from opening positions is retained for grading later moves.
+
+Book is derived from the complete reviewed mainline, so edits, imports and
+clearing review cannot leave a label attached to a different line or variation.
+The existing opening-table download is shared and failed downloads can retry.
+Fresh review withholds computed grades on Book moves. Imported annotations remain
+stored and round-trip in annotated PGN, even when Book takes precedence in the
+review display. Book itself has no PGN annotation and is never exported as a NAG.
+
+This is an opening-table rule, not a claim to reproduce all of Chess.com's Book
+labels. It addresses known opening-sacrifice false positives without changing
+the Mute Exchange model or its published historical scores. See
+[issue #433](https://github.com/Dash1971/mute-chess/issues/433) and the
+[component previews](screenshots/book433/README.md).
+
 ## What the tests show
 
 The test set is **337 Witty_Alien games** from the published 1,000-game test
