@@ -144,3 +144,14 @@ remain drafts. No public release, RELEASE.json, deployed inventory or public
 security verification records changed. Private staging's existing independent
 midnight timer remained enabled/active, with cutoff December 7, 2026 at 00:00
 Asia/Tokyo; no extension or scheduler changes.
+
+
+## Acceptance and merge identity
+
+The owner accepted the reference tan and authorized merging both PRs after CI
+and deployment. Native PR #19 merged as
+`236891dc6785f8e0eb268f3cba254fb4596910a9`, with the identical reviewed tree
+`cba9b50cd98ee35d6993fbfca20875be131e2c92`. The companion source authority and
+source-target inventory now pin that merge commit. Earlier test/build receipts
+retain the candidate IDs they actually checked. Deployment is a separate step
+and requires the normal main, build, live and security completion checks.
