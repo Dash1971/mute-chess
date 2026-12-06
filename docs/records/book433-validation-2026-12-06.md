@@ -114,3 +114,33 @@ Existing UI/screenshots remain representative; no browser requalification was
 needed for this rejection-path-only change. No staging services, public runtime,
 release metadata or deployed verification records were modified. Original
 validation records and their commit identities above remain preserved.
+
+
+## Owner color follow-up and staging check
+
+Native candidate `7c4452c78e8fa9336ef5c84cf8ee0607cdbd7587`, tree
+`cba9b50cd98ee35d6993fbfca20875be131e2c92`, changes only the Book SVG badge
+fill and summary label/count color to `#D5A47D`, matching the owner's Chess.com
+reference tan. The screenshot's Display P3 color was converted to sRGB for the
+comparison. No text, icon geometry, grading, navigation or footer changes.
+
+- Existing focused Book/summary tests: **14 passed**.
+- Complete UI build, focused type-aware Oxlint and Oxfmt checks passed.
+- Source helper verified the exact native commit/tree before and after the UI
+  build. Existing backend and WebSocket builds were reused without claiming a
+  rebuild; runtime configuration hashes remained unchanged.
+- Existing private staging smoke passed: homepage, analysis, editor, PGN replay,
+  assets, WebSocket upgrade and untrusted-origin rejection; COOP/COEP retained.
+- Fresh native browser engine review completed on the fork-trick line, with
+  **5–5 Book counts**. White/Black count clicks selected `e4`/`e5`. Computed label
+  and both count colors were `rgb(213, 164, 125)`; the actual board badge SVG
+  circle had `fill="#d5a47d"`. No JavaScript page errors. The automated capture
+  below uses actual engine results, unlike the earlier component fixtures.
+
+[Current staging summary](../screenshots/book433/reference-tan-summary.png).
+The owner reported that staging looked good before requesting this color
+adjustment; acceptance of the updated color remains with the owner. Both PRs
+remain drafts. No public release, RELEASE.json, deployed inventory or public
+security verification records changed. Private staging's existing independent
+midnight timer remained enabled/active, with cutoff December 7, 2026 at 00:00
+Asia/Tokyo; no extension or scheduler changes.

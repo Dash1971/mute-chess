@@ -55,3 +55,20 @@ The ordinary native accuracy/ACPL rows and Learn from your mistakes button are
 retained. No duplicate Book-count footer or move-list footer is added. The
 loopback preview server and tunnel were stopped after capture; the task-owned
 source/build output was removed after archiving compact evidence.
+
+
+## Reference tan on private staging
+
+[Current Book summary](reference-tan-summary.png) was captured automatically in
+Chrome from native `7c4452c78e8fa9336ef5c84cf8ee0607cdbd7587` (tree
+`cba9b50cd98ee35d6993fbfca20875be131e2c92`) on December 6, 2026.
+The Book label, counts and board badge use `#D5A47D`, matched to the owner's
+Chess.com reference. Earlier captures above retain their original colors and
+source identities.
+
+This capture follows a fresh native browser engine review of the same legal
+fork-trick line, rather than fixture metrics. Both counts were five and clicking
+each selected that side's first Book move. Computed label/count RGB and actual
+board SVG fill were checked; there were no JavaScript page errors. This is
+private staging, not a public release. Its existing midnight cutoff remains
+December 7, 2026 at 00:00 Asia/Tokyo.
