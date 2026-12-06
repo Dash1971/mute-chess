@@ -18,7 +18,9 @@ Stockfish searches, calls no service and does not learn during play.
 This is our open implementation, not Chess.com's unpublished formula.
 No human manual testing is claimed.
 
-## Book moves (pending release)
+## Book moves
+
+The [December 6 verified release](records/release-2026-12-06.md) includes Book review.
 
 Full review labels every move through the last named-opening position **Book**,
 for both colors. It uses the same Lichess opening table as the board's opening

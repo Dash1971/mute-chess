@@ -17,6 +17,8 @@ authorize new runs or override the current [site manual](../site-manual.md).
 
 ## Guide history and verification records
 
+- [Verified Book move deployment, December 6](release-2026-12-06.md).
+
 - [Cloudflared installed-version reconciliation, December 6](cloudflared-inventory-2026-12-06.md).
 
 - [Verified bot-presence deployment, December 5](release-2026-12-05.md).

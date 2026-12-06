@@ -94,15 +94,11 @@ If an earlier deployment missed this step, first verify the active commit agains
 
 ## Current evidence and open findings
 
-- **Latest evidence:** the [December 5 verified deployment](records/release-2026-12-05.md)
-  records the serving identities, actual artifact verification and fresh
-  classifier acceptance. Four upstream flags remain visible, although source
-  ancestry includes their named fixes. The new DOMPurify template-mode advisory
-  also remains visible for follow-up; the dated record distinguishes the
-  inspected usage from a dependency upgrade or clearance. Earlier dependency
-  follow-up is tracked in [#426](https://github.com/Dash1971/mute-chess/issues/426).
-  The [December 2 record](records/release-2026-12-02.md)
-  preserves the earlier upstream cleanup and OS reconciliation evidence.
+- **Latest evidence:** the [December 6 verified deployment](records/release-2026-12-06.md)
+  records Book review, matching source/build/runtime verification and fresh
+  classifier acceptance. The installed Cloudflared observation was reconciled
+  through its focused reviewed PR. Four upstream flags and two dependency
+  alerts remain visible; this UI release does not clear them.
 - **Open finding:** the [reviewed inventory](security-inventory.json) still lists
   deepmerge 4.3.1 (GHSA-gcqx-w48m-w2h4) as affected, with no fixed release in that
   review. It is used through shepherd.js tours. Inspected merge options are
