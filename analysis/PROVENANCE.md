@@ -1,5 +1,16 @@
 # Native analysis and premove extensions
 
+## Current classifier contract — December 8, issue #444
+
+The shared classifier target uses En Croissant v0.15.0 unchanged for ordinary marks and
+Open Brilly Finder / Mute Exchange alone for Brilliant, with an unconfirmed EC
+Brilliant falling back to Interesting only when the mover’s after-score is
+strictly above −200 cp, otherwise no mark. It removes the v4/v5 policies, the extra
+piece-offer filter and all standout confirmation searches. Book and imported
+marks retain their existing handling. See [the shared illustrated rules](../docs/brilliant-moves.md).
+The classifier experiment sections below are historical research provenance,
+not the current policy; their earlier confirmation budgets are superseded.
+
 ## maiachess.com frontend attribution
 
 [maiachess.com](https://www.maiachess.com/) and its
