@@ -161,7 +161,7 @@ players and settings can differ, and no live browser test has been run.
 for the method, results and what we want to improve next.
 **[Explore Open Brilly Finder](https://github.com/Dash1971/open-brilly-finder)**
 for the code, trained model, labeled games and instructions to reproduce the work.
-For Mute Chess integration details, see the [implementation notes](docs/brilliant-moves.md).
+For every move mark, exact thresholds and board examples, see [How moves are marked](docs/brilliant-moves.md).
 
 ### Opponents with an identity
 
