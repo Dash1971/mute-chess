@@ -156,6 +156,15 @@ with an expected pass or fix-specific fail written down for each. Resolve an
 unexpected baseline result before opening the window; do not drop a required
 security check to proceed.
 
+The existing version-generation block in `deploy/lila/configure.sh` must run
+before building an updated native pin. `conf/version.conf` is generated and
+ignored by Git: a clean checkout does not refresh it. Confirm the staged main
+JAR's `version.conf` and the matching receipt name the pinned commit before
+maintenance. This is the same identity requirement enforced by the committed
+artifact check; do not weaken it for a stale generated file. When restarting
+application services, use the existing four-service start sequence so dependent
+services such as the gateway are brought back too.
+
 **Critical:** app/WebSocket/adapter/gateway health, sign-in, authorization matrix,
 data continuity, a real game advancing, and deployed commit/tree/class hashes.
 **Advisory:** all other checks, including page content and metadata. Record and

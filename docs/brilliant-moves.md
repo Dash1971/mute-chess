@@ -1,7 +1,7 @@
 <a id="brilliant-moves-mute-exchange"></a>
 # How moves are marked
 
-The simplified classifier is not released yet; [Mobile Maia #431](https://github.com/Dash1971/maia-chess-android-preview/issues/431) and [Mute #444](https://github.com/Dash1971/mute-chess/issues/444) track its availability.
+Mute Chess shipped this classifier in the [December 8 verified release](records/release-2026-12-08.md). Mobile Maia availability is tracked separately in [Mobile Maia #431](https://github.com/Dash1971/maia-chess-android-preview/issues/431).
 
 Both apps use **En Croissant v0.15.0** for `??`, `?`, `?!`, `!` and `!?`, and **Open Brilly Finder (Mute Exchange)** for `!!`. Book labels take priority in the review display. There is no additional double check or rule that a mistake cannot be Brilliant.
 
