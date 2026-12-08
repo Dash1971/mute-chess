@@ -113,7 +113,7 @@ Only after the package test passes and production deployment is authorized:
 2. Run `verify-candidate.py` there with the same expected main and receipt;
    compare its deterministic report with the staging report. Do this while
    production games are still open, before declaring the candidate ready.
-3. Any package/code/asset/receipt change requires a new archive checksum and
+3. Any pre-promotion package/code/asset/build-receipt change requires a new archive checksum and
    another staging test. Do not rebuild, restage, patch a JAR or rewrite release
    metadata during promotion. Environment settings/data remain external.
 4. Follow the existing baseline, drain, encrypted backup, maintenance wrapper,
@@ -123,3 +123,8 @@ Only after the package test passes and production deployment is authorized:
 A staging pass does not authorize production deployment. Do not run the fresh
 installation script against an assembled upgrade candidate: that script copies
 from the build tree and is not promotion of the tested archive.
+
+Fresh security-verification records and the updated corresponding-source archive
+remain post-activation completion outputs under the existing policy. Publishing
+those records does not rewrite the tested release archive or original build
+receipt, and does not authorize changing its application binaries or assets.
