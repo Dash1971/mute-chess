@@ -94,11 +94,11 @@ If an earlier deployment missed this step, first verify the active commit agains
 
 ## Current evidence and open findings
 
-- **Latest evidence:** the [December 6 verified deployment](records/release-2026-12-06.md)
-  records Book review, matching source/build/runtime verification and fresh
-  classifier acceptance. The installed Cloudflared observation was reconciled
-  through its focused reviewed PR. Four upstream flags and two dependency
-  alerts remain visible; this UI release does not clear them.
+- **Latest evidence:** the [December 8 verified deployment](records/release-2026-12-08.md)
+  records the upstream sync, matching source/build/runtime verification and
+  fresh classifier acceptance. The fresh scan has no pending upstream flags or
+  collection errors; DOMPurify and minimatch dependency alerts remain visible.
+  This does not independently close the inventory's standing deepmerge review.
 - **Open finding:** the [reviewed inventory](security-inventory.json) still lists
   deepmerge 4.3.1 (GHSA-gcqx-w48m-w2h4) as affected, with no fixed release in that
   review. It is used through shepherd.js tours. Inspected merge options are

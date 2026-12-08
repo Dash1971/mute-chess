@@ -3,6 +3,8 @@
 These pages describe their stated dates, experiments and setups. They do not
 authorize new runs or override the current [site manual](../site-manual.md).
 
+- [December 8 verified classifier/upstream deployment](release-2026-12-08.md), including the generated-version correction and maintenance impact.
+
 - [bot rating adjustment](bot-rating-adjustment.md)
 - [brilliant native review validation](brilliant-native-review-validation.md)
 - [foundation 2026 10 28](foundation-2026-10-28.md)
