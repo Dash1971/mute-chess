@@ -37,6 +37,8 @@ native_fork = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(native_fork)
 native_pin = native_fork.read_pin(payload / 'deployment/lila/native-pin.json')
 native_identity = native_fork.verify_release(dev / 'sources/lila', native_pin, release_info)
+native_fork.verify_version(dev / 'sources/lila/conf/version.conf',
+                           dev / 'sources/lila/target/universal/stage/lib', native_pin['commit'])
 for repository, field in (('lila-ws', 'upstreamWs'),):
     actual = subprocess.check_output(['git', '-c', f'safe.directory={dev}/sources/{repository}',
         '-C', str(dev / 'sources' / repository), 'rev-parse', 'HEAD'], text=True).strip()

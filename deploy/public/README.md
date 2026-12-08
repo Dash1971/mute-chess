@@ -16,6 +16,11 @@ metadata in the public corresponding-source archive. Confirm the live
 X-NoSweat-Revision header after deployment. Delete merged feature branches.
 Never activate a feature branch and merge it later.
 
+Before marking an assembled candidate ready or pausing games, follow
+[candidate version checks and exact-package staging](candidate-staging.md).
+The new check/launcher path is pending rollout; it does not describe an already
+performed staging test. It adds no deployment controller or automatic approval.
+
 ## Security verification is a release completion requirement
 
 Every deployment must refresh the current-release security verification, including UI/style-only changes with unchanged dependencies. After activation, verify the actual libraries, compiled sanitizer and private runtime/backport fingerprints against the maintained inventory and the matching real build receipt. Preserve historical receipts. Record the active commit, native fork commit/tree, inventory hash, verification time and source evidence in `corresponding-source/SECURITY_VERIFICATION.json`, with the same current record at the existing `corresponding-source/SECURITY279_BUILD.json` report-reader path. Follow [the record format and completion check](../../docs/security-maintenance.md#every-deployment-completion-check).
@@ -156,12 +161,14 @@ with an expected pass or fix-specific fail written down for each. Resolve an
 unexpected baseline result before opening the window; do not drop a required
 security check to proceed.
 
-The existing version-generation block in `deploy/lila/configure.sh` must run
-before building an updated native pin. `conf/version.conf` is generated and
-ignored by Git: a clean checkout does not refresh it. Confirm the staged main
-JAR's `version.conf` and the matching receipt name the pinned commit before
-maintenance. This is the same identity requirement enforced by the committed
-artifact check; do not weaken it for a stale generated file. When restarting
+The existing version-generation step now also runs in `deploy/lila/build.sh`
+before native staging, followed by a check of the actual main JAR resource.
+`conf/version.conf` is generated and ignored by Git: source cleanliness alone
+does not verify it. Custom clean-build/test commands must call the same
+`native-fork.py prepare-version` and `verify-version` actions around staging.
+Run the packaged candidate check before declaring it ready and before maintenance.
+This enforces the same identity requirement as the live artifact check; do not
+weaken it for a stale generated file. When restarting
 application services, use the existing four-service start sequence so dependent
 services such as the gateway are brought back too.
 

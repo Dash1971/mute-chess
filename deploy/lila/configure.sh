@@ -2,6 +2,7 @@
 # Run only against the separate private development checkout.
 set -euo pipefail
 task_root=${1:?Usage: configure.sh /absolute/development/directory}
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 [[ "$task_root" = /* && "$task_root" != / ]] || exit 2
 mkdir -p "$task_root"/{config,data/mongo,data/redis,logs}
 umask 077
@@ -48,10 +49,7 @@ net.http.log = false
 mailer.primary.mock = true
 mailer.secondary.mock = true
 EOF
-(
-  cd "$task_root/sources/lila"
-  TZ=UTC git log -1 --date=iso-strict-local --pretty='format:app.version.commit = "%H"%napp.version.date = "%ad"' > conf/version.conf
-)
+python3 "$script_dir/native-fork.py" prepare-version "$task_root/sources/lila"
 cat > "$task_root/config/ws.conf" <<EOF
 include "application"
 include required(file("$task_root/config/secrets.conf"))
