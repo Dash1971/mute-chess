@@ -10,22 +10,25 @@ public deployment is described in [../public](../public/README.md).
 ## Sources and tools
 
 - Lila: the fork repository, commit and upstream base in [`native-pin.json`](native-pin.json).
-- WebSockets: `lichess-org/lila-ws` at `5089b84b5fe2da3f3e9e69d29363115cfddfc758`.
+- WebSockets: `lichess-org/lila-ws` at `8f11c5dc65f1cf95a5261747c45caead951c86ad`.
 - Check out native Lila with `python3 native-fork.py checkout SOURCE_DIRECTORY`.
   Apply only `patches/lila-ws-bind-address.patch` to the pinned lila-ws source;
-  it covers configurable loopback binding, Netty/Jackson dependency fixes, friend
-  public names, Racer room-existence checks, SRI validation and application-restart
+  it covers configurable loopback binding, Jackson dependency alignment, friend
+  public names, retained SRI regression tests and application-restart
   presence cleanup; see the
   [exact departure register](upstream-departures.json).
+  Upstream now supplies the Racer and SRI fixes; duplicate local hunks are removed.
   Verify the exact fork HEAD/tree and documented clean-source status before
   and after building. The remaining WebSocket patch is checked by `ws-source.py`.
   The native fork and WebSocket patch retain `security-dependencies.sbt`: Lila's Netty modules resolve
-  to 4.2.21.Final, lila-ws's to 4.2.19.Final, and Jackson core/datatype modules to 2.18.11 (#232). These
+  to 4.2.21.Final; lila-ws now selects that same version directly from upstream,
+  with no local Netty override. Jackson core/datatype modules remain aligned to 2.18.11 (#232). These
   security overrides retain the existing dependency graph and native behavior;
   recheck the resolved/staged JARs and remove overrides once upstream selects
   equivalent patched versions. Ubuntu package updates do not replace bundled JARs.
 - Java 21 JDK, Node 24.22.1, pnpm 12.9.0 and sbt 2.0.11. Use the checked-in
-  dependency lockfiles and the versions selected by each pinned Scala build.
+  dependency lockfiles and the versions selected by each pinned Scala build
+  (lila-ws now selects sbt 2.1.2 and Scala 3.10.1; the existing launcher and Java 21 work).
 - MongoDB Community 8.0.38 and Redis 8.2.11 with the recorded Lua metadata backport are
   installed under the development directory; no shared MongoDB/Redis service is
   reconfigured. MongoDB's archive is SHA-256 checked; sbt's launcher uses Maven's
@@ -41,6 +44,11 @@ terms. The integration scripts and retained WebSocket patch were prepared with
 OpenAI Codex assistance; upstream fixes retain their original provenance.
 Automated validation is recorded separately from human manual
 testing; no upstream contribution or claim of human testing is implied.
+
+WebSocket overrides must use `http.ports = [<private-port>]` with
+`http.host = "127.0.0.1"`. The new upstream default port list otherwise takes
+precedence over an old `http.port` override. The existing development and public
+installer templates use the new field while retaining their private ports.
 
 ## Prepare and build
 

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-12-03",
+  "reviewedAt": "2026-12-08",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
       "repository": "https://github.com/lichess-org/lila",
-      "commit": "22180fa12c0a03e872ab33f3aba93df1eede22dc",
+      "commit": "c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "9238d23677f843db30f02cbeb9c5692aee698982",
-        "tree": "531d6e58feb7787b8f539d920725fd5bc61662f4"
+        "commit": "237446754a02c55519870243814a6ad63887c3c8",
+        "tree": "a80e126db2cab919e79339044abe56c9ee08034e"
       },
       "securityBackports": [
         {
@@ -84,11 +84,11 @@
           "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained in the 2 December verified release. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. See docs/records/release-2026-12-02.md; reverify this control for each later release."
         }
       ],
-      "targetStatus": "Deployed and verified in the active release."
+      "targetStatus": "Undeployed upstream-sync release target (#447); require matching release/runtime security verification before treating as installed."
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",
-      "commit": "5089b84b5fe2da3f3e9e69d29363115cfddfc758",
+      "commit": "8f11c5dc65f1cf95a5261747c45caead951c86ad",
       "localPatch": "deploy/lila/patches/lila-ws-bind-address.patch",
       "securityBackports": [
         {
@@ -98,7 +98,8 @@
             "src/main/scala/Controller.scala",
             "src/main/scala/Mongo.scala"
           ],
-          "fix": "Require the native racer.race.<id> cache marker before constructing a Racer endpoint; retain public gateway denial."
+          "fix": "Require the native racer.race.<id> cache marker before constructing a Racer endpoint; retain public gateway denial.",
+          "provenance": "Included in the selected upstream ancestry; duplicate local hunks removed in #447. Existing regression tests remain. Require matching deployed class/runtime evidence before clearing the advisory."
         },
         {
           "commit": "bee9229a6d75f97386a9194bd5ca06eaa508076f",
@@ -108,9 +109,11 @@
             "src/main/scala/Controller.scala",
             "src/main/scala/model.scala"
           ],
-          "fix": "Explicitly flatMap Sri.read in controller and anonymous fallback to avoid inherited Option overload bypass; retain native accepted SRI semantics."
+          "fix": "Explicitly flatMap Sri.read in controller and anonymous fallback to avoid inherited Option overload bypass; retain native accepted SRI semantics.",
+          "provenance": "Included in the selected upstream ancestry; duplicate local hunks removed in #447. Existing regression tests remain. Require matching deployed class/runtime evidence before clearing the advisory."
         }
-      ]
+      ],
+      "targetStatus": "Undeployed source target; isolated Java 21 build/test/stage passed. Verify active WS classes and JARs during the authorized batch release."
     },
     "lila-gif": {
       "repository": "https://github.com/lichess-org/lila-gif",
@@ -165,8 +168,8 @@
       "org.jsoup:jsoup": "1.23.2",
       "com.google.guava:guava": "33.7.2-jre",
       "com.sun.mail:jakarta.mail": "1.6.8",
-      "source": "Candidate Lila security-dependencies.sbt and staged jars select Netty 4.2.21.Final; unchanged separately pinned lila-ws selects 4.2.19.Final. Jackson and other listed targets apply to their existing components. Verify actual lila/lib and ws/lib jars separately at deployment.",
-      "lila-ws Netty": "4.2.19.Final"
+      "source": "Lila retains its patched Netty 4.2.21.Final alignment; selected upstream lila-ws now supplies Netty 4.2.21.Final directly with no local Netty override. Isolated staged WS jars confirmed Netty 4.2.21.Final and Jackson 2.18.11. These are release targets, not installation proof; verify both running lila/lib and ws/lib against the matching build receipt at deployment.",
+      "lila-ws Netty": "4.2.21.Final"
     },
     "python": {
       "onnxruntime": "1.31.1",
@@ -236,7 +239,7 @@
       "advisory": "GHSA-7cfw-w2rf-f3jc",
       "priorAdvisory": "GHSA-474x-hrwr-fgx4",
       "status": "fixed-in-deployed-release; verify matching build and active-release evidence",
-      "context": "Issue #426 raised the translation-build parser from 5.12.0 to 5.12.1 for GHSA-7cfw-w2rf-f3jc. The frozen native lock selects fast-xml-builder 1.3.2. The generator reads checked-in XML without user-supplied validation. The installed package, full native build and active-release security receipt were verified at deployment."
+      "context": "Issue #426 raised the translation-build parser from 5.12.0 to 5.12.1 for GHSA-7cfw-w2rf-f3jc. The frozen native lock selects fast-xml-builder 1.3.2. The generator reads checked-in XML without user-supplied validation. The installed package, full native build and active-release security receipt were verified at deployment. Upstream c24d8ea now includes 5.12.1 directly; #447 removes the redundant exact manifest pin while retaining the frozen 5.12.1 resolution."
     },
     "ws": {
       "version": "8.23.0",
@@ -442,6 +445,34 @@
       ],
       "status": "fixed-in-pinned-source",
       "evidence": "The deployed 3 December native pin and this new source target both keep ForumPostApi.makePost from calling onCreate for anonMod posts; only logAnonPost runs. The timeline event and interested-user fanout described by this advisory therefore do not occur for anonymous moderator posts. Verify the matching native commit/tree and compiled forum class at deployment before clearing."
+    },
+    {
+      "ids": [
+        "GHSA-33vp-rvc9-33x9"
+      ],
+      "status": "fixed-in-pinned-source",
+      "evidence": "Upstream fix eff1b8d61efdd031c5d32dfdc8581ef1d99cbce6 (private broadcast PGN access guard) is an ancestor of selected c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa. Existing focused gateway/feature guards remain. Source ancestry is not deployed evidence: match the active native commit/tree and compiled classes to the real build receipt before clearing."
+    },
+    {
+      "ids": [
+        "GHSA-xr77-j2mr-26mm"
+      ],
+      "status": "fixed-in-pinned-source",
+      "evidence": "Upstream fix 9301f22a542e534cedf648fafae840f7cd808674 (Insights ViewBlurs access control) is an ancestor of selected c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa. Existing focused gateway/feature guards remain. Source ancestry is not deployed evidence: match the active native commit/tree and compiled classes to the real build receipt before clearing."
+    },
+    {
+      "ids": [
+        "GHSA-r8cm-5xw5-3ch8"
+      ],
+      "status": "fixed-in-pinned-source",
+      "evidence": "Upstream fix ad2f493448a3be005d6e4677173137d806ba16a9 (self-report ownership validation) is an ancestor of selected c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa. Existing focused gateway/feature guards remain. Source ancestry is not deployed evidence: match the active native commit/tree and compiled classes to the real build receipt before clearing."
+    },
+    {
+      "ids": [
+        "GHSA-gxx3-358h-4cgg"
+      ],
+      "status": "fixed-in-pinned-source",
+      "evidence": "Upstream fix bd2a3372721e205111039f6e09949c5024c18bd9 (lobby SRI identity validation) is an ancestor of selected c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa. Existing focused gateway/feature guards remain. Source ancestry is not deployed evidence: match the active native commit/tree and compiled classes to the real build receipt before clearing."
     }
   ],
   "dailyReportRules": [
