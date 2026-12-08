@@ -54,8 +54,11 @@ use the reviewed installer/configuration path when activating this candidate.
 No live configuration was edited during preparation.
 
 Upstream now provides Racer room-existence and SRI validation, and Netty
-4.2.21.Final directly. Remove their duplicate local hunks/Netty override. Keep
-Jackson 2.18.11 alignment, public friend names, restart-safe managed presence
+4.2.21.Final for core modules directly. Remove the duplicate security-fix hunks
+and the broad Netty override. Staged-JAR validation found Lettuce still selected
+`netty-codec-dns` and `netty-resolver-dns` 4.2.17.Final, so retain pins for only
+those two modules at 4.2.21.Final. Keep Jackson 2.18.11 alignment, public friend
+names, restart-safe managed presence
 and all existing WebSocket regression suites. The exact departure register
 shrinks from 485 to 484 Lila application paths and from 16 to 13 WebSocket paths.
 

@@ -168,7 +168,7 @@
       "org.jsoup:jsoup": "1.23.2",
       "com.google.guava:guava": "33.7.2-jre",
       "com.sun.mail:jakarta.mail": "1.6.8",
-      "source": "Lila retains its patched Netty 4.2.21.Final alignment; selected upstream lila-ws now supplies Netty 4.2.21.Final directly with no local Netty override. Isolated staged WS jars confirmed Netty 4.2.21.Final and Jackson 2.18.11. These are release targets, not installation proof; verify both running lila/lib and ws/lib against the matching build receipt at deployment.",
+      "source": "Lila retains its patched Netty 4.2.21.Final alignment; selected upstream lila-ws now supplies Netty 4.2.21.Final directly with only two transitive DNS modules pinned locally to avoid Lettuce selecting 4.2.17.Final. Isolated staged WS jars confirmed Netty 4.2.21.Final and Jackson 2.18.11. These are release targets, not installation proof; verify both running lila/lib and ws/lib against the matching build receipt at deployment.",
       "lila-ws Netty": "4.2.21.Final"
     },
     "python": {

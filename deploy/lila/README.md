@@ -21,8 +21,8 @@ public deployment is described in [../public](../public/README.md).
   Verify the exact fork HEAD/tree and documented clean-source status before
   and after building. The remaining WebSocket patch is checked by `ws-source.py`.
   The native fork and WebSocket patch retain `security-dependencies.sbt`: Lila's Netty modules resolve
-  to 4.2.21.Final; lila-ws now selects that same version directly from upstream,
-  with no local Netty override. Jackson core/datatype modules remain aligned to 2.18.11 (#232). These
+  to 4.2.21.Final; lila-ws selects its core Netty modules directly from upstream,
+  with only two DNS transitive modules aligned to 4.2.21.Final locally. Jackson core/datatype modules remain aligned to 2.18.11 (#232). These
   security overrides retain the existing dependency graph and native behavior;
   recheck the resolved/staged JARs and remove overrides once upstream selects
   equivalent patched versions. Ubuntu package updates do not replace bundled JARs.
