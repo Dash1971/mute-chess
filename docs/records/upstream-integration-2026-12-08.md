@@ -21,7 +21,9 @@ pin and [#445](https://github.com/Dash1971/mute-chess/pull/445) owns the shared 
 Merge the native classifier, retarget the native upstream PR to main, then
 integrate its companion and the guide as one release batch. Refresh pins to
 actual merged native commits/trees if GitHub creates a different merge commit.
-Keep native merge history; never squash away the upstream second parent.
+Fast-forward the fork’s untouched `master` mirror from `22180fa12c` to
+`c24d8ea79f` at merge time. Keep native merge history; never squash away the
+upstream second parent.
 The unrelated native win-rate experiment #12 is outside this batch.
 
 ## Resolutions and retained behavior
@@ -47,11 +49,19 @@ CSS constant changes.
 
 WebSocket application configuration and Netty binding had two conflicts. Keep
 upstream's multi-port implementation and apply the existing configurable host
-to every bind. Templates now specify `http.ports = [29664]` for public installation
-and `[19664]` for development, both with `http.host = "127.0.0.1"`.
-The upstream default list otherwise wins over a legacy `http.port` override;
-use the reviewed installer/configuration path when activating this candidate.
+to every bind. Both templates retain the scalar `http.port` and the list
+`http.ports` with the same private port (29664 for public installation, 19664
+for development), and `http.host = "127.0.0.1"`. The new server uses the list;
+the serving older server uses the scalar. This keeps a symlink-only rollback
+on the correct port while the shared configuration remains in place.
+The scalar-only predecessor was insufficient for the new default port list;
+the first candidate’s list-only templates were insufficient for rollback.
 No live configuration was edited during preparation.
+
+Review regression: the rollback test failed on both original candidate templates
+(the old reader would select default 9664 instead of 29664/19664). With both
+keys present, old- and new-reader tests pass for both templates, including the
+loopback binding assertion.
 
 Upstream now provides Racer room-existence and SRI validation, and Netty
 4.2.21.Final for core modules directly. Remove the duplicate security-fix hunks

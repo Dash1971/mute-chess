@@ -45,10 +45,12 @@ OpenAI Codex assistance; upstream fixes retain their original provenance.
 Automated validation is recorded separately from human manual
 testing; no upstream contribution or claim of human testing is implied.
 
-WebSocket overrides must use `http.ports = [<private-port>]` with
-`http.host = "127.0.0.1"`. The new upstream default port list otherwise takes
-precedence over an old `http.port` override. The existing development and public
-installer templates use the new field while retaining their private ports.
+WebSocket overrides retain both `http.port = <private-port>` and
+`http.ports = [<private-port>]`, with `http.host = "127.0.0.1"`.
+The new upstream server uses the list; the previous server uses the scalar.
+Keeping both equal preserves the private listener when rolling back by switching
+`current` without rewriting the shared configuration. The development and public
+installer templates retain their existing ports in both fields.
 
 ## Prepare and build
 
