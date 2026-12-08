@@ -174,5 +174,5 @@ None of this changes clocks, ratings, analysis arrows, native accuracy or ACPL.
   track implementation of this shared contract. This page documents that target;
   the linked PRs and releases determine when each app ships it.
 - The static diagrams reuse Colin M. L. Burnett's chess pieces from Lichess's
-  `public/piece/cburnett` assets, under GPL-3.0-or-later. They are FEN-derived
+  `public/piece/cburnett` assets, under GPL-2.0-or-later (see Lichess’s `COPYING.md`). They are FEN-derived
   documentation diagrams, not screenshots of application overlays.
