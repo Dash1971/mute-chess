@@ -40,7 +40,7 @@ start_unit() {
   shift 2
   if systemctl --user is-active --quiet "$name"; then return; fi
   systemd-run --user --collect --unit "$name" \
-    --property="WorkingDirectory=$app_root" \
+    --property="WorkingDirectory=$task_root/sources/lila" \
     --property=NoNewPrivileges=yes --property="MemoryMax=$memory" \
     --property=Restart=on-failure --property=RestartSec=5 \
     --setenv="LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "$@"

@@ -68,6 +68,8 @@ at `STAGING_ROOT/config/application.conf`; its secrets and data references must
 remain private. Do not put `version.conf` beside that configuration or override
 `app.version.commit`: the embedded candidate resource must supply it. The
 launcher overrides the app/public-asset root to the package directory.
+The existing private working directory and logging configuration remain outside
+the package, so the native logger's `application.home` does not create logs in it.
 
 Keep the existing midnight cutoff enabled and active; its existing user timer
 must stop the five private staging services at the next midnight in Asia/Tokyo.

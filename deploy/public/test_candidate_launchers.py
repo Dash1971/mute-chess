@@ -71,6 +71,7 @@ if name=='systemctl':
         self.assertIn(str(self.fixture.root / "lila/lib/*"), app)
         self.assertIn(str(self.fixture.root / "ws/lib/*"), ws)
         self.assertIn("-Dconfig.file=" + str(self.private / "config/application.conf"), app)
+        self.assertIn("--property=WorkingDirectory=" + str(self.private / "sources/lila"), app)
         self.assertIn("-Dplay.mode=prod", app)
         self.assertIn("-Dnosweat.activity.enabled=false", app)
 
