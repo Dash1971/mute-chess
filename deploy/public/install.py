@@ -195,6 +195,7 @@ nosweat.adapterUrl = "http://127.0.0.1:29665"
 include required(file("/etc/nosweatchess/secrets.conf"))
 http.host = "127.0.0.1"
 http.port = 29664
+http.ports = [29664]
 http.use-nginx-forwarded-ip = true
 mongo.uri = "mongodb://127.0.0.1:27019/nosweat?appName=nosweatchess-ws"
 redis.uri = "redis://127.0.0.1:16380"

@@ -57,6 +57,7 @@ include "application"
 include required(file("$task_root/config/secrets.conf"))
 http.host = "127.0.0.1"
 http.port = 19664
+http.ports = [19664]
 http.use-nginx-forwarded-ip = false
 mongo.uri = "mongodb://127.0.0.1:27018/nosweat_lila_dev?appName=nosweat-lila-ws-dev"
 redis.uri = "redis://127.0.0.1:16379"

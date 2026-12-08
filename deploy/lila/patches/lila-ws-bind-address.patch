@@ -1,25 +1,12 @@
 diff --git a/src/main/resources/application.conf b/src/main/resources/application.conf
-index 7183ff2..e655a3d 100644
+index 13e1802..7ec15ce 100644
 --- a/src/main/resources/application.conf
 +++ b/src/main/resources/application.conf
 @@ -1,3 +1,4 @@
 +http.host = "0.0.0.0"
- http.port = 9664
+ # http.port = 9664 # deprecated, use http.ports instead
+ http.ports = [ 9664 ]
  http.use-nginx-forwarded-ip = no
- mongo.uri = "mongodb://localhost:27017/lichess?appName=lila-ws"
-diff --git a/src/main/scala/Auth.scala b/src/main/scala/Auth.scala
-index bcc9765..c700a2c 100644
---- a/src/main/scala/Auth.scala
-+++ b/src/main/scala/Auth.scala
-@@ -39,7 +39,7 @@ final class Auth(mongo: Mongo, seenAt: SeenAtUpdate, config: Config)(using Execu
-         case _ => None
- 
-   private def sriFromReq(req: RequestHeader): Option[Sri] =
--    Sri.from(req.uncheckedSri)
-+    req.uncheckedSri.flatMap(Sri.read)
- 
-   def anonSecretFromReq(req: RequestHeader): Option[String] =
-     sidFromReq(req) orElse sriFromReq(req).map(_.value)
 diff --git a/src/main/scala/Clients.scala b/src/main/scala/Clients.scala
 index e497f0c..9451ec5 100644
 --- a/src/main/scala/Clients.scala
@@ -61,43 +48,6 @@ index e497f0c..9451ec5 100644
 +        case Control.ApiStopped(user, client) =>
 +          if apiClients.get(user).contains(client) then apiClients.remove(user)
 +          Behaviors.same
-diff --git a/src/main/scala/Controller.scala b/src/main/scala/Controller.scala
-index 6ca7370..08306b2 100644
---- a/src/main/scala/Controller.scala
-+++ b/src/main/scala/Controller.scala
-@@ -228,14 +228,15 @@ final class Controller(
- 
-   def racer(id: Racer.Id, header: RequestHeader) =
-     WebSocket(header): req =>
--      Future.successful:
--        req.user
--          .match
--            case Some(u) => Option(Racer.PlayerId.User(u))
--            case None => auth.sidFromReq(header).map(Racer.PlayerId.Anon.apply)
--          .match
--            case None => notFound
--            case Some(pid) =>
-+      for exists <- mongo.raceExists(id)
-+      yield
-+        if !exists then notFound
-+        else
-+          req.user
-+            .match
-+              case Some(u) => Option(Racer.PlayerId.User(u))
-+              case None => auth.sidFromReq(header).map(Racer.PlayerId.Anon.apply)
-+            .fold(notFound): pid =>
-               endpoint(
-                 name = "racer",
-                 behavior = emit =>
-@@ -269,7 +270,7 @@ final class Controller(
-           f(Req(req, sri, authResult))
- 
-   private def ValidSri(header: RequestHeader)(f: Sri => Response): Response =
--    Sri.from(header.uncheckedSri) match
-+    header.uncheckedSri.flatMap(Sri.read) match
-       case Some(validSri) => f(validSri)
-       case None => Future.successful(Left(HttpResponseStatus.BAD_REQUEST))
- 
 diff --git a/src/main/scala/FriendList.scala b/src/main/scala/FriendList.scala
 index 3ce3dda..8c1c615 100644
 --- a/src/main/scala/FriendList.scala
@@ -145,7 +95,7 @@ index 71b3f36..0546833 100644
      case VersioningReady =>
        logger.info("#################### LILA VERSIONING READY ####################")
 diff --git a/src/main/scala/Mongo.scala b/src/main/scala/Mongo.scala
-index ec8364d..f996164 100644
+index 1d27099..f996164 100644
 --- a/src/main/scala/Mongo.scala
 +++ b/src/main/scala/Mongo.scala
 @@ -242,7 +242,13 @@ final class Mongo(config: Config)(using Executor)(using cacheApi: util.CacheApi)
@@ -173,15 +123,6 @@ index ec8364d..f996164 100644
  
    def loadFollowed(userId: User.Id): Future[Iterable[User.Id]] =
      relationColl.flatMap:
-@@ -319,6 +326,8 @@ final class Mongo(config: Config)(using Executor)(using cacheApi: util.CacheApi)
-         v <- doc.getAsOpt[A]("v")
-       yield v
- 
-+  def raceExists(id: Racer.Id) = cache.get[Boolean](s"racer.race.$id").map(_.isDefined)
-+
-   private def idExists[Id: BSONWriter](id: Id)(coll: BSONCollection): Future[Boolean] =
-     exists(coll, BSONDocument("_id" -> id))
- 
 diff --git a/src/main/scala/RoundCrowd.scala b/src/main/scala/RoundCrowd.scala
 index 1bb9279..5b4a0d9 100644
 --- a/src/main/scala/RoundCrowd.scala
@@ -265,76 +206,41 @@ index a7524f9..a8599a6 100644
            )
            .add("patron" -> user.data.patron.isDefined) // # app BC
            .add("patronColor" -> user.data.patron)
-diff --git a/src/main/scala/model.scala b/src/main/scala/model.scala
-index 1964951..7fd03cc 100644
---- a/src/main/scala/model.scala
-+++ b/src/main/scala/model.scala
-@@ -94,7 +94,7 @@ object Racer:
- opaque type Sri = String
- object Sri extends OpaqueString[Sri]:
-   def random() = Sri(SecureRandom.nextString(12))
--  def from(str: String): Option[Sri] = Option.unless(str.contains(' '))(str)
-+  def read(str: String): Option[Sri] = Option.unless(str.contains(' '))(str)
- 
- opaque type Flag = String
- object Flag extends OpaqueString[Flag]:
 diff --git a/src/main/scala/netty/NettyServer.scala b/src/main/scala/netty/NettyServer.scala
-index c9bd110..a7279ae 100644
+index 7900425..e056470 100644
 --- a/src/main/scala/netty/NettyServer.scala
 +++ b/src/main/scala/netty/NettyServer.scala
-@@ -23,6 +23,7 @@ final class NettyServer(
-   def start(): Unit =
+@@ -27,6 +27,7 @@ final class NettyServer(
  
      logger.info("Start")
+ 
 +    val host = config.getString("http.host")
-     val port = config.getInt("http.port")
-     val useNginxForwardedIp = config.getBoolean("http.use-nginx-forwarded-ip")
-     try
-@@ -41,9 +42,9 @@ final class NettyServer(
-               pipeline.addLast(FrameHandler())
-         )
+     val ports: List[Int] = try config.getIntList("http.ports").asScala.toList.map(_.toInt)
+     catch case _: ConfigException => List(config.getInt("http.port"))
+     logger.info(s"Ports to bind: ${ports.mkString(", ")}")
+@@ -50,7 +51,7 @@ final class NettyServer(
  
--      val server = boot.bind(port).sync().channel()
-+      val server = boot.bind(host, port).sync().channel()
- 
--      logger.info(s"Listening to $port")
-+      logger.info(s"Listening to $host:$port")
- 
-       server.closeFuture().sync()
- 
+       val channels: List[ChannelFuture] = ports.map { p =>
+         logger.info(s"Will bind port $p")
+-        val channel = boot.bind(p).sync().channel()
++        val channel = boot.bind(host, p).sync().channel()
+         logger.info(s"Bound port $p")
+         channel
+           .closeFuture()
 diff --git a/security-dependencies.sbt b/security-dependencies.sbt
 new file mode 100644
-index 0000000..1ac44b3
+index 0000000..66b07e4
 --- /dev/null
 +++ b/security-dependencies.sbt
-@@ -0,0 +1,30 @@
-+// Security-only alignment of transitive runtime dependencies (#232).
-+// Overrides retain the existing dependency graph and native application behavior.
+@@ -0,0 +1,11 @@
++// Retain the existing patched Jackson 2.x alignment (#232).
++// Upstream supplies Netty 4.2.21.Final except Lettuce DNS transitives; align only those.
 +ThisBuild / dependencyOverrides ++= {
-+  val nettyVersion = "4.2.19.Final"
 +  val jacksonVersion = "2.18.11"
-+  Seq(
-+    "netty-buffer",
-+    "netty-codec",
-+    "netty-codec-base",
-+    "netty-codec-compression",
-+    "netty-codec-dns",
-+    "netty-codec-http",
-+    "netty-codec-http2",
-+    "netty-common",
-+    "netty-handler",
-+    "netty-handler-proxy",
-+    "netty-resolver",
-+    "netty-resolver-dns",
-+    "netty-transport",
-+    "netty-transport-classes-epoll",
-+    "netty-transport-classes-kqueue",
-+    "netty-transport-native-epoll",
-+    "netty-transport-native-kqueue",
-+    "netty-transport-native-unix-common"
-+  ).map("io.netty" % _ % nettyVersion) ++
++  Seq("netty-codec-dns", "netty-resolver-dns")
++    .map("io.netty" % _ % "4.2.21.Final") ++
 +    Seq("jackson-annotations", "jackson-core", "jackson-databind")
-+      .map("com.fasterxml.jackson.core" % _ % jacksonVersion) ++
++    .map("com.fasterxml.jackson.core" % _ % jacksonVersion) ++
 +    Seq("jackson-datatype-jdk8", "jackson-datatype-jsr310")
 +      .map("com.fasterxml.jackson.datatype" % _ % jacksonVersion)
 +}

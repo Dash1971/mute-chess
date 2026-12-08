@@ -82,7 +82,7 @@ jobs:
         run: |
           python deploy/lila/native-fork.py checkout /tmp/lila
           git init /tmp/lila-ws
-          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git 5089b84b5fe2da3f3e9e69d29363115cfddfc758
+          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git 8f11c5dc65f1cf95a5261747c45caead951c86ad
           git -C /tmp/lila-ws checkout --detach FETCH_HEAD
           git -C /tmp/lila-ws apply --check "$GITHUB_WORKSPACE/deploy/lila/patches/lila-ws-bind-address.patch"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -115,7 +115,7 @@ jobs:
       - name: Prepare the pinned WebSocket presence sources
         run: |
           git init /tmp/lila-ws
-          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git 5089b84b5fe2da3f3e9e69d29363115cfddfc758
+          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git 8f11c5dc65f1cf95a5261747c45caead951c86ad
           git -C /tmp/lila-ws checkout --detach FETCH_HEAD
           git -C /tmp/lila-ws apply "$GITHUB_WORKSPACE/deploy/lila/patches/lila-ws-bind-address.patch"
           python deploy/lila/ws-source.py /tmp/lila-ws deploy/lila/patches/lila-ws-bind-address.patch
