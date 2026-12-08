@@ -37,7 +37,19 @@ This is a separate runtime from the private development stack and the retired
 Node prototype. Codex assisted implementation and automated verification; no
 human manual acceptance or upstream contribution is claimed.
 
-`install.py PAYLOAD` runs as root on the dedicated Ubuntu host. It creates the
+`install.py assemble PAYLOAD CANDIDATE --expected-main COMMIT --build-receipt RECEIPT.json`
+uses the verified build tree and original receipt to create a new read-only
+candidate while games remain open, without root, account/configuration changes,
+service operations or switching `current`. Put the matching receipt in the
+payload and record its SHA256 in `RELEASE.json`. Seal and test that candidate
+using [exact-package staging](candidate-staging.md).
+
+`install.py activate ARCHIVE --sha256 APPROVED_SHA256 --expected-main COMMIT --build-receipt RECEIPT.json`
+runs as root during the existing stopped-stack maintenance procedure. It checks
+and installs the tested archive, preserves external settings/secrets and applies
+service isolation; it does not rebuild or start
+the application stack. Existing host runtimes/data are reused. Only a first
+installation adds `--initialize` for runtime provisioning and data seeding. That creates the
 separate `nosweat-{gateway,app,ws,adapter,mongo,redis,gif}` service accounts,
 root-owned releases under `/opt/nosweatchess`,
 separate secrets under `/etc/nosweatchess`, and data under `/srv/nosweatchess`.
@@ -59,11 +71,11 @@ recorded in the [dated owner decision](../../docs/decisions/analysis-and-learnin
 Include `design/quiet-signal` and `design/logo-explorations/final` (excluding
 `node_modules` and Python environments). The installer checks for the brand sources
 before preparing a release and includes them with the corresponding-source archive.
-The installer copies staged Java libraries and builds an independent Python
-environment. The external model is SHA-256 verified. Keep keys and data out of
+Assembly copies staged Java libraries. First-install activation provisions the
+independent Python environment and SHA-256 verifies the external model. Keep keys and data out of
 the payload and source archive.
 
-Managed catalog data comes from the payload's `lila-adapter`: the installer
+Managed catalog data comes from the payload's `lila-adapter`: assembly
 runs `stage-catalog.mjs` on the assembled release, then verifies both generated
 JSON files against those same canonical inputs. Source-only native builds stay
 clean; the fork no longer contains a second roster or alias map. Custom release

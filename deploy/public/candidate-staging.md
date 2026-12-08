@@ -20,12 +20,19 @@ python3 deploy/lila/native-fork.py prepare-version "$BUILD_ROOT/sources/lila"
 python3 deploy/lila/native-fork.py verify-version "$BUILD_ROOT/sources/lila"
 ```
 
-Assemble the complete release using the existing packaging procedure, with its
-real build receipt and corresponding source. Before writing a candidate-ready
-record, run this **read-only** check from the reviewed Mute checkout:
+Place the original matching build receipt at `PAYLOAD/$BUILD_RECEIPT` and its
+SHA256 in `RELEASE.json` as `buildReceiptSha256`. From the reviewed Mute checkout,
+assemble the complete release into a **new, absent** output directory while
+production games remain open. Assembly uses the existing verified build tree;
+it needs no root access, creates no accounts, writes no `/etc` settings, and
+does not inspect, stop or start services or switch `current`. It includes the
+receipt and corresponding source, checks the packaged version, then makes the
+output read-only:
 
 ```sh
 RELEASE_MAIN=$(python3 deploy/public/verify-main.py)
+python3 deploy/public/install.py assemble "$PAYLOAD" "$CANDIDATE" \
+  --expected-main "$RELEASE_MAIN" --build-receipt "$BUILD_RECEIPT"
 python3 deploy/public/verify-candidate.py "$CANDIDATE" \
   --expected-main "$RELEASE_MAIN" --build-receipt "$BUILD_RECEIPT" \
   > "$EVIDENCE/candidate-version.json"
@@ -52,6 +59,7 @@ testing. Using the existing archive/copy tools:
 
 ```sh
 COPYFILE_DISABLE=1 tar -czf "$RELEASE_ARCHIVE" -C "$CANDIDATE" .
+chmod a-w "$RELEASE_ARCHIVE"
 sha256sum "$RELEASE_ARCHIVE" > "$EVIDENCE/release-archive.sha256"
 ```
 
@@ -119,12 +127,37 @@ Only after the package test passes and production deployment is authorized:
    another staging test. Do not rebuild, restage, patch a JAR or rewrite release
    metadata during promotion. Environment settings/data remain external.
 4. Follow the existing baseline, drain, encrypted backup, maintenance wrapper,
-   four-service cutover and live-check sequence. Reopen when critical gates pass
-   and finish fresh security publication/classifier collection with games open.
+   stopped-stack cutover and live-check sequence. Inside the existing maintenance
+   wrapper, with all seven public `nosweatchess-*` roles stopped, activate the
+   approved archive using the reviewed installer:
 
-A staging pass does not authorize production deployment. Do not run the fresh
-installation script against an assembled upgrade candidate: that script copies
-from the build tree and is not promotion of the tested archive.
+   ```sh
+   sudo python3 deploy/public/install.py activate "$RELEASE_ARCHIVE" \
+     --sha256 "$APPROVED_ARCHIVE_SHA256" \
+     --expected-main "$RELEASE_MAIN" --build-receipt "$BUILD_RECEIPT"
+   ```
+
+   `APPROVED_ARCHIVE_SHA256` is the digest retained with staging acceptance,
+   not a newly accepted checksum of an untested file. Activation verifies that
+   digest and safely extracts the **same open archive**, rechecks its packaged
+   version, and rejects an existing destination. It installs that directory at
+   `/opt/nosweatchess/releases/main-<main-prefix>-<archive-hash-prefix>`, with
+   root ownership and read-only package permissions. It uses the existing
+   external runtimes, model, secrets and data; it never reads native build
+   outputs or regenerates assets, catalogs, JARs, receipts or source archives.
+   It preserves the existing external host settings and secrets, switches
+   `current`, and applies the existing service isolation checks. First-install
+   initialization writes the retained host configuration templates.
+   It does not start the application stack. Continue the existing service-start
+   and live checks, reopen when critical gates pass, and finish fresh security
+   publication/classifier collection with games open.
+
+A staging pass does not authorize production deployment. Do not run `assemble`
+again during promotion: activation consumes the tested archive. The optional
+`activate --initialize` flag is **only for a first installation**. It retains
+the prior installer's explicit runtime/model provisioning and initial puzzle and
+lesson imports (requiring the existing external full puzzle archive and host
+tools). Normal upgrades omit it and do not repeat data seeding or runtime installs.
 
 Fresh security-verification records and the updated corresponding-source archive
 remain post-activation completion outputs under the existing policy. Publishing
