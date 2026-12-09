@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-12-08",
+  "reviewedAt": "2026-12-10",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
@@ -124,8 +124,8 @@
   },
   "runtime": {
     "hostOS": {
-      "kernel": "7.0.0-44-generic",
-      "kernelPackageVersion": "7.0.0-44.44",
+      "kernel": "7.0.0-48-generic",
+      "kernelPackageVersion": "7.0.0-48.48",
       "python3-jwt": "2.10.1-4ubuntu1.5",
       "openjdk-21": "21.0.13.1+2-1~26.04.1",
       "securityNotices": [
@@ -143,12 +143,12 @@
       "location": "/opt/nosweatchess/tools/node"
     },
     "mongodb": {
-      "version": "8.0.38",
+      "version": "8.0.40",
       "location": "/opt/nosweatchess/tools/mongodb/bin/mongod",
       "exposure": "loopback27019; app/ws/root identities only",
-      "maintenance": "Private binary; not updated by host APT. Security fixes through 8.0.37; 8.0.38 packaging follow-up.",
-      "source": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-8.0.38.tgz",
-      "sourceSha256": "2885d4382bd47b96bfaf3edc7dec0ef44463e3e2a79479f584d20deb6182cda9"
+      "maintenance": "Private binary; not updated by host APT. 8.0.40 includes the December 8 security fixes; verify installed and running binary hashes.",
+      "source": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-8.0.40.tgz",
+      "sourceSha256": "edaa3ca6b02ee9f48b980fbd435b463701dc24a881bd071739241d4aadafa9fa"
     },
     "redis": {
       "version": "8.2.11",
@@ -277,7 +277,7 @@
         "CVE-2026-103965"
       ],
       "status": "not-affected-at-reviewed-version",
-      "evidence": "MongoDB CNA8.0 affected range is <8.0.34; reviewed target8.0.38 is newer."
+      "evidence": "MongoDB CNA8.0 affected range is <8.0.34; reviewed target8.0.40 is newer."
     },
     {
       "ids": [
@@ -329,7 +329,7 @@
         "CVE-2026-118383"
       ],
       "status": "not-affected-at-reviewed-version",
-      "evidence": "MongoDB CNA8.0 affected ranges end before8.0.37; target8.0.38 includes these fixes. CVE-2026-118383 additionally concerns replica-set members; our service is standalone."
+      "evidence": "MongoDB CNA8.0 affected ranges end before8.0.37; target8.0.40 includes these fixes. CVE-2026-118383 additionally concerns replica-set members; our service is standalone."
     },
     {
       "ids": [
@@ -340,6 +340,24 @@
       ],
       "status": "not-affected-branch",
       "evidence": "MongoDB CNA affected versions are9.0 before9.0.7, not8.0."
+    },
+    {
+      "ids": [
+        "CVE-2026-141604",
+        "CVE-2026-141617",
+        "CVE-2026-147581",
+        "CVE-2026-147582",
+        "CVE-2026-147583"
+      ],
+      "status": "not-affected-at-reviewed-version",
+      "evidence": "MongoDB's December 8 release notes list these fixes in the public 8.0.40 release. The older 8.0.38 runtime is affected by the published 8.0 ranges; clear only after matching installed and running 8.0.40, current verification and reviewed inventory."
+    },
+    {
+      "ids": [
+        "CVE-2026-147580"
+      ],
+      "status": "not-affected-branch",
+      "evidence": "The MongoDB CNA CVE record lists only Server 9.0 before 9.0.9; the Mute server uses the 8.0 branch."
     },
     {
       "ids": [
