@@ -29,11 +29,16 @@ case "$component" in
       source_dir=lila-ws
       heap=2g
       processors=1
+    else
+      python3 "$script_dir/native-fork.py" prepare-version "$task_root/sources/lila"
     fi
     cd "$task_root/sources/$source_dir"
-    exec nice -n 10 "$JAVA_HOME/bin/java" -Xms256m "-Xmx$heap" -Xss2m \
+    nice -n 10 "$JAVA_HOME/bin/java" -Xms256m "-Xmx$heap" -Xss2m \
       "-XX:ActiveProcessorCount=$processors" -Dsbt.task.cpus=2 -Dsbt.supershell=false \
       -Dsbt.log.noformat=true -jar "$task_root/tools/sbt-launch-2.0.11.jar" stage
+    if [[ "$component" == lila ]]; then
+      python3 "$script_dir/native-fork.py" verify-version "$task_root/sources/lila"
+    fi
     ;;
   *) exit 2 ;;
 esac
