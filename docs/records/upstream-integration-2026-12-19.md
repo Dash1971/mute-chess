@@ -9,8 +9,8 @@ changed by preparing this candidate.
 
 - Native upstream: `c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa` →
   `e3d5db6a1e911daca10dcb10c9cd7deeaf802ee1` (95 commits).
-- Native merge candidate: `743267296719eea639b518db2f86e1c9f182a32d`, tree
-  `44bc2af9c032d9cd66e378585ca030deb9fc148e`.
+- Native merge candidate: `0029e3e2d4fb6e163d949dfec55341f205f10c21`, tree
+  `73cfa4a156dd3a22a2b06a011a3ca7b37feac56f`.
 - WebSockets: `8f11c5dc65f1cf95a5261747c45caead951c86ad` →
   `c67d5530b9470c1134cc566c474cf9500b21abb6` (one Netty dependency update).
 
@@ -77,7 +77,9 @@ installing it is outside this application-source sync.
 
 ## Validation boundary
 
-Initial local checks pass: the exact departure/derived-copy check, all 18 native
+The isolated frozen dependency install and all 500 native UI tests pass,
+including both bound-primary regressions. New translation-key parity was checked
+across all ten supported catalogs. Local checks also pass: the exact departure/derived-copy check, all 18 native
 source-helper tests, all 53 deployment tests, and the new source-shape guard
 against the actual candidate files. These are automated source checks, not
 human browser acceptance. Final native/companion CI and isolated build results
