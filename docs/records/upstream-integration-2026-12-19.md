@@ -9,8 +9,8 @@ changed by preparing this candidate.
 
 - Native upstream: `c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa` →
   `e3d5db6a1e911daca10dcb10c9cd7deeaf802ee1` (95 commits).
-- Native merge candidate: `0029e3e2d4fb6e163d949dfec55341f205f10c21`, tree
-  `73cfa4a156dd3a22a2b06a011a3ca7b37feac56f`.
+- Native merge candidate: `dbcc0cd2c27f52d104cf13b14c8659ed681f4e5e`, tree
+  `4d5b50859b96ea1b821b3048b0d7049ca56c6d57`.
 - WebSockets: `8f11c5dc65f1cf95a5261747c45caead951c86ad` →
   `c67d5530b9470c1134cc566c474cf9500b21abb6` (one Netty dependency update).
 
@@ -45,6 +45,11 @@ The existing release artifact check accepts that exact source shape and requires
 the actual `scalalib/json/Json$.class` fingerprint in matching build evidence.
 Both older baseline shapes remain checked, with negative serializer/caller tests.
 No private replacement serializer is introduced.
+
+Upstream scalalib also changes bounded random selection to return an Option.
+Port the three guarded Mute call sites using the native orZero idiom for
+non-empty indexed pools and contains(0) for the two-way color choice. Existing
+empty-pool guards, uniform candidate selection and game policies are retained.
 
 All four registered derived-copy upstream blobs are unchanged. The departure
 inventory covers 489 native paths and 13 WebSocket paths. Five additional
