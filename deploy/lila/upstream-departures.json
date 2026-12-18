@@ -4,7 +4,7 @@
     {
       "id": "lila",
       "repository": "https://github.com/lichess-org/lila",
-      "revision": "c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa",
+      "revision": "e3d5db6a1e911daca10dcb10c9cd7deeaf802ee1",
       "areas": [
         {
           "id": "application-wiring",
@@ -478,7 +478,7 @@
         },
         {
           "id": "branding-and-layout",
-          "rationale": "Apply the owner-approved Mute Chess identity and enhancement layout, keeping native components and upstream attribution/license notices. Issue #244 overrides the inherited Open Graph site identity only in the focused Mute renderer, replaces fallback Lichess artwork while preserving game/puzzle thumbnails, and makes root-relative preview images absolute. Asset URL joining retains one path slash. The native manifest endpoint reuses the existing Mute manifest, structured project identity omits inherited Lichess legal/social claims, and public puzzle/deleted-player/feed labels identify Mute. Native upstream mode, third-party app/resource references and all credits/licenses remain unchanged. New brand copy uses all ten native catalogs; there are no runtime or deployment changes. Issue #258 covers focused new-player welcome copy and supported destinations, the invitation heading, study help and forum metadata/body heading. Constructors default to upstream mode; focused study translations are passed only through its existing page-module options. Native routes, study/presence protocols, privacy/account guards and Lichess/source/CC0 attribution remain intact. Blocked kid/tournament/video invitations are omitted from the focused welcome instead of advertising unavailable features. #365 ports the focused homepage and OpenGraph hook to upstream's new renderer paths, preserving the approved Mute surface and credits. #366 keeps this Mute renderer in a NoSweat-owned file, with a small delegation from the upstream entry point; active Mute markup and labels are preserved. #423 preserves the organization metadata hook and Mute renderer using upstream structuredDataTrusted for constant/server-configured branding; user-provided Ublog metadata uses upstream safe JSON rendering.",
+          "rationale": "Apply the owner-approved Mute Chess identity and enhancement layout, keeping native components and upstream attribution/license notices. Issue #244 overrides the inherited Open Graph site identity only in the focused Mute renderer, replaces fallback Lichess artwork while preserving game/puzzle thumbnails, and makes root-relative preview images absolute. Asset URL joining retains one path slash. The native manifest endpoint reuses the existing Mute manifest, structured project identity omits inherited Lichess legal/social claims, and public puzzle/deleted-player/feed labels identify Mute. Native upstream mode, third-party app/resource references and all credits/licenses remain unchanged. New brand copy uses all ten native catalogs; there are no runtime or deployment changes. Issue #258 covers focused new-player welcome copy and supported destinations, the invitation heading, study help and forum metadata/body heading. Constructors default to upstream mode; focused study translations are passed only through its existing page-module options. Native routes, study/presence protocols, privacy/account guards and Lichess/source/CC0 attribution remain intact. Blocked kid/tournament/video invitations are omitted from the focused welcome instead of advertising unavailable features. #365 ports the focused homepage and OpenGraph hook to upstream's new renderer paths, preserving the approved Mute surface and credits. #366 keeps this Mute renderer in a NoSweat-owned file, with a small delegation from the upstream entry point; active Mute markup and labels are preserved. #423 preserves the organization metadata hook and Mute renderer using upstream structuredDataTrusted for constant/server-configured branding; user-provided Ublog metadata uses upstream safe JSON rendering. The December 19 sync adopts upstream shared safe JSON rendering via scalalib.json.Json.safeStringify; the Mute organization hook calls native structuredData. The native serializer regression and live artifact check now cover its actual library class while retaining old-release baselines.",
           "verification": [
             "Full native UI build",
             "Automated browser layout checks",
@@ -614,7 +614,7 @@
         },
         {
           "id": "supported-localization",
-          "rationale": "Issue #110 exposes exactly Mobile Maia\u2019s ten languages through the native language picker, preference/session storage and server/browser translation catalogs. A namespaced resolver normalizes supported regional variants, rejects unsupported choices and avoids mapping Traditional Chinese to Simplified Chinese. Mute-specific login actions, engine controls and analysis labels use native messages, with English fallback for technical help and unknown messages. Native translation generation, escaping and account ownership are retained. Issue #242 requires all newly added or changed user-facing copy in every supported locale and translates Nostr profile help, login introduction, forum/contact guidance and clipboard feedback through existing native catalogs. Whole-sentence link placeholders, escaping and native locale selection are retained; no translation framework is added. Issues #281/#282 restore bounded native non-engine Insights and provide translated notices for unsupported feature navigation, retaining native identity, privacy and gateway protections. Focused 404 titles and return-home links use two native catalog messages in all ten supported locales. Issue #400 selects native en-US for English, normalizing legacy English preferences and using en-US as the final Mute request fallback. Native source-English fallback remains available for Mute messages; new Mute text ships in all ten languages. The error page uses this same Mute resolver while upstream mode retains its default. The existing UI build regenerates Mute i18n declarations from the merged catalogs and verifies/restores the clean upstream bootstrap.",
+          "rationale": "Issue #110 exposes exactly Mobile Maia\u2019s ten languages through the native language picker, preference/session storage and server/browser translation catalogs. A namespaced resolver normalizes supported regional variants, rejects unsupported choices and avoids mapping Traditional Chinese to Simplified Chinese. Mute-specific login actions, engine controls and analysis labels use native messages, with English fallback for technical help and unknown messages. Native translation generation, escaping and account ownership are retained. Issue #242 requires all newly added or changed user-facing copy in every supported locale and translates Nostr profile help, login introduction, forum/contact guidance and clipboard feedback through existing native catalogs. Whole-sentence link placeholders, escaping and native locale selection are retained; no translation framework is added. Issues #281/#282 restore bounded native non-engine Insights and provide translated notices for unsupported feature navigation, retaining native identity, privacy and gateway protections. Focused 404 titles and return-home links use two native catalog messages in all ten supported locales. Issue #400 selects native en-US for English, normalizing legacy English preferences and using en-US as the final Mute request fallback. Native source-English fallback remains available for Mute messages; new Mute text ships in all ten languages. The error page uses this same Mute resolver while upstream mode retains its default. The existing UI build regenerates Mute i18n declarations from the merged catalogs and verifies/restores the clean upstream bootstrap. The December upstream sync fills new Arena, broadcast, team-edit and simul label gaps in Hindi and Portuguese so every newly imported key is available in all ten supported locales; no English-only fallback is accepted.",
           "verification": [
             "Native NoSweatLanguagesTest checks exact ten-choice set, regional fallback and Chinese script boundary; Scala compile and native UI build; inspect selection route through public gateway and signed/anonymous persistence.",
             "Native compilation and NoSweatInsightsTest; Insights UI build; native catalog key/placeholder parity in ten locales; actual gateway method/private-path and fixed-notice-target regressions (#281/#282)."
@@ -635,7 +635,12 @@
             "translation/dest/site/zh-CN.xml",
             "translation/source/site.xml",
             "ui/dasher/src/langs.ts",
-            "ui/lib/src/nosweat/i18n.ts"
+            "ui/lib/src/nosweat/i18n.ts",
+            "translation/dest/arena/pt-BR.xml",
+            "translation/dest/broadcast/hi-IN.xml",
+            "translation/dest/broadcast/pt-BR.xml",
+            "translation/dest/teamLead/hi-IN.xml",
+            "translation/dest/teamLead/pt-BR.xml"
           ]
         },
         {
@@ -669,7 +674,7 @@
         },
         {
           "id": "security-dependency-alignment",
-          "rationale": "Issue #232 aligns existing Netty modules at 4.2.19.Final and the Jackson 2.x family at 2.18.11 to replace vulnerable transitive parser libraries. This changes build dependency selection only; upstream revisions, chess rules, authentication, protocols and data semantics are retained. Remove the overrides when the pinned upstream builds resolve equivalent patched versions. Lila also aligns its existing jsoup, Guava and Jakarta Mail dependencies to 1.23.2, 33.7.2-jre and 1.6.8; the browser/build graph uses exact security overrides and a regenerated native lock (#279). Issue #318 pins the existing translation-build parser to fast-xml-parser5.12.0 and updates only its required transitive subtree for GHSA-474x-hrwr-fgx4. Translation XML, parser options and native generation behavior are unchanged. Issue #426 raises the translation-build parser to fast-xml-parser5.12.1 for GHSA-7cfw-w2rf-f3jc, without changing the parser invocation or XML inputs. #365 aligns Lila Netty at upstream's newer 4.2.21.Final; the separately pinned WebSocket component remains on 4.2.19.Final. Staged Lila jars confirm uniform Netty4.2.21.Final, Jackson2.18.11, jsoup1.23.2, Guava33.7.2-jre and Jakarta Mail1.6.8. The browser/build graph and embedded sanitizer are exercised by the native UI suite. Issue #447 adopts upstream fast-xml-parser ^5.12.1 with locked 5.12.1, removing the separate bin/package.json pin. WebSocket core Netty now comes from upstream 4.2.21.Final; retain alignment only for two Lettuce DNS transitives that otherwise select 4.2.17.Final. Jackson 2.18.11 alignment remains.",
+          "rationale": "Issue #232 aligns existing Netty modules at 4.2.19.Final and the Jackson 2.x family at 2.18.11 to replace vulnerable transitive parser libraries. This changes build dependency selection only; upstream revisions, chess rules, authentication, protocols and data semantics are retained. Remove the overrides when the pinned upstream builds resolve equivalent patched versions. Lila also aligns its existing jsoup, Guava and Jakarta Mail dependencies to 1.23.2, 33.7.2-jre and 1.6.8; the browser/build graph uses exact security overrides and a regenerated native lock (#279). Issue #318 pins the existing translation-build parser to fast-xml-parser5.12.0 and updates only its required transitive subtree for GHSA-474x-hrwr-fgx4. Translation XML, parser options and native generation behavior are unchanged. Issue #426 raises the translation-build parser to fast-xml-parser5.12.1 for GHSA-7cfw-w2rf-f3jc, without changing the parser invocation or XML inputs. #365 aligns Lila Netty at upstream's newer 4.2.21.Final; the separately pinned WebSocket component remains on 4.2.19.Final. Staged Lila jars confirm uniform Netty4.2.21.Final, Jackson2.18.11, jsoup1.23.2, Guava33.7.2-jre and Jakarta Mail1.6.8. The browser/build graph and embedded sanitizer are exercised by the native UI suite. Issue #447 adopts upstream fast-xml-parser ^5.12.1 with locked 5.12.1, removing the separate bin/package.json pin. WebSocket core Netty now comes from upstream 4.2.21.Final; retain alignment only for two Lettuce DNS transitives that otherwise select 4.2.17.Final. Jackson 2.18.11 alignment remains. The December 19 sync aligns the retained Netty overrides at upstream 4.2.22.Final and the existing browser/build Undici override at upstream 8.14.1; other reviewed security pins remain.",
           "files": [
             "pnpm-lock.yaml",
             "pnpm-workspace.yaml",
@@ -877,7 +882,7 @@
     {
       "id": "lila-ws",
       "repository": "https://github.com/lichess-org/lila-ws",
-      "revision": "8f11c5dc65f1cf95a5261747c45caead951c86ad",
+      "revision": "c67d5530b9470c1134cc566c474cf9500b21abb6",
       "patch": "deploy/lila/patches/lila-ws-bind-address.patch",
       "areas": [
         {
@@ -895,7 +900,7 @@
         },
         {
           "id": "security-dependency-alignment",
-          "rationale": "Retain patched Jackson 2.x at 2.18.11. Upstream now supplies core Netty 4.2.21.Final directly, so the broad old 4.2.19.Final override is removed. Retain only netty-codec-dns and netty-resolver-dns pins at 4.2.21.Final because Lettuce otherwise selects 4.2.17.Final. Staged JAR versions and the full WebSocket suite must pass.",
+          "rationale": "Retain patched Jackson 2.x at 2.18.11. Upstream now supplies core Netty 4.2.22.Final directly, so the broad old 4.2.19.Final override is removed. Retain only netty-codec-dns and netty-resolver-dns pins at 4.2.22.Final because Lettuce otherwise selects 4.2.17.Final. Staged JAR versions and the full WebSocket suite must pass.",
           "files": [
             "security-dependencies.sbt"
           ],
@@ -947,5 +952,6 @@
         }
       ]
     }
-  ]
+  ],
+  "reviewedAt": "2026-12-19"
 }

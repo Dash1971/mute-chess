@@ -26,6 +26,18 @@ def verify_chat_timeout(source):
 
 
 def verify_structured_data(bits, blog, organization, asset, view):
+ if 'import scalalib.json.Json.safeStringify' in bits:
+  # Current upstream shares the safe serializer for constant and user JSON.
+  # Keep the older baseline branches below; require the new writer and its
+  # actual library class hash rather than retaining the removed local symbol.
+  writer=bits.split('def structuredData(tpe: String)(json: JsObject): Frag =',1)[1].split('  def organizationJson',1)[0]
+  assert 'script(st.tpe := "application/ld+json"):' in writer
+  assert 'safeStringify(Json.obj("@context" -> "https://schema.org", "@type" -> tpe) ++ json)' in writer
+  assert '.structuredData("Organization")' in organization
+  assert '.structuredData("BlogPosting")' in blog
+  assert 'UblogStructuredData(helpers, netConfig)' in view
+  assert 'import scalalib.json.SafeJsonStr' in asset
+  return ['lila/web/ui/AssetFullHelper.class', 'scalalib/json/Json$.class', 'views/ublog/ublog$package$.class']
  if 'def structuredData(tpe: String)' in bits:
   # Keep the same check usable for the old-release baseline before maintenance.
   assert 'script(st.tpe := "application/ld+json")(raw(js))' in bits

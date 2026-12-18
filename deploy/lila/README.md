@@ -10,7 +10,7 @@ public deployment is described in [../public](../public/README.md).
 ## Sources and tools
 
 - Lila: the fork repository, commit and upstream base in [`native-pin.json`](native-pin.json).
-- WebSockets: `lichess-org/lila-ws` at `8f11c5dc65f1cf95a5261747c45caead951c86ad`.
+- WebSockets: `lichess-org/lila-ws` at `c67d5530b9470c1134cc566c474cf9500b21abb6`.
 - Check out native Lila with `python3 native-fork.py checkout SOURCE_DIRECTORY`.
   Apply only `patches/lila-ws-bind-address.patch` to the pinned lila-ws source;
   it covers configurable loopback binding, Jackson dependency alignment, friend
@@ -21,8 +21,8 @@ public deployment is described in [../public](../public/README.md).
   Verify the exact fork HEAD/tree and documented clean-source status before
   and after building. The remaining WebSocket patch is checked by `ws-source.py`.
   The native fork and WebSocket patch retain `security-dependencies.sbt`: Lila's Netty modules resolve
-  to 4.2.21.Final; lila-ws selects its core Netty modules directly from upstream,
-  with only two DNS transitive modules aligned to 4.2.21.Final locally. Jackson core/datatype modules remain aligned to 2.18.11 (#232). These
+  to 4.2.22.Final; lila-ws selects its core Netty modules directly from upstream,
+  with only two DNS transitive modules aligned to 4.2.22.Final locally. Jackson core/datatype modules remain aligned to 2.18.11 (#232). These
   security overrides retain the existing dependency graph and native behavior;
   recheck the resolved/staged JARs and remove overrides once upstream selects
   equivalent patched versions. Ubuntu package updates do not replace bundled JARs.
