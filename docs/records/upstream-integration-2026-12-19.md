@@ -9,8 +9,8 @@ changed by preparing this candidate.
 
 - Native upstream: `c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa` →
   `e3d5db6a1e911daca10dcb10c9cd7deeaf802ee1` (95 commits).
-- Native merge candidate: `dbcc0cd2c27f52d104cf13b14c8659ed681f4e5e`, tree
-  `4d5b50859b96ea1b821b3048b0d7049ca56c6d57`.
+- Native merge candidate: `67d2772eb87d677131230f542ff2adecb5f045a1`, tree
+  `42e6d29868e424cfee5402bb931b06f7a76622ad`.
 - WebSockets: `8f11c5dc65f1cf95a5261747c45caead951c86ad` →
   `c67d5530b9470c1134cc566c474cf9500b21abb6` (one Netty dependency update).
 
@@ -50,6 +50,9 @@ Upstream scalalib also changes bounded random selection to return an Option.
 Port the three guarded Mute call sites using the native orZero idiom for
 non-empty indexed pools and contains(0) for the two-way color choice. Existing
 empty-pool guards, uniform candidate selection and game policies are retained.
+Remove the catalog test's obsolete Perf.nonEmpty alias assertion; its preceding
+latest.isDefined assertion retains the identical underlying check after upstream
+removed that export. Application compilation passed before this test-only port.
 
 All four registered derived-copy upstream blobs are unchanged. The departure
 inventory covers 489 native paths and 13 WebSocket paths. Five additional
