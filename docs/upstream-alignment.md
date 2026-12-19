@@ -21,7 +21,7 @@ Redis and GIF patches remain patches.
   with the owner-approved [Mute-only brilliant experiment](brilliant-moves.md) (#221).
 - Multiple stacked premoves around native move handling.
 - Managed Maia opponents in quick pairing; native direct friend invitations remain supported.
-- A focused feature surface: no Watch navigation or opening explorer; Learn contains only Chess basics and Practice, standard chess only, and the previously approved Puzzles, Community, Tools and profile functions. Hidden upstream implementation can remain; do not delete large native subsystems merely to hide a feature.
+- A focused feature surface: no Watch navigation or opening explorer; Learn includes Chess basics, Practice and the proposed Opening trainer (#458), standard chess only, and the previously approved Puzzles, Community, Tools and profile functions. Hidden upstream implementation can remain; do not delete large native subsystems merely to hide a feature.
 - Owner-hosted native Arenas with managed Maia filler seats, as implemented in #313/#320 and described in [the Arena guide](arenas.md). Issue #324 restores native discovery and spotlight presentation around the approved-host event filter.
 - Mute Chess branding, with clear upstream credits and licenses.
 - **US English for the English UI**, including inherited catalog text, help,

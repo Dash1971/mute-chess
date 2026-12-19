@@ -225,6 +225,22 @@ retained. [Basic Chess Insights](basic-insights-and-unsupported-links.md) provid
 results and rating breakdowns, with engine-analysis statistics excluded. Other
 unsupported inherited links show a not-yet-supported notice.
 
+## Opening trainer (preview)
+
+Under **Learn → Opening trainer**, play both sides to filter the catalog by
+position. You can also type an opening name, part of a variation or an ECO code.
+For example, play **1. e4 c5** and search for **Najdorf**. The same position
+matches even when reached by a different move order. The star saves a line
+in the current browser.
+
+Choose a side, a Maia rating and a target of 5, 10, 15 or 20 of your own moves.
+By default you start at the selected position. **Practice from move one** makes
+the opponent follow the chosen line until it ends or you leave it. Maia then
+chooses replies locally using your browser's model and history settings.
+A hint shows the next book move during rehearsal or Maia's most likely move
+outside the line. You can finish early, repeat a drill or open its moves on the
+analysis board. Drills are unrated and stay out of the live game pool.
+
 ## Disconnect grace periods and reconnecting
 
 Maia uses Lichess's native disconnect detection and grace periods before
