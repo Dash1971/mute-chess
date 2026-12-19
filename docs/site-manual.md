@@ -245,7 +245,7 @@ analysis board. Drills are unrated and stay out of the live game pool.
 
 Reach your move target or choose **Finish and review**. Select a point on the
 Stockfish graph, click a move below the board or use **Replay**. Positive scores
-favour White. Select a **Critical decision** to return to the position before
+favor White. Select a **Critical decision** to return to the position before
 your move. The arrow shows Stockfish’s choice. **Maia Lab** opens that position
 with your move selected, even when it was rare. Explore a candidate in a new
 analysis tab, or use **Analysis board** to open the full line.
