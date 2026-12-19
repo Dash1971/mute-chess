@@ -91,6 +91,16 @@ node smoke.mjs
 `configure.sh` preserves an existing generated secrets file. Do not copy secrets,
 database contents, node_modules, build products or engine downloads into Git.
 This development configuration is not a production deployment configuration.
+Both `configure.sh` and the Lila/UI build helpers require a clean native checkout
+at the companion checkout's `native-pin.json` commit. For a preview of an
+unmerged native branch, commit that branch's work and update the pin in its
+paired local Mute branch first. The Lila/UI build already enforced the pin;
+configuration now checks it before generating the version input as well.
+
+For a release candidate, use the optional package arguments on the existing
+private launchers as described in [exact-package staging](../public/candidate-staging.md).
+That path runs assembled release JARs/assets and adapter code with external
+private settings; it does not rebuild a second staging version.
 
 ## Runtime and access
 

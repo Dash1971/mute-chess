@@ -16,6 +16,11 @@ metadata in the public corresponding-source archive. Confirm the live
 X-NoSweat-Revision header after deployment. Delete merged feature branches.
 Never activate a feature branch and merge it later.
 
+Before marking an assembled candidate ready or pausing games, follow
+[candidate version checks and exact-package staging](candidate-staging.md).
+The new check/launcher path is pending rollout; it does not describe an already
+performed staging test. It adds no deployment controller or automatic approval.
+
 ## Security verification is a release completion requirement
 
 Every deployment must refresh the current-release security verification, including UI/style-only changes with unchanged dependencies. After activation, verify the actual libraries, compiled sanitizer and private runtime/backport fingerprints against the maintained inventory and the matching real build receipt. Preserve historical receipts. Record the active commit, native fork commit/tree, inventory hash, verification time and source evidence in `corresponding-source/SECURITY_VERIFICATION.json`, with the same current record at the existing `corresponding-source/SECURITY279_BUILD.json` report-reader path. Follow [the record format and completion check](../../docs/security-maintenance.md#every-deployment-completion-check).
@@ -32,7 +37,19 @@ This is a separate runtime from the private development stack and the retired
 Node prototype. Codex assisted implementation and automated verification; no
 human manual acceptance or upstream contribution is claimed.
 
-`install.py PAYLOAD` runs as root on the dedicated Ubuntu host. It creates the
+`install.py assemble PAYLOAD CANDIDATE --expected-main COMMIT --build-receipt RECEIPT.json`
+uses the verified build tree and original receipt to create a new read-only
+candidate while games remain open, without root, account/configuration changes,
+service operations or switching `current`. Put the matching receipt in the
+payload and record its SHA256 in `RELEASE.json`. Seal and test that candidate
+using [exact-package staging](candidate-staging.md).
+
+`install.py activate ARCHIVE --sha256 APPROVED_SHA256 --expected-main COMMIT --build-receipt RECEIPT.json`
+runs as root during the existing stopped-stack maintenance procedure. It checks
+and installs the tested archive, preserves external settings/secrets and applies
+service isolation; it does not rebuild or start
+the application stack. Existing host runtimes/data are reused. Only a first
+installation adds `--initialize` for runtime provisioning and data seeding. That creates the
 separate `nosweat-{gateway,app,ws,adapter,mongo,redis,gif}` service accounts,
 root-owned releases under `/opt/nosweatchess`,
 separate secrets under `/etc/nosweatchess`, and data under `/srv/nosweatchess`.
@@ -54,11 +71,11 @@ recorded in the [dated owner decision](../../docs/decisions/analysis-and-learnin
 Include `design/quiet-signal` and `design/logo-explorations/final` (excluding
 `node_modules` and Python environments). The installer checks for the brand sources
 before preparing a release and includes them with the corresponding-source archive.
-The installer copies staged Java libraries and builds an independent Python
-environment. The external model is SHA-256 verified. Keep keys and data out of
+Assembly copies staged Java libraries. First-install activation provisions the
+independent Python environment and SHA-256 verifies the external model. Keep keys and data out of
 the payload and source archive.
 
-Managed catalog data comes from the payload's `lila-adapter`: the installer
+Managed catalog data comes from the payload's `lila-adapter`: assembly
 runs `stage-catalog.mjs` on the assembled release, then verifies both generated
 JSON files against those same canonical inputs. Source-only native builds stay
 clean; the fork no longer contains a second roster or alias map. Custom release
@@ -156,12 +173,14 @@ with an expected pass or fix-specific fail written down for each. Resolve an
 unexpected baseline result before opening the window; do not drop a required
 security check to proceed.
 
-The existing version-generation block in `deploy/lila/configure.sh` must run
-before building an updated native pin. `conf/version.conf` is generated and
-ignored by Git: a clean checkout does not refresh it. Confirm the staged main
-JAR's `version.conf` and the matching receipt name the pinned commit before
-maintenance. This is the same identity requirement enforced by the committed
-artifact check; do not weaken it for a stale generated file. When restarting
+The existing version-generation step now also runs in `deploy/lila/build.sh`
+before native staging, followed by a check of the actual main JAR resource.
+`conf/version.conf` is generated and ignored by Git: source cleanliness alone
+does not verify it. Custom clean-build/test commands must call the same
+`native-fork.py prepare-version` and `verify-version` actions around staging.
+Run the packaged candidate check before declaring it ready and before maintenance.
+This enforces the same identity requirement as the live artifact check; do not
+weaken it for a stale generated file. When restarting
 application services, use the existing four-service start sequence so dependent
 services such as the gateway are brought back too.
 
