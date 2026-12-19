@@ -8,24 +8,31 @@
       "areas": [
         {
           "id": "opening-trainer",
-          "rationale": "#458 adds browser-only Maia practice under Learn. Reuse native chess rules, opening names, the local engine and existing analysis board without creating games or extending the public route list.",
+          "rationale": "#458 adds browser-only Maia practice under Learn. Support local opening drills, custom FEN and PGN, saved queues and the CSSLab endgame collection. Reuse native chess rules, opening names, the local engine and existing analysis board without creating games or extending the public route list.",
           "verification": [
             "Replay all 3,810 named positions, combine board and text search, verify transpositions, rehearsal and move counts in openingBook.test.ts.",
+            "Exercise terminal positions, target extension, FEN and PGN, queue cycles and the full endgame dataset in drillSets.test.ts and check play on with both colors in a browser.",
             "Check Learn navigation, local Maia replies, analysis replay, mobile layout and all ten catalogs.",
             "Check pre-move positions, style matching, quality and critical decisions in drillScores.test.ts. Verify the played move stays in Maia Lab in maiaLabModel.test.ts."
           ],
           "files": [
             "app/controllers/Learn.scala",
             "modules/web/src/main/ui/LearnUi.scala",
+            "public/nosweat/ENDGAMES_GPL3.txt",
+            "public/nosweat/endgames.json",
             "public/nosweat/opening-lines.json",
             "ui/learn/css/build/learn.openings.scss",
+            "ui/learn/src/drillLibrary.ts",
+            "ui/learn/src/drillPicker.ts",
             "ui/learn/src/drillScores.ts",
+            "ui/learn/src/drillSets.ts",
             "ui/learn/src/learn.openings.ts",
             "ui/learn/src/openingBook.ts",
             "ui/learn/src/openingCtrl.ts",
             "ui/learn/src/openingReview.ts",
             "ui/learn/src/openingReviewView.ts",
             "ui/learn/tests/drillScores.test.ts",
+            "ui/learn/tests/drillSets.test.ts",
             "ui/learn/tests/openingBook.test.ts"
           ]
         },

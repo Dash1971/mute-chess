@@ -233,7 +233,8 @@ For example, play **1. e4 c5** and search for **Najdorf**. The same position
 matches even when reached by a different move order. The star saves a line
 in the current browser.
 
-Choose a side, a Maia rating and a target of 5, 10, 15 or 20 of your own moves.
+Choose a side, a Maia rating and a target of 5–20 of your own moves, or
+slide all the way to **∞** for unlimited play.
 By default you start at the selected position. **Practice from move one** makes
 the opponent follow the chosen line until it ends or you leave it. Maia then
 chooses replies locally using your browser's model and history settings.
@@ -241,9 +242,35 @@ A hint shows the next book move during rehearsal or Maia's most likely move
 outside the line. You can finish early, repeat a drill or open its moves on the
 analysis board. Drills are unrated and stay out of the live game pool.
 
+At the target, the board pauses before Maia replies. **Play on** continues
+from that position without a move limit. **Try again** restores the original
+goal. Use the back arrow below the board to take back your last decision, or
+select a previous position where it was your turn to replace the moves that
+followed it. This leaves the starting line intact.
+
+### Endgames and custom positions
+
+- **Endgames** lets you choose a piece family, material matchup and available
+  pawn structures. Rook endings also include Lucena and Philidor positions.
+  **Another position** changes the preview. Start to play the side to move
+  without a move limit. **Next drill** deals a new position from the set.
+  The [Maia collection](https://github.com/CSSLab/maia-platform-frontend/blob/df1a120d51bd57a613139d6929b0b28f7c78f141/src/constants/endgames.json)
+  supplies 10,876 distinct positions. The source and GPL license are recorded
+  in the native fork alongside the data.
+- **Custom position** accepts FEN, one PGN main line, or a FEN followed by
+  moves on the next line. Review the board in **Drill settings** before
+  starting. If you save the drill, only the chosen name, starting position,
+  moves and settings are kept. PGN comments and player headers are discarded.
+- **Save drill** keeps up to 24 setups in this browser. **Add to queue**
+  builds a practice list in the current tab that survives a reload.
+  **Shuffle and play** mixes the selected drills. Endgame sets contribute
+  each matching position once per Maia rating per cycle, so a large set
+  can dominate a mixed queue. Narrow the filters for a shorter session.
+
 ### Reviewing a drill
 
-Reach your move target or choose **Finish and review**. Select a point on the
+Choose **Finish and review** at any time. A game ending opens review
+automatically. Select a point on the
 Stockfish graph, click a move below the board or use **Replay**. Positive scores
 favor White. Select a **Critical decision** to return to the position before
 your move. The arrow shows Stockfish’s choice. **Maia Lab** opens that position
