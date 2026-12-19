@@ -14,11 +14,15 @@ changed by preparing this candidate.
 - WebSockets: `8f11c5dc65f1cf95a5261747c45caead951c86ad` →
   `c67d5530b9470c1134cc566c474cf9500b21abb6` (one Netty dependency update).
 
+Native PR #22 merged as `b9a1ef365a686f68703d9950e4859b85fa381ec7`, with
+the identical tree `f6e4db8a6527b196af392117b7511a9742d4ec79` as the
+tested candidate above. The companion pin records this actual merged commit.
+The upstream mirror was advanced by fast-forward only to the selected upstream.
+
 The native candidate preserves both parents of the upstream merge. The fork's
-untouched `master` mirror is not changed during preparation. At an authorized
-merge, fast-forward that mirror to the selected upstream commit, retain native
-merge history, and refresh the companion pin to the actual merged native
-commit/tree before building merged Mute main. The unrelated native win-rate
+`master` mirror remains an unmodified upstream tree. Native merge history is
+retained, and the companion pin matches the actual merged native commit/tree
+before building merged Mute main. The unrelated native win-rate
 experiment remains outside this sync.
 
 ## Conflict review and retained behavior
