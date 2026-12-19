@@ -241,6 +241,32 @@ A hint shows the next book move during rehearsal or Maia's most likely move
 outside the line. You can finish early, repeat a drill or open its moves on the
 analysis board. Drills are unrated and stay out of the live game pool.
 
+### Reviewing a drill
+
+Reach your move target or choose **Finish and review**. Select a point on the
+Stockfish graph, click a move below the board or use **Replay**. Positive scores
+favour White. Select a **Critical decision** to return to the position before
+your move. The arrow shows Stockfish’s choice. **Maia Lab** opens that position
+with your move selected, even when it was rare. Explore a candidate in a new
+analysis tab, or use **Analysis board** to open the full line.
+
+**Accuracy** is the share of your moves graded good or excellent. Stockfish
+evaluates every legal choice at depth 12 on your turns. A loss of at least
+5 percentage points in estimated win rate is an inaccuracy, rising to a blunder
+at 10 points. A move below those loss thresholds is excellent if Maia at the
+drill level gives it at most a 10% chance and it beats the average of Maia’s
+choices by at least 5 percentage points. The review highlights up to five of
+the largest swings.
+
+**Maia Playing Style Match** compares your moves with predictions at 21 levels
+from 600 to 2600 in steps of 100. Each level sees the position before each of
+your moves and the same history setting. Setup moves and replies are excluded.
+As in [Maia’s trainer](https://github.com/CSSLab/maia-platform-frontend/blob/df1a120d51bd57a613139d6929b0b28f7c78f141/src/hooks/useOpeningDrillController/useOpeningDrillController.ts),
+the best match has the highest average log probability, with each probability
+floored at 0.1%. The bars show that average scaled to a match score. Short
+drills, rehearsed lines and hints can skew it. Your rating stays unchanged.
+Both engines run in your browser, so feedback appears as results arrive.
+
 ## Disconnect grace periods and reconnecting
 
 Maia uses Lichess's native disconnect detection and grace periods before
