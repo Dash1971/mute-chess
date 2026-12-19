@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-12-10",
+  "reviewedAt": "2026-12-19",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
       "repository": "https://github.com/lichess-org/lila",
-      "commit": "c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa",
+      "commit": "e3d5db6a1e911daca10dcb10c9cd7deeaf802ee1",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "de0768a6573751e32ade1f230b32840f9346dac1",
-        "tree": "a80e126db2cab919e79339044abe56c9ee08034e"
+        "commit": "b9a1ef365a686f68703d9950e4859b85fa381ec7",
+        "tree": "f6e4db8a6527b196af392117b7511a9742d4ec79"
       },
       "securityBackports": [
         {
@@ -88,7 +88,7 @@
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",
-      "commit": "8f11c5dc65f1cf95a5261747c45caead951c86ad",
+      "commit": "c67d5530b9470c1134cc566c474cf9500b21abb6",
       "localPatch": "deploy/lila/patches/lila-ws-bind-address.patch",
       "securityBackports": [
         {
@@ -113,7 +113,7 @@
           "provenance": "Included in the selected upstream ancestry; duplicate local hunks removed in #447. Existing regression tests remain. Require matching deployed class/runtime evidence before clearing the advisory."
         }
       ],
-      "targetStatus": "Undeployed source target; isolated Java 21 build/test/stage passed. Verify active WS classes and JARs during the authorized batch release."
+      "targetStatus": "Undeployed source target. Run the retained WebSocket tests and verify staged dependencies before release; active runtime evidence is separate."
     },
     "lila-gif": {
       "repository": "https://github.com/lichess-org/lila-gif",
@@ -163,13 +163,13 @@
       "maintenance": "Private binary, NOT updated by host apt upgrade."
     },
     "jvm": {
-      "Netty": "4.2.21.Final",
+      "Netty": "4.2.22.Final",
       "Jackson": "2.18.11",
       "org.jsoup:jsoup": "1.23.2",
       "com.google.guava:guava": "33.7.2-jre",
       "com.sun.mail:jakarta.mail": "1.6.8",
-      "source": "Lila retains its patched Netty 4.2.21.Final alignment; selected upstream lila-ws now supplies Netty 4.2.21.Final directly with only two transitive DNS modules pinned locally to avoid Lettuce selecting 4.2.17.Final. Isolated staged WS jars confirmed Netty 4.2.21.Final and Jackson 2.18.11. These are release targets, not installation proof; verify both running lila/lib and ws/lib against the matching build receipt at deployment.",
-      "lila-ws Netty": "4.2.21.Final"
+      "source": "Undeployed December upstream-sync target: upstream Lila and lila-ws select Netty 4.2.22.Final. Retain uniform Lila alignment and the two WebSocket Lettuce DNS overrides at the same version, plus Jackson 2.18.11. Check resolved/staged jars for stale duplicates before release; target pins are not running-process evidence.",
+      "lila-ws Netty": "4.2.22.Final"
     },
     "python": {
       "onnxruntime": "1.31.1",
@@ -225,7 +225,7 @@
     }
   },
   "buildAndTest": {
-    "undici": "8.12.2",
+    "undici": "8.14.1",
     "js-yaml": "4.3.2",
     "source-map-js": "1.2.2",
     "fast-uri": "3.1.9",
@@ -406,7 +406,7 @@
         "GHSA-gj2c-24vm-2v39"
       ],
       "status": "fixed-in-pinned-source",
-      "evidence": "The source target restores upstream safeJsonValue, AssetFullHelper and Ublog callback wiring. NoSweatStructuredDataTest round-trips malicious JSON keys and nested values through the actual upstream serializer and checks the real Mute Organization script. NoSweatBrandingTest retains Mute identity. Ublog publishing remains blocked. Verify actual deployed classes and matching build evidence before treating this target as installed."
+      "evidence": "The source target uses upstream scalalib.json.Json.safeStringify and lila.ui.bits.structuredData for both Ublog JSON and constant Mute organization metadata. NoSweatStructuredDataTest round-trips malicious keys and values through the actual shared serializer and checks the Mute script wrapper. Verify the compiled scalalib/json/Json$.class and the relevant Lila classes against matching build evidence at deployment. Ublog publishing remains blocked."
     },
     {
       "ids": [
@@ -491,6 +491,14 @@
       ],
       "status": "fixed-in-pinned-source",
       "evidence": "Upstream fix bd2a3372721e205111039f6e09949c5024c18bd9 (lobby SRI identity validation) is an ancestor of selected c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa. Existing focused gateway/feature guards remain. Source ancestry is not deployed evidence: match the active native commit/tree and compiled classes to the real build receipt before clearing."
+    },
+    {
+      "ids": [
+        "CVE-2026-155000"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "MongoDB vendor advisory VSCODE-883 concerns MongoDB for VS Code through 1.18.3, not MongoDB Server. The deployed service definition uses standalone mongod, JVM database clients and the Maia adapter; it does not load the VS Code extension. This records a component-applicability review, not a fix in a MongoDB Server version or a change to reporting predicates.",
+      "source": "https://jira.mongodb.org/browse/VSCODE-883"
     }
   ],
   "dailyReportRules": [
