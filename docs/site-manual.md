@@ -225,6 +225,82 @@ retained. [Basic Chess Insights](basic-insights-and-unsupported-links.md) provid
 results and rating breakdowns, with engine-analysis statistics excluded. Other
 unsupported inherited links show a not-yet-supported notice.
 
+## Opening trainer (preview)
+
+Under **Learn → Opening trainer**, play both sides to filter the catalog by
+position. You can also type an opening name, part of a variation or an ECO code.
+For example, play **1. e4 c5** and search for **Najdorf**. The same position
+matches even when reached by a different move order. The star saves a line
+in the current browser.
+
+Choose a side, a Maia rating and a target of 5–20 of your own moves, or
+slide all the way to **∞** for unlimited play.
+By default you start at the selected position. **Practice from move one** makes
+the opponent follow the chosen line until it ends or you leave it. Maia then
+chooses replies locally using your browser's model and history settings.
+A hint shows the next book move during rehearsal or Maia's most likely move
+outside the line. You can finish early, repeat a drill or open its moves on the
+analysis board. Drills are unrated and stay out of the live game pool.
+
+Drills use your game board preferences for moving pieces, premoves,
+promotion, castling, coordinates and highlights. Queue your next move while
+Maia thinks. With stacked premoves enabled, you can plan several moves.
+Right-click the board or press **Esc** to clear the plan. Each move is
+checked after Maia replies. If it is illegal, the rest of the plan clears.
+Only moves actually played count toward your target and review.
+
+At the target, the board pauses before Maia replies. **Play on** continues
+from that position without a move limit. **Try again** restores the original
+goal. Use the back arrow below the board to take back your last decision, or
+select a previous position where it was your turn to replace the moves that
+followed it. This leaves the starting line intact.
+
+### Endgames and custom positions
+
+- **Endgames** lets you choose a piece family, material matchup and available
+  pawn structures. Rook endings also include Lucena and Philidor positions.
+  **Another position** changes the preview. Start to play the side to move
+  without a move limit. **Next drill** deals a new position from the set.
+  The [Maia collection](https://github.com/CSSLab/maia-platform-frontend/blob/df1a120d51bd57a613139d6929b0b28f7c78f141/src/constants/endgames.json)
+  supplies 10,876 distinct positions. The source and GPL license are recorded
+  in the native fork alongside the data.
+- **Custom position** accepts FEN, one PGN main line, or a FEN followed by
+  moves on the next line. Review the board in **Drill settings** before
+  starting. If you save the drill, only the chosen name, starting position,
+  moves and settings are kept. PGN comments and player headers are discarded.
+- **Save drill** keeps up to 24 setups in this browser. **Add to queue**
+  builds a practice list in the current tab that survives a reload.
+  **Shuffle and play** mixes the selected drills. Endgame sets contribute
+  each matching position once per Maia rating per cycle, so a large set
+  can dominate a mixed queue. Narrow the filters for a shorter session.
+
+### Reviewing a drill
+
+Choose **Finish and review** at any time. A game ending opens review
+automatically. Select a point on the
+Stockfish graph, click a move below the board or use **Replay**. Positive scores
+favor White. Select a **Critical decision** to return to the position before
+your move. The arrow shows Stockfish’s choice. **Maia Lab** opens that position
+with your move selected, even when it was rare. Explore a candidate in a new
+analysis tab, or use **Analysis board** to open the full line.
+
+**Accuracy** is the share of your moves graded good or excellent. Stockfish
+evaluates every legal choice at depth 12 on your turns. A loss of at least
+5 percentage points in estimated win rate is an inaccuracy, rising to a blunder
+at 10 points. A move below those loss thresholds is excellent if Maia at the
+drill level gives it at most a 10% chance and it beats the average of Maia’s
+choices by at least 5 percentage points. The review highlights up to five of
+the largest swings.
+
+**Maia Playing Style Match** compares your moves with predictions at 21 levels
+from 600 to 2600 in steps of 100. Each level sees the position before each of
+your moves and the same history setting. Setup moves and replies are excluded.
+As in [Maia’s trainer](https://github.com/CSSLab/maia-platform-frontend/blob/df1a120d51bd57a613139d6929b0b28f7c78f141/src/hooks/useOpeningDrillController/useOpeningDrillController.ts),
+the best match has the highest average log probability, with each probability
+floored at 0.1%. The bars show that average scaled to a match score. Short
+drills, rehearsed lines and hints can skew it. Your rating stays unchanged.
+Both engines run in your browser, so feedback appears as results arrive.
+
 ## Disconnect grace periods and reconnecting
 
 Maia uses Lichess's native disconnect detection and grace periods before
