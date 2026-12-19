@@ -9,8 +9,8 @@ changed by preparing this candidate.
 
 - Native upstream: `c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa` →
   `e3d5db6a1e911daca10dcb10c9cd7deeaf802ee1` (95 commits).
-- Native merge candidate: `67d2772eb87d677131230f542ff2adecb5f045a1`, tree
-  `42e6d29868e424cfee5402bb931b06f7a76622ad`.
+- Native merge candidate: `0fe5eaa407b31fcda2cf244fc8fe327a6e086d85`, tree
+  `f6e4db8a6527b196af392117b7511a9742d4ec79`.
 - WebSockets: `8f11c5dc65f1cf95a5261747c45caead951c86ad` →
   `c67d5530b9470c1134cc566c474cf9500b21abb6` (one Netty dependency update).
 
@@ -53,6 +53,10 @@ empty-pool guards, uniform candidate selection and game policies are retained.
 Remove the catalog test's obsolete Perf.nonEmpty alias assertion; its preceding
 latest.isDefined assertion retains the identical underlying check after upstream
 removed that export. Application compilation passed before this test-only port.
+The Arena locale regression now checks upstream’s unified `newTournament` key
+in place of the deleted `createANewTournament` key. All 31 tested keys are
+present in each of the ten supported catalogs (using native source English
+fallback for en-US). This is a test-key port, not a change to UI copy.
 
 All four registered derived-copy upstream blobs are unchanged. The departure
 inventory covers 489 native paths and 13 WebSocket paths. Five additional
