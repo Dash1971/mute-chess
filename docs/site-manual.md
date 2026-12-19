@@ -242,6 +242,13 @@ A hint shows the next book move during rehearsal or Maia's most likely move
 outside the line. You can finish early, repeat a drill or open its moves on the
 analysis board. Drills are unrated and stay out of the live game pool.
 
+Drills use your game board preferences for moving pieces, premoves,
+promotion, castling, coordinates and highlights. Queue your next move while
+Maia thinks. With stacked premoves enabled, you can plan several moves.
+Right-click the board or press **Esc** to clear the plan. Each move is
+checked after Maia replies. If it is illegal, the rest of the plan clears.
+Only moves actually played count toward your target and review.
+
 At the target, the board pauses before Maia replies. **Play on** continues
 from that position without a move limit. **Try again** restores the original
 goal. Use the back arrow below the board to take back your last decision, or
