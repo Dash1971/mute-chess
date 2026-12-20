@@ -113,7 +113,7 @@ try {
     ['/api/challenge/open','POST'], ['/challenge/abcdefgh/to-friend','POST'], ['/challenge/abcdefgh/accept','GET'],
     ['/challenge','POST'], ['/rel/follow/friend','GET'], ['/rel/delete/friend','POST'],
     ['/about','POST'], ['/privacy','POST'], ['/account/preferences/engine-analysis','POST'], ['/account/preferences/network','GET'], ['/account/preferences/network','POST'], ['/account/passwd','POST'],
-    ['/account/oauth/token','GET'], ['/api/account/preferences','GET'], ['/api/study','POST'],
+    ['/account/oauth/token','GET'], ['/api/account/preferences','GET'], ['/api/account/kid?v=false','POST'], ['/api/study','POST'],
     ['/api/x/streamer/youtube-pubsub?hub.challenge=security381','GET'],
     ['/api/streak/27','POST'], ['/storm','DELETE'], ['/learn','DELETE'], ['/games/atomic','GET'], ['/club/internal/games','GET'],
   ]) assert.equal((await request(path, method)).status, 404, `${method} ${path}`);

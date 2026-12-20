@@ -499,6 +499,14 @@
       "status": "not-applicable-to-server-runtime",
       "evidence": "MongoDB vendor advisory VSCODE-883 concerns MongoDB for VS Code through 1.18.3, not MongoDB Server. The deployed service definition uses standalone mongod, JVM database clients and the Maia adapter; it does not load the VS Code extension. This records a component-applicability review, not a fix in a MongoDB Server version or a change to reporting predicates.",
       "source": "https://jira.mongodb.org/browse/VSCODE-883"
+    },
+    {
+      "ids": [
+        "GHSA-j5fh-rcm7-2rrx"
+      ],
+      "status": "not-exposed-by-public-gateway",
+      "evidence": "The inherited POST /api/account/kid?v=false OAuth endpoint is outside the Mute gateway allowlist for every caller. The deployed gateway policy denies it before Lila, the public endpoint returned HTTP 404 on December 21, and the focused gateway regression covers POST. Clear only when the active release and exact gateway artifact are verified; reopen if the public path becomes reachable.",
+      "source": "https://github.com/lichess-org/lila/security/advisories/GHSA-j5fh-rcm7-2rrx"
     }
   ],
   "dailyReportRules": [
