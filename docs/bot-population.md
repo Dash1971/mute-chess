@@ -38,6 +38,28 @@ The older descriptive `history_policy` and `timing_policy` fields remain unchang
 
 History on uses the current board plus up to seven prior positions; off repeats the current board in all eight model slots. This affects the network input only. Native game history, repetition and rules are always retained. A fresh game no longer draws a new history mode for a version-3 personality.
 
+## Draw offers (pending release)
+
+[Issue #462](https://github.com/Dash1971/mute-chess/issues/462) follows
+[Mobile Maia’s rule](https://github.com/Dash1971/maia-chess-android/blob/3e5635948874b6620ae0070b87c31e229d2484aa/lib/src/session_types.dart).
+Offer a draw on **your turn** and keep the position on the board while Maia
+considers it. Your clock continues running. Normal game and tournament
+restrictions still apply, including the cooldown between offers.
+
+Count both sides’ queens as four points each, rooks as two, bishops and knights
+as one, and kings and pawns as zero. At eight points or fewer, Maia accepts
+when its advantage is at most 0.30 pawns, including positions where it trails.
+If the engine sees mate, Maia accepts only when facing that mate. Earlier
+offers and offers during Maia’s turn are declined. Bots never initiate offers.
+
+The authenticated adapter uses the existing local Stockfish 19 web engine
+only for eligible offers. It searches at most 16 plies or 1.5 seconds with
+one thread, 64 MiB hash and two lines. The score stays private. The engine
+version and device speed can affect marginal decisions. One evaluation can
+run at a time. Busy, failed and timed-out evaluations decline safely. The
+native round discards replies after a position change or expiry. Existing
+draw claims and human games are unchanged.
+
 ## Timing
 
 [Tempo v1](bot-timing.md#tempo-v1) is pending release. It enables human timing for all 10,000 bots while preserving each bot’s assigned speed. The stored on/off assignment described above remains available to historical games and the v4 fallback.

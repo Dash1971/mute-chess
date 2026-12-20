@@ -5,6 +5,7 @@ import { timingSafeEqual, randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { NostrAuth, AdapterError } from './nostr-auth.mjs';
+import { reviewOffer } from './draw.mjs';
 import { Maia } from './maia.mjs';
 import { PredictionQueue } from './prediction-queue.mjs';
 import { createZapInvoice, validateZapReceipt, InvoiceError } from './lightning.mjs';
@@ -132,6 +133,7 @@ const server = http.createServer(async (request, response) => {
     }
     let body;
     try { body = JSON.parse(text); } catch { throw new AdapterError(400, 'Invalid JSON'); }
+    if (request.url === '/draw') return send(200, { accept: await reviewOffer(body.fen) });
     if (request.url === '/challenge') return send(200, auth.challenge(body.pubkey, body.action));
     if (request.url === '/verify') return send(200, auth.verify(body.authorization, body.rawBody));
     if (request.url === '/patron/invoice') return send(200, await createZapInvoice(body.request));
