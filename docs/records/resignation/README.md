@@ -88,16 +88,17 @@ Output includes event counts, then resignations, eligible decisions and percenta
 The optional positions export uses seed 465 and keeps the 30 smallest random keys in each group. For the engine comparison, use the [same adapter snapshot](https://github.com/Dash1971/mute-chess/blob/9e8e027879c0720df78f278e1ee2aa32069ce3c2/lila-adapter/draw.mjs) with its pinned Stockfish web and NNUE assets installed. From its root, pass the FEN after the first three fields of each line to `confirmsLoss` serially.
 
 ```sh
-node --input-type=module -e '
-import { readFileSync } from "node:fs"
-import { confirmsLoss } from "./lila-adapter/draw.mjs"
-const groups = {}
-for (const row of readFileSync(process.argv[1], "utf8").trim().split("\n")) {
-  const [speed, phase, prior, ...fen] = row.split(" ")
-  const key = [speed, phase, prior].join(" ")
-  groups[key] = (groups[key] ?? 0) + Number(await confirmsLoss(fen.join(" ")))
-}
-console.table(groups)' "$T/positions.txt"
+node -e '
+const { readFileSync } = require("node:fs")
+import("./lila-adapter/draw.mjs").then(async ({ confirmsLoss }) => {
+  const groups = {}
+  for (const row of readFileSync(process.argv[1], "utf8").trim().split("\n")) {
+    const [speed, phase, prior, ...fen] = row.split(" ")
+    const key = [speed, phase, prior].join(" ")
+    groups[key] = (groups[key] ?? 0) + Number(await confirmsLoss(fen.join(" ")))
+  }
+  console.table(groups)
+})' "$T/positions.txt"
 ```
 
 Machine speed affects search depth. The [recorded test results](https://github.com/Dash1971/mute-chess/issues/465#issuecomment-7888155677) include the sampled counts and isolated turn checks.
