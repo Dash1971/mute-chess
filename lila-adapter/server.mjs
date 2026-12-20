@@ -5,6 +5,7 @@ import { timingSafeEqual, randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { NostrAuth, AdapterError } from './nostr-auth.mjs';
+import { canConsider, resignationFen } from './resignation.mjs';
 import { reviewOffer } from './draw.mjs';
 import { Maia } from './maia.mjs';
 import { PredictionQueue } from './prediction-queue.mjs';
@@ -71,13 +72,16 @@ async function play(game) {
     const remaining = remainingMs(game);
     if (tempo && remaining <= 0) return;
     if (needsTempo(game, production)) policy.tempo = true;
+    if (tempo && canConsider(game)) policy.considerResigning = true;
     const result = await predictions.predict(moves, policy, game.automatic === true, turn);
+    if (controller.signal.aborted || !predictions.isCurrent(turn)) return;
+    const resignFen = await resignationFen(game, production.samplingSeed, result.timing?.resignation);
     const elapsed = performance.now() - started;
     const { targetMs, waitMs } = planTurn(game, production, result.timing, elapsed);
     const deadline = tempo ? started + remaining : Infinity;
     if (!await waitForSubmission(waitMs, deadline, controller.signal) || !predictions.isCurrent(turn)) return;
     if (!maia.healthy || stopping) throw Error('Maia worker unavailable');
-    await native(`/club/internal/${game.id}/move`, { ply: game.ply, move: result.move,
+    await native(`/club/internal/${game.id}/move`, { ply: game.ply, move: result.move, resignFen,
       timing: { targetMs, actualMs: Math.round(performance.now() - started), inferenceMs: result.inferenceMs } });
     lastSubmitted.set(game.id, game.ply);
   } catch (error) {

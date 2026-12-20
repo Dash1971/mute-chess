@@ -12,6 +12,7 @@
           "verification": [
             "Native stage/format checks",
             "Managed Maia draw offers (#462) require an actor-side check of the outstanding offer, exact position and clock so a stale acceptance cannot create an offer. NoSweatAbandonTest covers both colours and stale, absent, expired and off-turn replies.",
+            "Maia resignation (#465) rechecks the managed seat, turn, expiry and position in the round. NoSweatAbandonTest covers both colours, stale work and clock expiry. Adapter tests cover material, decision rates, draw protection and the engine veto.",
             "Private login, pool, account and source/provenance checks",
             "Private slow legal replay across two native idle windows; monotonic plies, paired presence and no native lifecycle patch (#101).",
             "Native NoSweatBotCatalogTest: six-speed priors, zero-game native ratings/nonprovisional flags, unchanged legacy fallbacks, catalog collisions and guarded display names; isolated provisioning/restart verifies no existing perf changes.",

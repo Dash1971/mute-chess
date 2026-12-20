@@ -129,7 +129,7 @@ export function targetTimeForPolicy(policy, clock, random) {
 }
 
 const TIMING_CAPS = [3000, 4500, 9000];
-function timingTier({ baseSeconds = null, incrementSeconds = 0 } = {}) {
+export function timingTier({ baseSeconds = null, incrementSeconds = 0 } = {}) {
   // Lichess categories use the configured clock, never the remaining time.
   const estimated = baseSeconds === null ? null : baseSeconds + 40 * incrementSeconds;
   return estimated !== null && estimated < 180 ? 0 : estimated !== null && estimated < 480 ? 1 : 2;

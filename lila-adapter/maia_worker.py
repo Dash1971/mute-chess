@@ -41,6 +41,20 @@ def timing_features(board, logits):
     return {'legal': len(logits), 'material': material,
             'entropy': float(-np.dot(prob, np.log(prob)))}
 
+def resignation_candidate(board):
+    # Only a cheap material screen. Stockfish must separately confirm the loss.
+    def behind(position):
+        return sum(value * (len(position.pieces(piece, not position.turn))
+                            - len(position.pieces(piece, position.turn)))
+                   for piece, value in enumerate((0, 1, 3, 3, 5, 9)) if piece) >= 7
+
+    if board.ply() < 20 or not behind(board) or board.halfmove_clock >= 98 or board.can_claim_draw():
+        return None
+    prior = board.copy(stack=2)
+    prior.pop()
+    prior.pop()
+    return {'fen': board.fen(), 'continuing': prior.ply() >= 20 and behind(prior)}
+
 class Engine:
     def __init__(self,path):
         h=hashlib.sha256()
@@ -60,6 +74,10 @@ class Engine:
         indices=[MOVE_INDEX[m.uci() if board.turn else mirror(m.uci())] for m in legal]
         logits=policy[0,indices].astype(np.float64)
         features = timing_features(board, logits) if r.get('tempo') else None
+        if features and r.get('considerResigning'):
+            candidate = resignation_candidate(board)
+            if candidate:
+                features['resignation'] = candidate
         temp=r['temperature'];top_p=r['topP']
         if not 0<=temp<=2 or not 0<=top_p<=1:raise ValueError('Invalid sampling policy')
         if temp==0 or top_p==0:pick=int(np.argmax(logits))

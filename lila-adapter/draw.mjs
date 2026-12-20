@@ -8,9 +8,14 @@ export function accepts(score) {
   return Number.isFinite(score?.cp) && score.cp >= -30;
 }
 
-export function endgame(fen) {
+function validFen(fen) {
   if (typeof fen !== 'string' || fen.length > 128 ||
       !/^[prnbqkPRNBQK1-8/]+ [wb] (?:-|[KQkq]+) (?:-|[a-h][36]) \d+ \d+$/.test(fen)) return false;
+  return true;
+}
+
+export function endgame(fen) {
+  if (!validFen(fen)) return false;
   let phase = 0;
   for (const piece of fen.split(' ')[0].toLowerCase())
     phase += ({ q: 4, r: 2, b: 1, n: 1 })[piece] ?? 0;
@@ -35,19 +40,22 @@ export class DrawScores {
     }
     const score = { [type]: +value };
     this.pending.set(rank, score);
-    if (rank === '1') this.primary = score;
+    if (rank === '1') {
+      this.primary = score;
+      this.primaryDepth = +depth;
+    }
     if (this.pending.size === 2) this.complete = this.pending.get('1');
   }
 
   result() { return this.complete ?? this.primary; }
 }
 
-async function search(fen) {
-  const worker = new Worker(new URL('./draw-worker.mjs', import.meta.url), { workerData: fen });
+async function search(fen, resign) {
+  const worker = new Worker(new URL('./draw-worker.mjs', import.meta.url), { workerData: { fen, resign } });
   let timeout;
   try {
     return await new Promise(resolve => {
-      timeout = setTimeout(() => resolve(null), 3300);
+      timeout = setTimeout(() => resolve(null), resign ? 1200 : 3300);
       worker.once('message', resolve);
       worker.once('error', () => resolve(null));
       worker.once('exit', () => resolve(null));
@@ -62,10 +70,22 @@ async function search(fen) {
 // one search. Declining an unavailable evaluation must never void a game.
 let busy = false;
 export async function reviewOffer(fen, evaluate = search) {
-  if (!endgame(fen) || busy) return false;
+  return endgame(fen) && review(fen, evaluate, false);
+}
+
+// On a resignation check Maia itself is on move. Require a completed
+// search and a large disadvantage even with the best defence.
+export async function confirmsLoss(fen, evaluate = search) {
+  return validFen(fen) && review(fen, evaluate, true);
+}
+
+async function review(fen, evaluate, resign) {
+  if (busy) return false;
   busy = true;
   try {
-    return accepts(await evaluate(fen));
+    const score = await evaluate(fen, resign);
+    if (!resign) return accepts(score);
+    return score?.mate != null ? score.mate < 0 : Number.isFinite(score?.cp) && score.cp <= -600;
   } catch {
     return false;
   } finally {
