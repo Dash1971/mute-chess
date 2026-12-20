@@ -49,6 +49,7 @@ jobs:
           test_worker.WorkerTests.test_history_and_black_orientation
           test_worker.WorkerTests.test_deterministic_temperature_and_top_p_zero_endpoints
           test_worker.WorkerTests.test_tempo_uses_raw_legal_policy_without_changing_move_or_rerunning_inference
+          test_resignation
           test_strength_predictor
       - run: python -m unittest discover -s puzzles
       - run: python -m unittest discover -s learning
