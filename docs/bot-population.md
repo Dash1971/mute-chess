@@ -40,6 +40,10 @@ History on uses the current board plus up to seven prior positions; off repeats 
 
 ## Timing
 
+[Tempo v1](bot-timing.md#tempo-v1) is pending release. It enables human timing for all 10,000 bots while preserving each bot’s assigned speed. The stored on/off assignment described above remains available to historical games and the v4 fallback.
+
+### Version 4
+
 Timing starts from Mobile Maia's lognormal distribution and Lichess control ranges documented in [bot-timing.md](bot-timing.md). Five style multipliers are applied to that target:
 
 | Style | Multiplier |
@@ -50,7 +54,7 @@ Timing starts from Mobile Maia's lognormal distribution and Lichess control rang
 | Slow | 1.30 |
 | Very slow | 1.60 |
 
-New personality-bearing policies classify the configured clock as initial seconds + 40 × increment seconds. Total targets are capped at 3 seconds below 180 estimated seconds, 4.5 seconds from 180 through 479, and 9 seconds from 480 upward. Actual added waiting subtracts elapsed inference/queue time, spends at most 5% of the remaining clock and retains the existing 250 ms reserve. Human timing off adds no artificial wait; it does not remove inference or transport latency. A style remains assigned but inactive while timing is off. Effects on flag rates and strength are not yet calibrated.
+Version 4 policies classify the configured clock as initial seconds + 40 × increment seconds. Total targets are capped at 3 seconds below 180 estimated seconds, 4.5 seconds from 180 through 479, and 9 seconds from 480 upward. Actual added waiting subtracts elapsed inference/queue time, spends at most 5% of the remaining clock and retains the existing 250 ms reserve. Human timing off adds no artificial wait; it does not remove inference or transport latency. A style remains assigned but inactive while timing is off. Effects on flag rates and strength are not yet calibrated.
 
 The [v4 timing policy](bot-timing.md#lichess-ranges-for-new-policies) applies
 these ranges to presets and custom controls. Previously frozen v2/v3 games keep

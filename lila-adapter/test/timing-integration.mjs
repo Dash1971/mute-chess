@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import WebSocket from 'ws';
-import { TIMING_VERSION } from '../policy.mjs';
+import { admissionTiming } from '../turn-timing.mjs';
+const timingVersion=admissionTiming(process.env.MAIA_TIMING);
 const origin='http://127.0.0.1:19663',jar=new Map(),sockets=[],results=[];
 const token=(await readFile('/home/dash/no-sweat-lila/config/adapter.env','utf8')).match(/^ADAPTER_TOKEN=(.+)$/m)[1];
 let active;
@@ -15,7 +16,7 @@ async function call(path,body,admin=false){
   for(const cookie of response.headers.getSetCookie()){const pair=cookie.split(';')[0],i=pair.indexOf('=');jar.set(pair.slice(0,i),pair.slice(i+1));}
   const text=await response.text();assert.equal(response.status,200,path+': '+text.slice(0,150));return JSON.parse(text);
 }
-async function wait(fn,label){for(let i=0;i<120;i++){const value=await fn();if(value)return value;await delay(80);}throw Error('Timed out '+label);}
+async function wait(fn,label){for(let i=0;i<500;i++){const value=await fn();if(value)return value;await delay(80);}throw Error('Timed out '+label);}
 function storedMoves(id){
   assert.match(id,/^[A-Za-z0-9]{8}$/);
   const code=`JSON.stringify(db.nosweat_game.findOne({_id:${JSON.stringify(id)}},{moves:1}).moves||{})`;
@@ -26,7 +27,8 @@ try{
   for(const minutes of [1,5]){
     active=await call('/club/play',{minutes,increment:0,color:'white',rated:false});
     const state=(await call('/club/internal/games',undefined,true)).find(g=>g.id===active.id);
-    assert.deepEqual(state.clock,{initial:minutes*60,increment:0});assert.equal(state.policy.timingVersion,TIMING_VERSION);
+    assert.equal(state.clock.initial,minutes*60);assert.equal(state.clock.increment,0);assert.ok(state.clock.turnStartMs>0);assert.equal(state.policy.timingVersion,timingVersion);
+    if (timingVersion === 'tempo-v1') assert.equal(state.policy.humanTiming, true);
     let round=await call('/game'+active.url);
     const ws=new WebSocket(`ws://127.0.0.1:19664/play/${active.url.slice(1)}/v5?sri=timing${active.id}&v=${round.player.version}`,{headers:{Origin:origin,Cookie:[...jar].map(([k,v])=>k+'='+v).join('; ')}});
     await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject);});sockets.push(ws);
@@ -42,15 +44,16 @@ try{
     }
     ws.send(JSON.stringify({t:'resign'}));await wait(async()=> (await call('/game'+active.url)).game.status.id>=30,'resignation');
     const timings=storedMoves(active.id);assert.equal(timings.length,4);
-    for(const timing of timings){
-      if (!state.policy.humanTiming) assert.equal(timing.targetMs, 0);
-      else if (minutes === 1) assert.ok(timing.targetMs >= 100 && timing.targetMs <= 3000);
+    for(const [i,timing] of timings.entries()){
+      if (!state.policy.humanTiming || (i === 0 && timingVersion === "tempo-v1")) assert.equal(timing.targetMs, 0);
+      else if (timingVersion !== 'tempo-v1' && minutes === 1) assert.ok(timing.targetMs >= 100 && timing.targetMs <= 3000);
+      else assert.ok(Number.isFinite(timing.targetMs) && timing.targetMs >= 0);
       assert.ok(timing.actualMs>=Math.floor(timing.inferenceMs)-2,'inference counted within actual duration');
       assert.ok(timing.actualMs<=Math.max(timing.targetMs,timing.inferenceMs)+2000,'no second full delay after inference');
     }
     results.push({control:minutes+'+0',timings,roundTripMs:roundTrips});active=undefined;ws.close();
   }
-  console.log(JSON.stringify({ok:true,timingVersion:TIMING_VERSION,results}));
+  console.log(JSON.stringify({ok:true,timingVersion,results}));
 }finally{
   if(active)await call('/club/internal/'+active.id+'/failure',{},true).catch(()=>{});
   for(const ws of sockets)ws.close();

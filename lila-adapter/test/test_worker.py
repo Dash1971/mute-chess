@@ -17,6 +17,31 @@ class WorkerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 engine.predict({'moves':[],'history':False,'selfElo':1600,'opponentElo':1600,
                     'temperature':temp,'topP':p})
+    def test_tempo_uses_raw_legal_policy_without_changing_move_or_rerunning_inference(self):
+        class Session:
+            calls = 0
+            def run(self, _, feed):
+                self.calls += 1
+                logits = np.zeros((1,len(MOVE_INDEX)),np.float32)
+                logits[0,MOVE_INDEX["e2e4"]] = np.log(19)
+                logits[0,MOVE_INDEX["a1a8"]] = 100  # illegal, excluded
+                return logits, np.zeros(1), np.zeros(1)
+        engine = Engine.__new__(Engine)
+        engine.session = Session()
+        req = dict(moves=[],history=True,selfElo=1600,opponentElo=1500,seed="deadbeef")
+        for temp,top in [(0,1),(1,0),(.5,.8),(1,1)]:
+            req.update(temperature=temp,topP=top)
+            plain = engine.predict(req)
+            timed = engine.predict(dict(req,tempo=True))
+            self.assertEqual(plain['move'],timed['move'])
+            self.assertNotIn('timing',plain)
+            self.assertEqual(timed['timing']['legal'],20)
+            self.assertEqual(timed['timing']['material'],24)
+            self.assertAlmostEqual(timed['timing']['entropy'],np.log(2)+np.log(19)/2,places=6)
+        self.assertEqual(engine.session.calls,8)
+        after = engine.predict(dict(req, tempo=True, moves=['e2e4','d7d5','e4d5','d8d5','b1c3','d5d4','g1f3','d4c3']))
+        self.assertEqual(after['timing']['material'],23)
+
     def test_history_and_black_orientation(self):
         b,x=encode(['e2e4','e7e5','g1f3'],True)
         self.assertEqual(x.shape,(1,64,97))

@@ -2,6 +2,11 @@
 
 Mute Chess is AGPL-3.0-only. Upstream works retain their licenses and notices; the application supplies a source archive from its footer.
 
+[Open Human Timing](https://github.com/Dash1971/open-human-timing/tree/a46bbb13553588ed773b95ad7753d95ec8152a51)
+supplies the Tempo v1 JavaScript sampler, model table and test vectors under
+AGPL-3.0-only. The study uses CC0 games from the [Lichess open database](https://database.lichess.org/).
+See [the timing policy](docs/bot-timing.md) for the exact files and validation.
+
 Native board-image and game-GIF exports require the official
 [lila-gif](https://github.com/lichess-org/lila-gif) renderer at
 `a92511ae3be69c0c0a4002c39fa6cf92f4c93768`, AGPL-3.0-or-later. Exact source and

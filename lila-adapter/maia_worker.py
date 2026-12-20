@@ -32,6 +32,15 @@ def encode(moves, history=True):
     feed=np.concatenate(tokens+[np.zeros((64,1),np.float32)],axis=1)[None]
     return board,feed
 
+def timing_features(board, logits):
+    # Model uncertainty before temperature, nucleus filtering or move sampling.
+    weights = np.exp(logits - logits.max())
+    prob = weights[weights > 0] / weights.sum()
+    material = (4 * board.queens.bit_count() + 2 * board.rooks.bit_count()
+                + board.bishops.bit_count() + board.knights.bit_count())
+    return {'legal': len(logits), 'material': material,
+            'entropy': float(-np.dot(prob, np.log(prob)))}
+
 class Engine:
     def __init__(self,path):
         h=hashlib.sha256()
@@ -50,6 +59,7 @@ class Engine:
         if not legal:raise ValueError('No legal moves')
         indices=[MOVE_INDEX[m.uci() if board.turn else mirror(m.uci())] for m in legal]
         logits=policy[0,indices].astype(np.float64)
+        features = timing_features(board, logits) if r.get('tempo') else None
         temp=r['temperature'];top_p=r['topP']
         if not 0<=temp<=2 or not 0<=top_p<=1:raise ValueError('Invalid sampling policy')
         if temp==0 or top_p==0:pick=int(np.argmax(logits))
@@ -59,7 +69,7 @@ class Engine:
             prob[order[~keep]]=0;prob/=prob.sum()
             rng=np.random.default_rng(int(r['seed'],16)) if r.get('seed') else np.random.default_rng()
             pick=int(rng.choice(len(legal),p=prob))
-        return {'move':legal[pick].uci(),'inferenceMs':(time.perf_counter()-started)*1000,'modelSha256':EXPECTED}
+        return {'move':legal[pick].uci(),**({'timing':features} if features else {}),'inferenceMs':(time.perf_counter()-started)*1000,'modelSha256':EXPECTED}
 
 def main():
     engine=Engine(os.environ['MAIA_MODEL'])

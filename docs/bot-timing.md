@@ -1,11 +1,50 @@
 # Control-dependent Maia timing
 
+## Tempo v1
+
+**Pending release · [#460](https://github.com/Dash1971/mute-chess/issues/460).**
+All 10,000 bots use human timing in new Tempo games, including guest, signed-in,
+background and Arena games. Each keeps its existing speed from Very Fast through
+Very Slow. The first move on each side has no added wait. Later moves can also be
+immediate, especially in Bullet. A player can flag during a long think.
+
+The worker reads legal probabilities before temperature or top-p filtering from
+the same Maia prediction that chooses the move. It returns the legal move count,
+entropy and remaining material. The adapter combines these with the position in
+the game, the original control and the native clock at the start of the turn.
+It applies speed once. Custom controls use the closest reference control by
+estimated duration with a penalty for switching increment type.
+
+Each side’s stored sampling seed yields separate timing draws for the game,
+each five-move block and the individual turn. A retry with the same snapshot
+reproduces the target without advancing move selection. Existing restart and
+game adjudication rules still apply. The running clock accounts for time before
+the poll. We subtract queue and prediction time and allow 50 ms for submission.
+Tempo adds no percentage cap or last-moment reserve. A stale or expired turn
+cannot earn an increment from the adapter. The native round owns the result.
+
+The default admission policy is `tempo-v1`. For the previous policy, set
+`MAIA_TIMING=v4` on **both** the adapter (new games) and native app (profile
+display). This restores the original per-bot on/off choices. Keep the roster
+unchanged so prior v2, v3 and v4 snapshots still validate.
+
+[Open Human Timing at a46bbb1](https://github.com/Dash1971/open-human-timing/tree/a46bbb13553588ed773b95ad7753d95ec8152a51)
+provides `tempo.mjs`, `models/tempo.json` and `study/tempo/vectors.json`.
+The adapter stores these as `tempo.mjs`, `tempo.json` and
+`test/fixtures/tempo-v1.json`. Startup checks the table hash. Tests compare
+all 1,608 vectors and pin the sampler hash.
+
+[Timing measurements for this integration](records/tempo-460.md) ·
+[Interactive research report](https://mobilemaia.org/research/tempo/)
+
 <a id="lichess-ranges-for-new-policies-draft-not-deployed"></a>
 
-## Lichess ranges for new policies
+<a id="lichess-ranges-for-new-policies"></a>
+
+## Version 4 and Lichess ranges
 
 [Issue #418](https://github.com/Dash1971/mute-chess/issues/418) corrects the
-exact-preset matching inherited from Mobile Maia. New personality-bearing
+exact-preset matching inherited from Mobile Maia. Version 4
 production snapshots use
 `lognormal-lichess-controls-personality-v4`, following
 [Mobile Maia Preview #290](https://github.com/Dash1971/maia-chess-android-preview/pull/290)

@@ -44,7 +44,12 @@ jobs:
       - run: python -m pip install -r lila-adapter/requirements.txt
       - name: Encoder regression without external weights
         working-directory: lila-adapter
-        run: PYTHONPATH=.:test python -m unittest test_worker.WorkerTests.test_history_and_black_orientation test_worker.WorkerTests.test_deterministic_temperature_and_top_p_zero_endpoints test_strength_predictor
+        run: >-
+          PYTHONPATH=.:test python -m unittest
+          test_worker.WorkerTests.test_history_and_black_orientation
+          test_worker.WorkerTests.test_deterministic_temperature_and_top_p_zero_endpoints
+          test_worker.WorkerTests.test_tempo_uses_raw_legal_policy_without_changing_move_or_rerunning_inference
+          test_strength_predictor
       - run: python -m unittest discover -s puzzles
       - run: python -m unittest discover -s learning
       - name: Parse deployment Python
