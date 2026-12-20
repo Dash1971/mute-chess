@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-12-19",
+  "reviewedAt": "2026-12-21",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
@@ -135,7 +135,7 @@
       ],
       "maintenance": "APT-managed host targets. Verify installed packages, the booted kernel and both running Java services; repository pocket labels alone do not identify every security fix. Current operational verification supplies installation evidence.",
       "libsqlite3-0": "3.46.1-9ubuntu0.5",
-      "libexpat1": "2.7.4-1ubuntu0.4"
+      "libexpat1": "2.7.4-1ubuntu0.5"
     },
     "node": {
       "version": "24.22.1",
@@ -168,7 +168,7 @@
       "org.jsoup:jsoup": "1.23.2",
       "com.google.guava:guava": "33.7.2-jre",
       "com.sun.mail:jakarta.mail": "1.6.8",
-      "source": "Undeployed December upstream-sync target: upstream Lila and lila-ws select Netty 4.2.22.Final. Retain uniform Lila alignment and the two WebSocket Lettuce DNS overrides at the same version, plus Jackson 2.18.11. Check resolved/staged jars for stale duplicates before release; target pins are not running-process evidence.",
+      "source": "The deployed December upstream sync selects Netty 4.2.22.Final in Lila and lila-ws. Uniform Lila alignment and the two WebSocket Lettuce DNS overrides retain that version, with Jackson 2.18.11. Verify the actual staged jars and matching build receipt; target pins alone are not running-process evidence.",
       "lila-ws Netty": "4.2.22.Final"
     },
     "python": {
@@ -182,8 +182,8 @@
       "note": "Installed with production dependencies only; assess advisory ranges against this graph, not the retired archive/node-prototype application."
     },
     "cloudflared": {
-      "observedVersion": "2026.12.0",
-      "observedAt": "2026-12-06",
+      "observedVersion": "2026.12.2",
+      "observedAt": "2026-12-21",
       "embeddedOpenTelemetry": "1.47.0",
       "securityFix": {
         "ids": [
@@ -195,8 +195,8 @@
       },
       "maintenance": "APT managed; read actual cloudflared --version, not a frozen assumption.",
       "embeddedGoModules": {
-        "golang.org/x/crypto": "v0.59.0",
-        "golang.org/x/net": "v0.62.0"
+        "golang.org/x/crypto": "v0.60.0",
+        "golang.org/x/net": "v0.64.0"
       },
       "goSecurityFix": {
         "ids": [
@@ -207,7 +207,7 @@
         "commit": "40553f3b6d8e0adc62c5a3c9f4f2ca41978259cc",
         "evidence": "Cloudflared 2026.11.2 upgrades x/crypto 0.58.0 to 0.59.0 and x/net 0.61.0 to 0.62.0. Verify actual embedded modules and matching installed/running executable hashes; preserve the earlier OpenTelemetry fix."
       },
-      "observationEvidence": "Reviewed December 6 against the official 2026.12.0 release checksum and go.mod. Installed and running Linux amd64 SHA-256 55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef match. Embedded OpenTelemetry 1.47.0, x/crypto 0.59.0 and x/net 0.62.0 retain the reviewed security fixes. See docs/records/cloudflared-inventory-2026-12-06.md; this records an existing APT update, not a runtime upgrade."
+      "observationEvidence": "Reviewed December 21 against the official 2026.12.2 Linux amd64 checksum. Installed and running SHA-256 758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2 match; dpkg verification passed. Embedded OpenTelemetry 1.47.0, x/crypto 0.60.0 and x/net 0.64.0 retain the reviewed security fixes. See docs/records/runtime-inventory-2026-12-21.md."
     }
   },
   "browser": {
@@ -499,6 +499,14 @@
       "status": "not-applicable-to-server-runtime",
       "evidence": "MongoDB vendor advisory VSCODE-883 concerns MongoDB for VS Code through 1.18.3, not MongoDB Server. The deployed service definition uses standalone mongod, JVM database clients and the Maia adapter; it does not load the VS Code extension. This records a component-applicability review, not a fix in a MongoDB Server version or a change to reporting predicates.",
       "source": "https://jira.mongodb.org/browse/VSCODE-883"
+    },
+    {
+      "ids": [
+        "GHSA-j5fh-rcm7-2rrx"
+      ],
+      "status": "not-exposed-by-public-gateway",
+      "evidence": "The inherited POST /api/account/kid?v=false OAuth endpoint is outside the Mute gateway allowlist for every caller. The deployed gateway policy denies it before Lila, the public endpoint returned HTTP 404 on December 21, and the focused gateway regression covers POST. Clear only when the active release and exact gateway artifact are verified; reopen if the public path becomes reachable.",
+      "source": "https://github.com/lichess-org/lila/security/advisories/GHSA-j5fh-rcm7-2rrx"
     }
   ],
   "dailyReportRules": [
