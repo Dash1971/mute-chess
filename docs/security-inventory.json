@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-12-21",
+  "reviewedAt": "2026-12-22",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
@@ -507,6 +507,14 @@
       "status": "not-exposed-by-public-gateway",
       "evidence": "The inherited POST /api/account/kid?v=false OAuth endpoint is outside the Mute gateway allowlist for every caller. The deployed gateway policy denies it before Lila, the public endpoint returned HTTP 404 on December 21, and the focused gateway regression covers POST. Clear only when the active release and exact gateway artifact are verified; reopen if the public path becomes reachable.",
       "source": "https://github.com/lichess-org/lila/security/advisories/GHSA-j5fh-rcm7-2rrx"
+    },
+    {
+      "ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The deployed Lila lock contains parse5 8.0.1 through root jsdom devDependencies and parse5 7.3.0 through Cheerio in the bin importer. The only first-party Cheerio import is the offline flair generator. The serving gateway and adapter do not import parse5, the adapter lock has no parse5, and no parse5 package is installed in the active release. This is an exact review for the current native source and advisory digest, not a claim that the affected lock versions are patched. Reopen if the dependency graph, serving path or advisory changes.",
+      "source": "https://github.com/advisories/GHSA-wp8c-jm64-5g84"
     }
   ],
   "dailyReportRules": [
