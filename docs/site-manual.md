@@ -225,13 +225,14 @@ retained. [Basic Chess Insights](basic-insights-and-unsupported-links.md) provid
 results and rating breakdowns, with engine-analysis statistics excluded. Other
 unsupported inherited links show a not-yet-supported notice.
 
-## Opening trainer (preview)
+## Opening and endgame trainers (preview)
 
 Under **Learn → Opening trainer**, play both sides to filter the catalog by
 position. You can also type an opening name, part of a variation or an ECO code.
 For example, play **1. e4 c5** and search for **Najdorf**. The same position
 matches even when reached by a different move order. The star saves a line
-in the current browser.
+in the current browser. **Saved** brings together starred openings and saved
+drills. You can search the starred lines by name or ECO code.
 
 Choose a side, a Maia rating and a target of 5–20 of your own moves, or
 slide all the way to **∞** for unlimited play.
@@ -257,19 +258,26 @@ followed it. This leaves the starting line intact.
 
 ### Endgames and custom positions
 
-- **Endgames** lets you choose a piece family, material matchup and available
+- **Learn → Endgame trainer** opens the **Endgames** tab directly.
+  Choose a piece family, material matchup and available
   pawn structures. Rook endings also include Lucena and Philidor positions.
   **Another position** changes the preview. Start to play the side to move
   without a move limit. **Next drill** deals a new position from the set.
   The [Maia collection](https://github.com/CSSLab/maia-platform-frontend/blob/df1a120d51bd57a613139d6929b0b28f7c78f141/src/constants/endgames.json)
   supplies 10,876 distinct positions. The source and GPL license are recorded
   in the native fork alongside the data.
+- From the analysis board menu, choose **Practice against Maia** to open
+  drill settings in a new tab. The trainer starts from the position you are
+  viewing, including variations, with the side to move selected. You can
+  change sides before you start. The link carries just the position. To
+  rehearse the moves leading up to it, use a PGN in **Custom position**.
 - **Custom position** accepts FEN, one PGN main line, or a FEN followed by
   moves on the next line. Review the board in **Drill settings** before
   starting. If you save the drill, only the chosen name, starting position,
   moves and settings are kept. PGN comments and player headers are discarded.
 - **Save drill** keeps up to 24 setups in this browser. **Add to queue**
   builds a practice list in the current tab that survives a reload.
+  **Queue** appears when you add the first drill and hides when empty.
   **Shuffle and play** mixes the selected drills. Endgame sets contribute
   each matching position once per Maia rating per cycle, so a large set
   can dominate a mixed queue. Narrow the filters for a shorter session.
