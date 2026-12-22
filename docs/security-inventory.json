@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-12-22",
+  "reviewedAt": "2026-12-23",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
@@ -515,6 +515,54 @@
       "status": "not-applicable-to-server-runtime",
       "evidence": "The deployed Lila lock contains parse5 8.0.1 through root jsdom devDependencies and parse5 7.3.0 through Cheerio in the bin importer. The only first-party Cheerio import is the offline flair generator. The serving gateway and adapter do not import parse5, the adapter lock has no parse5, and no parse5 package is installed in the active release. This is an exact review for the current native source and advisory digest, not a claim that the affected lock versions are patched. Reopen if the dependency graph, serving path or advisory changes.",
       "source": "https://github.com/advisories/GHSA-wp8c-jm64-5g84"
+    },
+    {
+      "ids": [
+        "GHSA-42h4-gpjh-8xhf"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-42h4-gpjh-8xhf"
+    },
+    {
+      "ids": [
+        "GHSA-5pwf-qwq7-cwxj"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-5pwf-qwq7-cwxj"
+    },
+    {
+      "ids": [
+        "GHSA-67qx-9g9r-35qr"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-67qx-9g9r-35qr"
+    },
+    {
+      "ids": [
+        "GHSA-f3vc-4w2g-4762"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-f3vc-4w2g-4762"
+    },
+    {
+      "ids": [
+        "GHSA-pvqx-4ghw-x6gp"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-pvqx-4ghw-x6gp"
+    },
+    {
+      "ids": [
+        "GHSA-qx47-vpjg-465w"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-qx47-vpjg-465w"
     }
   ],
   "dailyReportRules": [
