@@ -179,6 +179,19 @@ the bot's earned playing rating are kept distinct.
   <img src="docs/screenshots/2026-11-02-bot-profile.jpg" width="1000" alt="Wintermute’s real bot profile with Circuit Knight flair, native speed ratings, fixed Maia settings and game history">
 </p>
 
+### Draw offers and resignations · preview
+
+**[Offering Maia a draw](docs/maia-draw-offers.md)** follows Mobile Maia’s endgame rule.
+Offer on your turn. Maia accepts if its advantage is at most 0.30 pawns, including
+when it’s losing. Your clock keeps running. The guide explains the material
+threshold, forced mates and what happens if you move before Maia replies.
+
+**[When do people resign?](docs/records/resignation/README.md)** We studied 89,571
+games to decide when Maia might play on or resign. Explore the charts, decision
+rules and data behind the [resignation experiment](https://github.com/Dash1971/mute-chess/issues/465).
+
+Both features are under test and haven’t been released on mutechess.org.
+
 ### A little flair of your own
 
 Our six original cyberpunk flairs are available to human profiles as well as bots.
