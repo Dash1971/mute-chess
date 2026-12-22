@@ -9,8 +9,8 @@ import { Maia } from './maia.mjs';
 import { PredictionQueue } from './prediction-queue.mjs';
 import { createZapInvoice, validateZapReceipt, InvoiceError } from './lightning.mjs';
 import { freeze, freezeForHuman, freezeAutomatic, automaticProduction,
-  freezeArena, arenaProduction, effectivePolicy, TEMPO_VERSION } from './policy.mjs';
-import { admissionTiming, needsTempo, planTurn, remainingMs, waitForSubmission } from './turn-timing.mjs';
+  freezeArena, arenaProduction, effectivePolicy } from './policy.mjs';
+import { admissionTiming, isTempo, needsTempo, planTurn, remainingMs, waitForSubmission } from './turn-timing.mjs';
 import { validatePersonality } from './personality.mjs';
 
 const token = process.env.ADAPTER_TOKEN;
@@ -66,7 +66,7 @@ async function play(game) {
     const moves = game.state.moves ? game.state.moves.split(' ') : [];
     const production = game.arena ? arenaProduction(game.policy) : game.automatic ? automaticProduction(game.policy) : game.policy;
     const policy = effectivePolicy(production, game.ply, botsById);
-    const tempo = production.timingVersion === TEMPO_VERSION;
+    const tempo = isTempo(production);
     const remaining = remainingMs(game);
     if (tempo && remaining <= 0) return;
     if (needsTempo(game, production)) policy.tempo = true;

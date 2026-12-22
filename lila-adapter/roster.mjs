@@ -1,4 +1,10 @@
 import { readFile } from 'node:fs/promises';
+import noWaitIds from './tempo-no-wait.json' with { type: 'json' };
+
+// Fixed by measured strength, verified against the catalog in catalog.test.mjs.
+// Leave the historical bot objects untouched because frozen games hash them.
+const noWait = new Set(noWaitIds);
+export const tempoHumanTiming = id => !noWait.has(id);
 
 // Historical policy objects remain byte-for-byte intact. Completed study tools
 // explicitly select the reference cohort; the public adapter uses all identities.

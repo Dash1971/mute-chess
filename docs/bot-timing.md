@@ -3,10 +3,20 @@
 ## Tempo v1
 
 **Pending release · [#460](https://github.com/Dash1971/mute-chess/issues/460).**
-All 10,000 bots use human timing in new Tempo games, including guest, signed-in,
-background and Arena games. Each keeps its existing speed from Very Fast through
-Very Slow. The first move on each side has no added wait. Later moves can also be
+The strongest 500 bots (5%) play as soon as their moves are ready. Their
+profiles show **Human timing off**. Prediction and network latency still apply.
+The other 9,500 use human timing at their existing speed from Very Fast through
+Very Slow. This applies to guests, signed-in players, background games and
+Arenas. The first move on each side has no added wait. Later moves can also be
 immediate, especially in Bullet. A player can flag during a long think.
+
+The [fixed list](../lila-adapter/tempo-no-wait.json) ranks bots by the mean
+of their Blitz and Rapid strengths in the November 1 catalog. We use
+[measured ratings](data/catalog-2026-11-01/reference-perfs.json) for the
+250 reference bots and the research-seeded ratings for the other 9,750.
+Equal scores are ordered by ascending bot ID. The cutoff falls in a tie around
+2,077. Live rating changes and the selected clock do not move a bot between
+groups. The catalog test reconstructs the list from those inputs.
 
 The worker reads legal probabilities before temperature or top-p filtering from
 the same Maia prediction that chooses the move. It returns the legal move count,
@@ -23,7 +33,9 @@ the poll. We subtract queue and prediction time and allow 50 ms for submission.
 Tempo adds no percentage cap or last-moment reserve. A stale or expired turn
 cannot earn an increment from the adapter. The native round owns the result.
 
-The default admission policy is `tempo-v1`. For the previous policy, set
+The default admission policy is `tempo-v1`. New seats in the strongest group
+freeze as `tempo-v1-no-wait`, so earlier games retain their original timing.
+Both groups use the same clock deadlines and move selection. For the previous policy, set
 `MAIA_TIMING=v4` on **both** the adapter (new games) and native app (profile
 display). This restores the original per-bot on/off choices. Keep the roster
 unchanged so prior v2, v3 and v4 snapshots still validate.

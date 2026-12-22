@@ -40,7 +40,10 @@ History on uses the current board plus up to seven prior positions; off repeats 
 
 ## Timing
 
-[Tempo v1](bot-timing.md#tempo-v1) is pending release. It enables human timing for all 10,000 bots while preserving each bot’s assigned speed. The stored on/off assignment described above remains available to historical games and the v4 fallback.
+[Tempo v1](bot-timing.md#tempo-v1) is pending release. The strongest 500 bots by
+average catalog Blitz and Rapid strength play without an added wait. The other
+9,500 use their assigned human speed. The stored on/off assignment described
+above remains available to historical games and the v4 fallback.
 
 ### Version 4
 

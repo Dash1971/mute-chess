@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { loadRoster } from '../roster.mjs';
 import { Tempo, delay } from '../tempo.mjs';
 import { freeze, freezeForHuman, freezeArena, freezeAutomatic, arenaProduction, automaticProduction,
-  effectivePolicy, TIMING_VERSION, TEMPO_VERSION } from '../policy.mjs';
+  effectivePolicy, versionFor, TIMING_VERSION, TEMPO_VERSION, NO_WAIT_VERSION } from '../policy.mjs';
 import { admissionTiming, timingDraws, planTurn, needsTempo, remainingMs, waitForSubmission } from '../turn-timing.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url));
@@ -64,15 +64,54 @@ test('frozen draws survive recovery, vary by seat, turn and five-move block', ()
   assert.equal(planTurn(game, policy, features, 900000).waitMs, 0);
 });
 
-test('every Tempo bot uses human timing at its persistent speed, including former instant bots', async () => {
+test('9,500 Tempo bots use their persistent speed and 500 skip waits across every admission path', async () => {
   const bots = new Map((await loadRoster()).map(b => [b.id, b]));
+  const noWait = new Set(JSON.parse(read('../tempo-no-wait.json')));
   assert.equal(bots.size, 10000);
+  let timed = 0;
   for (const b of bots.values()) {
     const policy = freeze(b, admissionTiming());
-    assert.equal(policy.humanTiming, true);
+    assert.equal(policy.humanTiming, !noWait.has(b.id));
+    if (policy.humanTiming) timed++;
     assert.equal(policy.timingStyle, b.personality.timingStyle);
     effectivePolicy(policy, 3, bots);
   }
+  assert.equal(timed, 9500);
+  for (const id of ['wintermute', 'catalog-00445', 'catalog-00446', 'pixel-moth']) {
+    const b = bots.get(id);
+    const active = !noWait.has(id);
+    const automatic = freezeAutomatic(b, TEMPO_VERSION);
+    const arena = freezeArena(b, true, 1600, TEMPO_VERSION);
+    assert.equal(automatic.addedHumanWait, active);
+    assert.equal(arena.addedHumanWait, active);
+    assert.throws(() => automaticProduction({ ...automatic, addedHumanWait: !active }));
+    assert.throws(() => arenaProduction({ ...arena, addedHumanWait: !active }));
+    for (const [seat, flags] of [
+      [freeze(b, TEMPO_VERSION), {}], [freezeForHuman(b, 1840, TEMPO_VERSION), {}],
+      [automaticProduction(automatic), { automatic: true }], [arenaProduction(arena), { arena: true }],
+      [arenaProduction(freezeArena(b, false, undefined, TEMPO_VERSION)), { arena: true }],
+    ]) {
+      effectivePolicy(seat, 34, bots);
+      assert.equal(seat.timingVersion, active ? TEMPO_VERSION : NO_WAIT_VERSION);
+      assert.equal(needsTempo(game, seat), true, 'worker position features stay available for resignations');
+      assert.throws(() => effectivePolicy({ ...seat, humanTiming: !active }, 34, bots));
+      if (!active) for (const initial of [60, 300, 900]) {
+        const turn = { ...game, ...flags, clock: { ...game.clock, initial } };
+        assert.deepEqual(planTurn(turn, seat, undefined, 15), { targetMs: 0, waitMs: 0 });
+      }
+    }
+  }
+  const strongest = bots.get('wintermute');
+  const now = freeze(strongest, TEMPO_VERSION);
+  const before = { ...now, humanTiming: true, timingVersion: TEMPO_VERSION, version: versionFor(strongest, TEMPO_VERSION) };
+  assert.notEqual(now.version, before.version);
+  assert.deepEqual(effectivePolicy(before, 34, bots), effectivePolicy(now, 34, bots));
+  assert.equal(needsTempo(game, before), true);
+  assert.throws(() => effectivePolicy({ ...before, humanTiming: false }, 34, bots));
+});
+
+test('legacy timing and the five Tempo speed assignments remain independent', async () => {
+  const bots = new Map((await loadRoster()).map(b => [b.id, b]));
   const old = freeze(instant, TIMING_VERSION);
   assert.equal(old.humanTiming, false);
   assert.equal(planTurn(game, old, undefined, 0).waitMs, 0);

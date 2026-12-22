@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import WebSocket from 'ws';
 import { admissionTiming } from '../turn-timing.mjs';
+import { NO_WAIT_VERSION, TEMPO_VERSION } from '../policy.mjs';
+import { tempoHumanTiming } from '../roster.mjs';
 const timingVersion=admissionTiming(process.env.MAIA_TIMING);
 const origin='http://127.0.0.1:19663',jar=new Map(),sockets=[],results=[];
 const token=(await readFile('/home/dash/no-sweat-lila/config/adapter.env','utf8')).match(/^ADAPTER_TOKEN=(.+)$/m)[1];
@@ -27,8 +29,10 @@ try{
   for(const minutes of [1,5]){
     active=await call('/club/play',{minutes,increment:0,color:'white',rated:false});
     const state=(await call('/club/internal/games',undefined,true)).find(g=>g.id===active.id);
-    assert.equal(state.clock.initial,minutes*60);assert.equal(state.clock.increment,0);assert.ok(state.clock.turnStartMs>0);assert.equal(state.policy.timingVersion,timingVersion);
-    if (timingVersion === 'tempo-v1') assert.equal(state.policy.humanTiming, true);
+    assert.equal(state.clock.initial,minutes*60);assert.equal(state.clock.increment,0);assert.ok(state.clock.turnStartMs>0);
+    const noWait = timingVersion === TEMPO_VERSION && !tempoHumanTiming(state.policy.bot);
+    assert.equal(state.policy.timingVersion, noWait ? NO_WAIT_VERSION : timingVersion);
+    if (timingVersion === TEMPO_VERSION) assert.equal(state.policy.humanTiming, !noWait);
     let round=await call('/game'+active.url);
     const ws=new WebSocket(`ws://127.0.0.1:19664/play/${active.url.slice(1)}/v5?sri=timing${active.id}&v=${round.player.version}`,{headers:{Origin:origin,Cookie:[...jar].map(([k,v])=>k+'='+v).join('; ')}});
     await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject);});sockets.push(ws);

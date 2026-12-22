@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { TEMPO_VERSION, TIMING_VERSION, addedWait, targetTimeForPolicy } from './policy.mjs';
+import { TEMPO_VERSION, NO_WAIT_VERSION, TIMING_VERSION, addedWait, targetTimeForPolicy } from './policy.mjs';
 import { Tempo, delay } from './tempo.mjs';
 
 // Open Human Timing a46bbb13553588ed773b95ad7753d95ec8152a51 (AGPL-3.0-only).
@@ -25,8 +25,14 @@ export function timingDraws(seed, ply) {
   return { game: draw('game'), block: draw('block:' + Math.floor((ply - 2) / 10)), u: draw('turn:' + ply) };
 }
 
+export function isTempo(policy) {
+  return policy.timingVersion === TEMPO_VERSION || policy.timingVersion === NO_WAIT_VERSION;
+}
+
+// The worker also returns resignation candidates with its position features.
+// Keep those available for both groups. Only planTurn decides whether to wait.
 export function needsTempo(game, policy) {
-  return policy.timingVersion === TEMPO_VERSION && game.ply >= 2;
+  return isTempo(policy) && game.ply >= 2;
 }
 
 export function remainingMs(game) {
@@ -34,6 +40,7 @@ export function remainingMs(game) {
 }
 
 export function planTurn(game, policy, features, elapsedMs) {
+  if (policy.timingVersion === NO_WAIT_VERSION) return { targetMs: 0, waitMs: 0 };
   const remaining = remainingMs(game);
   const base = game.clock?.initial, inc = game.clock?.increment ?? 0;
   if (policy.timingVersion !== TEMPO_VERSION) {

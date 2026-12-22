@@ -14,7 +14,9 @@ test('runtime catalog preserves the complete canonical roster and aliases', asyn
     try { result = await stageCatalog(root); } finally { process.umask(umask); }
     assert.equal((await stat(join(root, 'public'))).mode & 0o777, 0o755);
     assert.equal(result.population, 10000);
-    assert.deepEqual(JSON.parse(await readFile(join(root, 'public/nosweat-roster.json'))), await loadRoster());
+    const bots = JSON.parse(await readFile(join(root, 'public/nosweat-roster.json')));
+    const noWait = new Set(JSON.parse(await readFile(new URL('../tempo-no-wait.json', import.meta.url))));
+    assert.deepEqual(bots, (await loadRoster()).map(bot => ({ ...bot, tempoHumanTiming: !noWait.has(bot.id) })));
     assert.deepEqual(JSON.parse(await readFile(join(root, 'public/nosweat-bot-aliases.json'))),
       JSON.parse(await readFile(new URL('../catalog-aliases.json', import.meta.url))));
     assert.deepEqual(await stageCatalog(root, true), result);
