@@ -3,11 +3,11 @@ import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
-import { loadRoster } from './roster.mjs';
+import { loadRoster, tempoHumanTiming } from './roster.mjs';
 
 // Runtime data is assembled from the adapter source, never committed to Lila.
 export async function stageCatalog(root, verify = false) {
-  const roster = await loadRoster();
+  const roster = (await loadRoster()).map(bot => ({ ...bot, tempoHumanTiming: tempoHumanTiming(bot.id) }));
   const aliases = JSON.parse(await readFile(new URL('./catalog-aliases.json', import.meta.url)));
   if (!aliases || Array.isArray(aliases) || typeof aliases !== 'object' ||
       Object.values(aliases).some(value => typeof value !== 'string'))

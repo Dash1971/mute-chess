@@ -16,6 +16,16 @@ const aliases=await read('../catalog-aliases.json');
 const naming=await read('../catalog-names.json');
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 
+test('the fixed no-wait list is the strongest 5% by mean measured Blitz and Rapid, ties by ID', async () => {
+  const strength = bot => {
+    const rating = speed => perfs[bot.id]?.[speed].rating ?? bot.ratings[speed].initial_rating;
+    return (rating('blitz') + rating('rapid')) / 2;
+  };
+  const ranked = full.slice().sort((a, b) => strength(b) - strength(a) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  assert.deepEqual(await read('../tempo-no-wait.json'), ranked.slice(0, full.length / 20).map(bot => bot.id));
+  assert.equal(strength(ranked[499]), strength(ranked[500]));
+});
+
 test('ten thousand unique identities preserve the exact250 measured policies',()=>{
  assert.equal(full.length,10000);assert.equal(old.length,250);assert.deepEqual(old,source);
  assert.deepEqual(full.slice(0,250),old);

@@ -2,20 +2,26 @@ import { randomBytes, randomInt, createHash } from 'node:crypto';
 import { MODEL_SHA256 } from './maia.mjs';
 import { AdapterError } from './nostr-auth.mjs';
 import { TIMING_STYLES, validatePersonality } from './personality.mjs';
+import { tempoHumanTiming } from './roster.mjs';
 
 export const LEGACY_TIMING_VERSION = 'lognormal-mobile-controls-clock-cap-v2';
 export const PREVIOUS_TIMING_VERSION = 'lognormal-mobile-controls-personality-v3';
+// Study snapshots and the rollback option still use the frozen v4 policy.
+export const TEMPO_VERSION = 'tempo-v1';
+// Distinct snapshot hash so old games with the same bot keep their original waits.
+export const NO_WAIT_VERSION = 'tempo-v1-no-wait';
 export const TIMING_VERSION = 'lognormal-lichess-controls-personality-v4';
 export const HUMAN_OPPONENT_CONDITIONING = 'human-speed-rating-v1';
 export const AUTOMATIC_POLICY_VERSION = 'public-bot-human-timing-v1';
 
-// Preserve the bot's entire production snapshot. Only automatic games add this
-// explicit timing wrapper, leaving persistent personalities and studies intact.
-export function freezeAutomatic(bot) {
-  return { version: AUTOMATIC_POLICY_VERSION, addedHumanWait: true, rated: true, production: { ...freeze(bot), rated: true } };
+// Legacy automatic and Arena games always added a wait. Tempo follows each seat.
+const addsWait = production => production?.timingVersion !== NO_WAIT_VERSION;
+export function freezeAutomatic(bot, timingVersion = TIMING_VERSION) {
+  const production = { ...freeze(bot, timingVersion), rated: true };
+  return { version: AUTOMATIC_POLICY_VERSION, addedHumanWait: addsWait(production), rated: true, production };
 }
 export function automaticProduction(policy) {
-  if (policy?.version !== AUTOMATIC_POLICY_VERSION || policy.addedHumanWait !== true || policy.rated !== true)
+  if (policy?.version !== AUTOMATIC_POLICY_VERSION || policy.addedHumanWait !== addsWait(policy.production) || policy.rated !== true)
     throw new AdapterError(503, 'Automatic game policy unavailable');
   return policy.production;
 }
@@ -26,14 +32,14 @@ export function automaticTargetTime(policy, clock, random) {
 }
 
 export const ARENA_POLICY_VERSION = 'arena-human-timing-v1';
-export function freezeArena(bot, rated, opponentRating) {
+export function freezeArena(bot, rated, opponentRating, timingVersion = TIMING_VERSION) {
   if (typeof rated !== 'boolean') throw new AdapterError(400, 'Invalid Arena mode');
-  const production = opponentRating === undefined ? freeze(bot) : freezeForHuman(bot, opponentRating);
-  return { version: ARENA_POLICY_VERSION, addedHumanWait: true, rated,
+  const production = opponentRating === undefined ? freeze(bot, timingVersion) : freezeForHuman(bot, opponentRating, timingVersion);
+  return { version: ARENA_POLICY_VERSION, addedHumanWait: addsWait(production), rated,
     production: { ...production, rated } };
 }
 export function arenaProduction(policy) {
-  if (policy?.version !== ARENA_POLICY_VERSION || policy.addedHumanWait !== true ||
+  if (policy?.version !== ARENA_POLICY_VERSION || policy.addedHumanWait !== addsWait(policy.production) ||
       typeof policy.rated !== 'boolean' || policy.production?.rated !== policy.rated)
     throw new AdapterError(503, 'Arena policy unavailable');
   return policy.production;
@@ -51,11 +57,12 @@ function humanVersionFor(bot, opponentElo, timingVersion = TIMING_VERSION) {
 // The native admission service supplies the human's matching-speed rating.
 // Anonymous players retain freeze(bot), matching the bot's self input.
 // Never round native ratings.
-export function freezeForHuman(bot, opponentRating) {
+export function freezeForHuman(bot, opponentRating, timingVersion = TIMING_VERSION) {
   if (!Number.isSafeInteger(opponentRating) || opponentRating <= 0)
     throw new AdapterError(400, 'A positive integer opponent rating is required');
   const opponentElo = Math.max(600, Math.min(2600, opponentRating));
-  return { ...freeze(bot), version: humanVersionFor(bot, opponentElo), opponentElo,
+  const frozen = freeze(bot, timingVersion);
+  return { ...frozen, version: humanVersionFor(bot, opponentElo, frozen.timingVersion), opponentElo,
     opponentConditioning: HUMAN_OPPONENT_CONDITIONING,
     calibration: 'human-opponent-conditioning-unvalidated' };
 }
@@ -72,15 +79,20 @@ export function versionFor(bot, timingVersion = TIMING_VERSION) {
   return 'maia79-lila-v3-' + createHash('sha256').update(JSON.stringify({ bot, model: MODEL_SHA256,
     sampler: 'softmax-categorical-numpy-pcg64-inclusive-nucleus-v1', timing: timingVersion })).digest('hex').slice(0, 16);
 }
-export function freeze(bot) {
+function humanTiming(personality, timingVersion) {
+  if (timingVersion === NO_WAIT_VERSION) return false;
+  return timingVersion === TEMPO_VERSION || personality.humanTiming;
+}
+export function freeze(bot, timingVersion = TIMING_VERSION) {
   const personality = bot.personality && validatePersonality(bot.personality);
-  return { version: versionFor(bot), bot: bot.id, name: bot.name, modelSha256: MODEL_SHA256,
+  if (timingVersion === TEMPO_VERSION && !tempoHumanTiming(bot.id)) timingVersion = NO_WAIT_VERSION;
+  return { version: versionFor(bot, timingVersion), bot: bot.id, name: bot.name, modelSha256: MODEL_SHA256,
     encoderRevision: 'CSSLab-1e13597c-numpy-history-v1', selfElo: bot.conditioning_self,
     opponentElo: bot.conditioning_opponent, history: personality ? personality.history : randomInt(2) === 1,
     historyMixture: personality ? 'fixed per bot' : '50/50 frozen per game', profile: bot.sampling_profile,
     openingFullMoves: bot.opening.full_moves ?? 0, temperature: bot.temperature_after_opening,
-    topP: bot.top_p_after_opening, timingVersion: personality ? TIMING_VERSION : LEGACY_TIMING_VERSION,
-    ...(personality ? { humanTiming: personality.humanTiming, timingStyle: personality.timingStyle } : {}),
+    topP: bot.top_p_after_opening, timingVersion: personality ? timingVersion : LEGACY_TIMING_VERSION,
+    ...(personality ? { humanTiming: humanTiming(personality, timingVersion), timingStyle: personality.timingStyle } : {}),
     samplingSeed: randomBytes(16).toString('hex'), rated: false,
     calibration: bot.rating_assignment ? 'research-seeded-policy-reference-v1' :
       (bot.conditioning_self >= 2200 ? 'experimental-unvalidated' : 'unvalidated-provisional') };
@@ -91,9 +103,10 @@ export function effectivePolicy(policy, ply, roster) {
   const human = bot && policy.opponentConditioning === HUMAN_OPPONENT_CONDITIONING &&
     Number.isInteger(policy.opponentElo) && policy.opponentElo >= 600 && policy.opponentElo <= 2600 &&
     policy.version === humanVersionFor(bot, policy.opponentElo, policy.timingVersion);
-  const personalityTiming = policy.timingVersion === TIMING_VERSION || policy.timingVersion === PREVIOUS_TIMING_VERSION;
+  const personalityTiming = [TEMPO_VERSION, TIMING_VERSION, PREVIOUS_TIMING_VERSION].includes(policy.timingVersion) ||
+    (policy.timingVersion === NO_WAIT_VERSION && !tempoHumanTiming(policy.bot));
   const current = bot?.personality && (policy.version === versionFor(bot, policy.timingVersion) || human) && personalityTiming &&
-    policy.history === bot.personality.history && policy.humanTiming === bot.personality.humanTiming &&
+    policy.history === bot.personality.history && policy.humanTiming === humanTiming(bot.personality, policy.timingVersion) &&
     policy.timingStyle === bot.personality.timingStyle;
   const legacyHuman = human && !bot.personality && policy.timingVersion === LEGACY_TIMING_VERSION;
   if (!bot || (!legacy && !current && !legacyHuman) || policy.modelSha256 !== MODEL_SHA256 ||
@@ -107,6 +120,7 @@ export function effectivePolicy(policy, ply, roster) {
 }
 
 export function targetTimeForPolicy(policy, clock, random) {
+  if (policy.timingVersion === NO_WAIT_VERSION) return 0;
   if (policy.timingVersion === LEGACY_TIMING_VERSION) return sampleTargetTime(legacyTimingTier(clock), random);
   const previous = policy.timingVersion === PREVIOUS_TIMING_VERSION;
   if ((!previous && policy.timingVersion !== TIMING_VERSION) || typeof policy.humanTiming !== 'boolean' ||
