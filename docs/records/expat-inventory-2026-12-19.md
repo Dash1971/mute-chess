@@ -28,3 +28,11 @@ not a completed security-verification receipt. Retain the original application
 build/source receipts. Applying reviewed host-inventory metadata requires no
 application build, deployment, admission pause, package install or restart.
 No check, classifier, monitor baseline or scheduler change is proposed.
+
+## December 29 follow-up
+
+The December 21 inventory change (#468) already recorded 2.7.4-1ubuntu0.5.
+The host package log shows a subsequent upgrade to 2.7.4-1ubuntu0.6 on
+December 26. The installed package query confirmed that version on December 29
+and `dpkg -V libexpat1` reported no differences. This supersedes the earlier
+target in #457. Runtime verification remains a separate release step.
