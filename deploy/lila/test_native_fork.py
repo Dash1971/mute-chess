@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import zipfile
 
 HERE = Path(__file__).parent
 spec = importlib.util.spec_from_file_location("native_fork", HERE / "native-fork.py")
@@ -21,6 +22,7 @@ class NativeForkTests(unittest.TestCase):
         self.env = dict(os.environ, GIT_AUTHOR_NAME="Fixture", GIT_AUTHOR_EMAIL="fixture@example.invalid",
                         GIT_COMMITTER_NAME="Fixture", GIT_COMMITTER_EMAIL="fixture@example.invalid")
         self.git("init", "--quiet")
+        self.write(".gitignore", "/conf/version.conf\n/target/\n")
         self.write("app/source.scala", "upstream\n")
         self.write("ui/@types/lichess/i18n.d.ts", "interface I18n {\n}\n")
         self.write("translation/source/site.xml", '<resources><string name="muteHello">Hello</string></resources>')
@@ -57,6 +59,56 @@ class NativeForkTests(unittest.TestCase):
                 fork.verify_release(self.root, self.pin, dict(release, **{field: "0" * 40}))
         with self.assertRaisesRegex(ValueError, "HEAD differs"):
             fork.verify_checkout(self.root, dict(self.pin, commit=self.base))
+
+    def test_prepare_version_replaces_stale_ignored_input_and_preserves_source(self):
+        self.write("conf/version.conf", 'app.version.commit = "' + self.base + '"\n')
+        fork.verify_checkout(self.root, self.pin)  # The December 8 false assurance.
+        fork.prepare_version(self.root, self.pin)
+        version = (self.root / "conf/version.conf").read_text()
+        self.assertEqual(fork.version_commit(version), self.head)
+        self.assertIn('app.version.date = "', version)
+        self.assertTrue(version.endswith('Z"'))
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        fork.prepare_version(self.root, self.pin)
+        self.assertEqual((self.root / "conf/version.conf").read_text(), version)
+
+    def test_prepare_version_creates_missing_input_but_never_writes_for_wrong_pin(self):
+        path = self.root / "conf/version.conf"
+        with self.assertRaisesRegex(ValueError, "HEAD differs"):
+            fork.prepare_version(self.root, dict(self.pin, commit=self.base))
+        self.assertFalse(path.exists())
+        fork.prepare_version(self.root, self.pin)
+        self.assertEqual(fork.version_commit(path.read_text()), self.head)
+
+    def test_version_metadata_rejects_ambiguous_commits_and_symlink_writes(self):
+        for text in ['', 'app.version.commit = "short"',
+                     'app.version.commit = "' + self.head + '"\napp.version.commit = "short"']:
+            with self.assertRaises(ValueError):
+                fork.version_commit(text)
+        target = Path(self.temp.name) / "private-settings"
+        target.write_text("do not overwrite")
+        (self.root / "conf").mkdir()
+        (self.root / "conf/version.conf").symlink_to(target)
+        with self.assertRaisesRegex(ValueError, "symlinked"):
+            fork.prepare_version(self.root, self.pin)
+        self.assertEqual(target.read_text(), "do not overwrite")
+
+    def test_version_guard_rejects_stale_jar_even_with_a_fresh_version_file(self):
+        fork.prepare_version(self.root, self.pin)
+        conf = self.root / "conf/version.conf"
+        lib = self.root / "target/universal/stage/lib"
+        lib.mkdir(parents=True)
+        jar = lib / "org.lichess.lila-4.0.jar"
+        with zipfile.ZipFile(jar, "w") as z:
+            z.writestr("version.conf", 'app.version.commit = "' + self.base + '"\n')
+        with self.assertRaisesRegex(ValueError, "main JAR version differs"):
+            fork.verify_version(conf, lib, self.head)
+        with zipfile.ZipFile(jar, "w") as z:
+            z.writestr("version.conf", conf.read_bytes())
+        self.assertEqual(fork.verify_version(conf, lib, self.head)["nativeVersionVerified"], self.head)
+        self.write("target/universal/stage/lib/org.lichess.lila-old.jar", jar.read_bytes())
+        with self.assertRaisesRegex(ValueError, "exactly one staged"):
+            fork.verify_version(conf, lib, self.head)
 
     def test_pin_requires_full_commits_and_exact_fields(self):
         import json

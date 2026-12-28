@@ -9,6 +9,7 @@ import re
 import subprocess
 import tarfile
 import xml.etree.ElementTree as ET
+import zipfile
 
 PIN = Path(__file__).with_name("native-pin.json")
 WORKFLOW = ".github/workflows/mute.yml"
@@ -73,6 +74,49 @@ def verify_release(root, pin, release):
     return identity
 
 
+def prepare_version(root, pin):
+    """Refresh the existing ignored build input only after source verification."""
+    verify_checkout(root, pin)
+    root = Path(root).resolve()
+    path = root / "conf/version.conf"
+    if path.is_symlink():
+        raise ValueError("Refusing to replace a symlinked native version file")
+    version = subprocess.check_output([
+        "git", "-c", f"safe.directory={root}", "-C", str(root), "log", "-1",
+        "--date=iso-strict-local",
+        '--pretty=format:app.version.commit = "%H"%napp.version.date = "%ad"',
+    ], env=dict(os.environ, TZ="UTC"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(version)
+    return {"nativeVersionPrepared": pin["commit"]}
+
+
+def version_commit(version):
+    matches = re.findall(r'^app\.version\.commit\s*=\s*"([0-9a-f]{40})"\s*$', version, re.M)
+    if len(matches) != 1 or len(re.findall(r'^\s*app\.version\.commit\s*=', version, re.M)) != 1:
+        raise ValueError("Native version must contain exactly one full commit")
+    return matches[0]
+
+
+def verify_version(conf, lib, commit):
+    """Check the actual main JAR resource, not just a receipt's assertion."""
+    version = Path(conf).read_bytes()
+    if version_commit(version.decode()) != commit:
+        raise ValueError("Native version file differs from the pinned commit")
+    jars = sorted(Path(lib).glob("org.lichess.lila-*.jar"))
+    if len(jars) != 1:
+        raise ValueError("Expected exactly one staged native main JAR")
+    with zipfile.ZipFile(jars[0]) as jar:
+        if jar.namelist().count("version.conf") != 1:
+            raise ValueError("Native main JAR must contain exactly one version.conf")
+        embedded = jar.read("version.conf")
+    if embedded != version or version_commit(embedded.decode()) != commit:
+        raise ValueError("Native main JAR version differs from the pinned version file")
+    return {"nativeVersionVerified": commit, "mainJar": jars[0].name,
+            "mainJarSha256": hashlib.sha256(jars[0].read_bytes()).hexdigest(),
+            "versionConfSha256": hashlib.sha256(version).hexdigest()}
+
+
 def verify_mute_archive(path, main, payload_files=None):
     with Path(path).open("rb") as file:
         commit = subprocess.check_output(["git", "get-tar-commit-id"], stdin=file, text=True).strip()
@@ -127,13 +171,18 @@ def restore_generated_i18n(root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("checkout", "verify", "restore-i18n"))
+    parser.add_argument("action", choices=("checkout", "verify", "restore-i18n", "prepare-version", "verify-version"))
     parser.add_argument("root", type=Path)
     parser.add_argument("--pin", type=Path, default=PIN)
     args = parser.parse_args()
     pin = read_pin(args.pin)
     if args.action == "restore-i18n":
         result = restore_generated_i18n(args.root)
+    elif args.action == "prepare-version":
+        result = prepare_version(args.root, pin)
+    elif args.action == "verify-version":
+        verify_checkout(args.root, pin)
+        result = verify_version(args.root / "conf/version.conf", args.root / "target/universal/stage/lib", pin["commit"])
     else:
         result = checkout(args.root, pin) if args.action == "checkout" else verify_checkout(args.root, pin)
     print(json.dumps(result))
