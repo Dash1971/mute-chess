@@ -45,7 +45,7 @@ expand a feature into deployment, backup or test orchestration.
   preferences unless the owner explicitly authorizes a change.
 - Do not restore hidden features or expose unsupported public routes because
   upstream adds them. Unsupported links use the translated native notice.
-  Keep Learn limited to Chess basics and Practice.
+  Keep Learn limited to Chess basics, Practice, Opening trainer and Endgame trainer.
 - Never start calibration, load tests, research games, migrations, social
   publishing or service changes on the basis of old time-bounded approvals.
 
