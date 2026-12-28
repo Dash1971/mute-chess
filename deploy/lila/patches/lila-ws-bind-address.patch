@@ -124,7 +124,7 @@ index 1d27099..f996164 100644
    def loadFollowed(userId: User.Id): Future[Iterable[User.Id]] =
      relationColl.flatMap:
 diff --git a/src/main/scala/RoundCrowd.scala b/src/main/scala/RoundCrowd.scala
-index 1bb9279..5b4a0d9 100644
+index 1104616..5734e44 100644
 --- a/src/main/scala/RoundCrowd.scala
 +++ b/src/main/scala/RoundCrowd.scala
 @@ -44,14 +44,22 @@ final class RoundCrowd(
@@ -146,9 +146,9 @@ index 1bb9279..5b4a0d9 100644
      val outputs = for
        (id, round) <- rounds.underlying.asScala
 -      if round.players.exists(_ > 0)
--    yield OutputForLila(id, round.players.map(_ > 0))
+-    yield OutputForLila(id, round.players.map(_ > 0), round.room.users.nonEmpty)
 +      if round.connectedPlayers.exists(_ > 0)
-+    yield OutputForLila(id, round.connectedPlayers.map(_ > 0))
++    yield OutputForLila(id, round.connectedPlayers.map(_ > 0), round.room.users.nonEmpty)
      logger.info(s"Emitting rounds with online players: ${outputs.size}")
      outputs
        .grouped(1024)

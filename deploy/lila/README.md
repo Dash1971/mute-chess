@@ -10,7 +10,7 @@ public deployment is described in [../public](../public/README.md).
 ## Sources and tools
 
 - Lila: the fork repository, commit and upstream base in [`native-pin.json`](native-pin.json).
-- WebSockets: `lichess-org/lila-ws` at `c67d5530b9470c1134cc566c474cf9500b21abb6`.
+- WebSockets: `lichess-org/lila-ws` at `3a69119a0e99179cd7043c7a52fa5657dab03438`.
 - Check out native Lila with `python3 native-fork.py checkout SOURCE_DIRECTORY`.
   Apply only `patches/lila-ws-bind-address.patch` to the pinned lila-ws source;
   it covers configurable loopback binding, Jackson dependency alignment, friend
