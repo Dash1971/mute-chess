@@ -3,6 +3,7 @@
 These pages describe their stated dates, experiments and setups. They do not
 authorize new runs or override the current [site manual](../site-manual.md).
 
+- [December 19 upstream-sync candidate](upstream-integration-2026-12-19.md)
 - [December 8 verified classifier/upstream deployment](release-2026-12-08.md), including the generated-version correction and maintenance impact.
 
 - [bot rating adjustment](bot-rating-adjustment.md)

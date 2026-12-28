@@ -59,7 +59,7 @@ Every PR must update the affected register entry and supporting feature document
 | `modules/core/src/main/socket.scala` and `modules/socket/src/main/RemoteSocket.scala` | A small roster-presence event bridge, with transition-only native presence announcements and reannouncement after a WebSocket restart. | Existing WebSocket protocol and ordinary user/API-bot handling. No lila-ws protocol fork. |
 | `app/views/noSweatBot.scala` and the native profile header | Disclose the bot's actual fixed settings and link the methodology. | Existing native profiles, game history and account identity. |
 
-The register uses complete source paths within the [pinned native fork](https://github.com/Dash1971/lila). The separate lila-ws patch covers configurable loopback binding, Jackson dependency alignment, friend public names and restart-safe managed presence. The selected WebSocket upstream supplies Netty 4.2.21.Final plus Racer room-existence and SRI fixes; their duplicate local hunks are removed; the [register](../deploy/lila/upstream-departures.json) records the retained areas. The native fork retains Netty/Jackson security alignment, while WebSockets retain Jackson alignment and just two DNS-module Netty pins because upstream supplies the patched core modules (#232/#447); remove those overrides when the pinned upstream builds select equivalent safe versions. These build-only overrides do not change chess or messaging semantics. [Bot methodology](bot-population.md) documents assignment, timing and calibration limits.
+The register uses complete source paths within the [pinned native fork](https://github.com/Dash1971/lila). The separate lila-ws patch covers configurable loopback binding, Jackson dependency alignment, friend public names and restart-safe managed presence. The selected WebSocket upstream supplies Netty 4.2.22.Final plus Racer room-existence and SRI fixes; their duplicate local hunks are removed; the [register](../deploy/lila/upstream-departures.json) records the retained areas. The native fork retains Netty/Jackson security alignment, while WebSockets retain Jackson alignment and just two DNS-module Netty pins because upstream supplies the patched core modules (#232/#447); remove those overrides when the pinned upstream builds select equivalent safe versions. These build-only overrides do not change chess or messaging semantics. [Bot methodology](bot-population.md) documents assignment, timing and calibration limits.
 
 ## Updating upstream
 
@@ -69,7 +69,9 @@ see the [integration report](upstream-integration-2026-11-23.md) for the resolve
 The [2 December integration record](records/upstream-integration-2026-12-02.md)
 tracks that reviewed source merge and its deployment boundary.
 The [8 December candidate record](records/upstream-integration-2026-12-08.md)
-records the next upstream-sync batch and its validation status.
+records that upstream-sync batch and its validation status.
+The [December 19 candidate record](records/upstream-integration-2026-12-19.md)
+tracks the next reviewed source sync and its validation boundary.
 
 1. Record old/new upstream commits and review intervening changes. Fast-forward the fork's untouched `master` mirror, then **merge** the selected upstream commit into native `main` through a reviewed PR. Never rebase or force-push native history. Aim for a merge about every two weeks after the first upstream merge (#365), or sooner when relevant advisories or useful fixes warrant it; the interval is not a reason to delay a security review.
 2. Resolve conflicts against each departure's documented reason, adopt native equivalents, and remove obsolete hooks. Record the reason when declining an upstream change. Keep new behavior in namespaced files and edits to upstream files small; avoid reformatting or whole-file rewrites. Urgent security backports use `git cherry-pick -x` so their provenance is retained.

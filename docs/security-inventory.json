@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "release-targets",
-  "reviewedAt": "2026-12-08",
+  "reviewedAt": "2026-12-23",
   "deploymentIdentity": "Read RELEASE.json from the SAME current release. These targets are not proof of installation; compare with SECURITY279_BUILD.json and actual running versions. Recheck after every release or host/tool update.",
   "upstreamPins": {
     "lila": {
       "repository": "https://github.com/lichess-org/lila",
-      "commit": "c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa",
+      "commit": "e3d5db6a1e911daca10dcb10c9cd7deeaf802ee1",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "de0768a6573751e32ade1f230b32840f9346dac1",
-        "tree": "a80e126db2cab919e79339044abe56c9ee08034e"
+        "commit": "f6e2cb48aa303388528dd134200a10169eba4473",
+        "tree": "17361f2fa0cca1fb55f43bbc6131e5b5b1e69353"
       },
       "securityBackports": [
         {
@@ -88,7 +88,7 @@
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",
-      "commit": "8f11c5dc65f1cf95a5261747c45caead951c86ad",
+      "commit": "c67d5530b9470c1134cc566c474cf9500b21abb6",
       "localPatch": "deploy/lila/patches/lila-ws-bind-address.patch",
       "securityBackports": [
         {
@@ -113,7 +113,7 @@
           "provenance": "Included in the selected upstream ancestry; duplicate local hunks removed in #447. Existing regression tests remain. Require matching deployed class/runtime evidence before clearing the advisory."
         }
       ],
-      "targetStatus": "Undeployed source target; isolated Java 21 build/test/stage passed. Verify active WS classes and JARs during the authorized batch release."
+      "targetStatus": "Undeployed source target. Run the retained WebSocket tests and verify staged dependencies before release; active runtime evidence is separate."
     },
     "lila-gif": {
       "repository": "https://github.com/lichess-org/lila-gif",
@@ -124,8 +124,8 @@
   },
   "runtime": {
     "hostOS": {
-      "kernel": "7.0.0-44-generic",
-      "kernelPackageVersion": "7.0.0-44.44",
+      "kernel": "7.0.0-48-generic",
+      "kernelPackageVersion": "7.0.0-48.48",
       "python3-jwt": "2.10.1-4ubuntu1.5",
       "openjdk-21": "21.0.13.1+2-1~26.04.1",
       "securityNotices": [
@@ -135,7 +135,7 @@
       ],
       "maintenance": "APT-managed host targets. Verify installed packages, the booted kernel and both running Java services; repository pocket labels alone do not identify every security fix. Current operational verification supplies installation evidence.",
       "libsqlite3-0": "3.46.1-9ubuntu0.5",
-      "libexpat1": "2.7.4-1ubuntu0.4"
+      "libexpat1": "2.7.4-1ubuntu0.5"
     },
     "node": {
       "version": "24.22.1",
@@ -143,12 +143,12 @@
       "location": "/opt/nosweatchess/tools/node"
     },
     "mongodb": {
-      "version": "8.0.38",
+      "version": "8.0.40",
       "location": "/opt/nosweatchess/tools/mongodb/bin/mongod",
       "exposure": "loopback27019; app/ws/root identities only",
-      "maintenance": "Private binary; not updated by host APT. Security fixes through 8.0.37; 8.0.38 packaging follow-up.",
-      "source": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-8.0.38.tgz",
-      "sourceSha256": "2885d4382bd47b96bfaf3edc7dec0ef44463e3e2a79479f584d20deb6182cda9"
+      "maintenance": "Private binary; not updated by host APT. 8.0.40 includes the December 8 security fixes; verify installed and running binary hashes.",
+      "source": "https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-8.0.40.tgz",
+      "sourceSha256": "edaa3ca6b02ee9f48b980fbd435b463701dc24a881bd071739241d4aadafa9fa"
     },
     "redis": {
       "version": "8.2.11",
@@ -163,13 +163,13 @@
       "maintenance": "Private binary, NOT updated by host apt upgrade."
     },
     "jvm": {
-      "Netty": "4.2.21.Final",
+      "Netty": "4.2.22.Final",
       "Jackson": "2.18.11",
       "org.jsoup:jsoup": "1.23.2",
       "com.google.guava:guava": "33.7.2-jre",
       "com.sun.mail:jakarta.mail": "1.6.8",
-      "source": "Lila retains its patched Netty 4.2.21.Final alignment; selected upstream lila-ws now supplies Netty 4.2.21.Final directly with only two transitive DNS modules pinned locally to avoid Lettuce selecting 4.2.17.Final. Isolated staged WS jars confirmed Netty 4.2.21.Final and Jackson 2.18.11. These are release targets, not installation proof; verify both running lila/lib and ws/lib against the matching build receipt at deployment.",
-      "lila-ws Netty": "4.2.21.Final"
+      "source": "The deployed December upstream sync selects Netty 4.2.22.Final in Lila and lila-ws. Uniform Lila alignment and the two WebSocket Lettuce DNS overrides retain that version, with Jackson 2.18.11. Verify the actual staged jars and matching build receipt; target pins alone are not running-process evidence.",
+      "lila-ws Netty": "4.2.22.Final"
     },
     "python": {
       "onnxruntime": "1.31.1",
@@ -182,8 +182,8 @@
       "note": "Installed with production dependencies only; assess advisory ranges against this graph, not the retired archive/node-prototype application."
     },
     "cloudflared": {
-      "observedVersion": "2026.12.0",
-      "observedAt": "2026-12-06",
+      "observedVersion": "2026.12.2",
+      "observedAt": "2026-12-21",
       "embeddedOpenTelemetry": "1.47.0",
       "securityFix": {
         "ids": [
@@ -195,8 +195,8 @@
       },
       "maintenance": "APT managed; read actual cloudflared --version, not a frozen assumption.",
       "embeddedGoModules": {
-        "golang.org/x/crypto": "v0.59.0",
-        "golang.org/x/net": "v0.62.0"
+        "golang.org/x/crypto": "v0.60.0",
+        "golang.org/x/net": "v0.64.0"
       },
       "goSecurityFix": {
         "ids": [
@@ -207,7 +207,7 @@
         "commit": "40553f3b6d8e0adc62c5a3c9f4f2ca41978259cc",
         "evidence": "Cloudflared 2026.11.2 upgrades x/crypto 0.58.0 to 0.59.0 and x/net 0.61.0 to 0.62.0. Verify actual embedded modules and matching installed/running executable hashes; preserve the earlier OpenTelemetry fix."
       },
-      "observationEvidence": "Reviewed December 6 against the official 2026.12.0 release checksum and go.mod. Installed and running Linux amd64 SHA-256 55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef match. Embedded OpenTelemetry 1.47.0, x/crypto 0.59.0 and x/net 0.62.0 retain the reviewed security fixes. See docs/records/cloudflared-inventory-2026-12-06.md; this records an existing APT update, not a runtime upgrade."
+      "observationEvidence": "Reviewed December 21 against the official 2026.12.2 Linux amd64 checksum. Installed and running SHA-256 758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2 match; dpkg verification passed. Embedded OpenTelemetry 1.47.0, x/crypto 0.60.0 and x/net 0.64.0 retain the reviewed security fixes. See docs/records/runtime-inventory-2026-12-21.md."
     }
   },
   "browser": {
@@ -225,7 +225,7 @@
     }
   },
   "buildAndTest": {
-    "undici": "8.12.2",
+    "undici": "8.14.1",
     "js-yaml": "4.3.2",
     "source-map-js": "1.2.2",
     "fast-uri": "3.1.9",
@@ -277,7 +277,7 @@
         "CVE-2026-103965"
       ],
       "status": "not-affected-at-reviewed-version",
-      "evidence": "MongoDB CNA8.0 affected range is <8.0.34; reviewed target8.0.38 is newer."
+      "evidence": "MongoDB CNA8.0 affected range is <8.0.34; reviewed target8.0.40 is newer."
     },
     {
       "ids": [
@@ -329,7 +329,7 @@
         "CVE-2026-118383"
       ],
       "status": "not-affected-at-reviewed-version",
-      "evidence": "MongoDB CNA8.0 affected ranges end before8.0.37; target8.0.38 includes these fixes. CVE-2026-118383 additionally concerns replica-set members; our service is standalone."
+      "evidence": "MongoDB CNA8.0 affected ranges end before8.0.37; target8.0.40 includes these fixes. CVE-2026-118383 additionally concerns replica-set members; our service is standalone."
     },
     {
       "ids": [
@@ -340,6 +340,24 @@
       ],
       "status": "not-affected-branch",
       "evidence": "MongoDB CNA affected versions are9.0 before9.0.7, not8.0."
+    },
+    {
+      "ids": [
+        "CVE-2026-141604",
+        "CVE-2026-141617",
+        "CVE-2026-147581",
+        "CVE-2026-147582",
+        "CVE-2026-147583"
+      ],
+      "status": "not-affected-at-reviewed-version",
+      "evidence": "MongoDB's December 8 release notes list these fixes in the public 8.0.40 release. The older 8.0.38 runtime is affected by the published 8.0 ranges; clear only after matching installed and running 8.0.40, current verification and reviewed inventory."
+    },
+    {
+      "ids": [
+        "CVE-2026-147580"
+      ],
+      "status": "not-affected-branch",
+      "evidence": "The MongoDB CNA CVE record lists only Server 9.0 before 9.0.9; the Mute server uses the 8.0 branch."
     },
     {
       "ids": [
@@ -388,7 +406,7 @@
         "GHSA-gj2c-24vm-2v39"
       ],
       "status": "fixed-in-pinned-source",
-      "evidence": "The source target restores upstream safeJsonValue, AssetFullHelper and Ublog callback wiring. NoSweatStructuredDataTest round-trips malicious JSON keys and nested values through the actual upstream serializer and checks the real Mute Organization script. NoSweatBrandingTest retains Mute identity. Ublog publishing remains blocked. Verify actual deployed classes and matching build evidence before treating this target as installed."
+      "evidence": "The source target uses upstream scalalib.json.Json.safeStringify and lila.ui.bits.structuredData for both Ublog JSON and constant Mute organization metadata. NoSweatStructuredDataTest round-trips malicious keys and values through the actual shared serializer and checks the Mute script wrapper. Verify the compiled scalalib/json/Json$.class and the relevant Lila classes against matching build evidence at deployment. Ublog publishing remains blocked."
     },
     {
       "ids": [
@@ -473,6 +491,78 @@
       ],
       "status": "fixed-in-pinned-source",
       "evidence": "Upstream fix bd2a3372721e205111039f6e09949c5024c18bd9 (lobby SRI identity validation) is an ancestor of selected c24d8ea79fbfbbb257c93ba89c1ff5e8a334daaa. Existing focused gateway/feature guards remain. Source ancestry is not deployed evidence: match the active native commit/tree and compiled classes to the real build receipt before clearing."
+    },
+    {
+      "ids": [
+        "CVE-2026-155000"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "MongoDB vendor advisory VSCODE-883 concerns MongoDB for VS Code through 1.18.3, not MongoDB Server. The deployed service definition uses standalone mongod, JVM database clients and the Maia adapter; it does not load the VS Code extension. This records a component-applicability review, not a fix in a MongoDB Server version or a change to reporting predicates.",
+      "source": "https://jira.mongodb.org/browse/VSCODE-883"
+    },
+    {
+      "ids": [
+        "GHSA-j5fh-rcm7-2rrx"
+      ],
+      "status": "not-exposed-by-public-gateway",
+      "evidence": "The inherited POST /api/account/kid?v=false OAuth endpoint is outside the Mute gateway allowlist for every caller. The deployed gateway policy denies it before Lila, the public endpoint returned HTTP 404 on December 21, and the focused gateway regression covers POST. Clear only when the active release and exact gateway artifact are verified; reopen if the public path becomes reachable.",
+      "source": "https://github.com/lichess-org/lila/security/advisories/GHSA-j5fh-rcm7-2rrx"
+    },
+    {
+      "ids": [
+        "GHSA-wp8c-jm64-5g84"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The deployed Lila lock contains parse5 8.0.1 through root jsdom devDependencies and parse5 7.3.0 through Cheerio in the bin importer. The only first-party Cheerio import is the offline flair generator. The serving gateway and adapter do not import parse5, the adapter lock has no parse5, and no parse5 package is installed in the active release. This is an exact review for the current native source and advisory digest, not a claim that the affected lock versions are patched. Reopen if the dependency graph, serving path or advisory changes.",
+      "source": "https://github.com/advisories/GHSA-wp8c-jm64-5g84"
+    },
+    {
+      "ids": [
+        "GHSA-42h4-gpjh-8xhf"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-42h4-gpjh-8xhf"
+    },
+    {
+      "ids": [
+        "GHSA-5pwf-qwq7-cwxj"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-5pwf-qwq7-cwxj"
+    },
+    {
+      "ids": [
+        "GHSA-67qx-9g9r-35qr"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-67qx-9g9r-35qr"
+    },
+    {
+      "ids": [
+        "GHSA-f3vc-4w2g-4762"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-f3vc-4w2g-4762"
+    },
+    {
+      "ids": [
+        "GHSA-pvqx-4ghw-x6gp"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-pvqx-4ghw-x6gp"
+    },
+    {
+      "ids": [
+        "GHSA-qx47-vpjg-465w"
+      ],
+      "status": "not-applicable-to-server-runtime",
+      "evidence": "The active native lock pins domutils 3.2.2 only through Cheerio, cheerio-select, css-select and htmlparser2 build dependencies. The only first-party Cheerio/htmlparser2/domutils use in the native UI/bin source is bin/flair/generate.ts, an offline generator. No domutils package is installed in the serving release or adapter. Review is limited to this exact native source, dependency version and advisory digest; it does not claim domutils is patched.",
+      "source": "https://github.com/advisories/GHSA-qx47-vpjg-465w"
     }
   ],
   "dailyReportRules": [

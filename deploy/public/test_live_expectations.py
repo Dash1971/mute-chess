@@ -67,6 +67,27 @@ script(st.tpe := "application/ld+json")(raw(js))
                 bad[index] = replacement
                 artifacts.verify_structured_data(*bad)
 
+    def test_shared_upstream_json_writer_requires_safe_library_and_callers(self):
+        args = [
+            'import scalalib.json.Json.safeStringify\ndef structuredData(tpe: String)(json: JsObject): Frag =\n'
+            'script(st.tpe := "application/ld+json"):\n'
+            'safeStringify(Json.obj("@context" -> "https://schema.org", "@type" -> tpe) ++ json)\n  def organizationJson',
+            'lila.ui.bits.structuredData("BlogPosting")',
+            'lila.ui.bits.structuredData("Organization")',
+            'import scalalib.json.SafeJsonStr',
+            'UblogStructuredData(helpers, netConfig)',
+        ]
+        self.assertEqual(artifacts.verify_structured_data(*args), [
+            'lila/web/ui/AssetFullHelper.class', 'scalalib/json/Json$.class', 'views/ublog/ublog$package$.class',
+        ])
+        for index, old, new in [(0, 'safeStringify(Json.obj', 'Json.stringify(Json.obj'),
+                                (1, '.structuredData(', '.unsafe('), (2, '.structuredData(', '.unsafe('),
+                                (4, 'UblogStructuredData(helpers, netConfig)', 'UblogStructuredData(helpers, netConfig, unsafe)')]:
+            with self.subTest(index=index), self.assertRaises(AssertionError):
+                bad = list(args)
+                bad[index] = bad[index].replace(old, new)
+                artifacts.verify_structured_data(*bad)
+
     def test_reviewed_jvm_upgrade_accepts_new_jars_and_rejects_stale_duplicates(self):
         expected = copy.deepcopy(inventory['runtime']['jvm'])
         upgraded = dict(expected, Netty='4.3.0.Final', Jackson='2.19.0')

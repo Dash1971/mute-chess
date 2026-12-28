@@ -10,7 +10,7 @@ public deployment is described in [../public](../public/README.md).
 ## Sources and tools
 
 - Lila: the fork repository, commit and upstream base in [`native-pin.json`](native-pin.json).
-- WebSockets: `lichess-org/lila-ws` at `8f11c5dc65f1cf95a5261747c45caead951c86ad`.
+- WebSockets: `lichess-org/lila-ws` at `c67d5530b9470c1134cc566c474cf9500b21abb6`.
 - Check out native Lila with `python3 native-fork.py checkout SOURCE_DIRECTORY`.
   Apply only `patches/lila-ws-bind-address.patch` to the pinned lila-ws source;
   it covers configurable loopback binding, Jackson dependency alignment, friend
@@ -21,15 +21,15 @@ public deployment is described in [../public](../public/README.md).
   Verify the exact fork HEAD/tree and documented clean-source status before
   and after building. The remaining WebSocket patch is checked by `ws-source.py`.
   The native fork and WebSocket patch retain `security-dependencies.sbt`: Lila's Netty modules resolve
-  to 4.2.21.Final; lila-ws selects its core Netty modules directly from upstream,
-  with only two DNS transitive modules aligned to 4.2.21.Final locally. Jackson core/datatype modules remain aligned to 2.18.11 (#232). These
+  to 4.2.22.Final; lila-ws selects its core Netty modules directly from upstream,
+  with only two DNS transitive modules aligned to 4.2.22.Final locally. Jackson core/datatype modules remain aligned to 2.18.11 (#232). These
   security overrides retain the existing dependency graph and native behavior;
   recheck the resolved/staged JARs and remove overrides once upstream selects
   equivalent patched versions. Ubuntu package updates do not replace bundled JARs.
 - Java 21 JDK, Node 24.22.1, pnpm 12.9.0 and sbt 2.0.11. Use the checked-in
   dependency lockfiles and the versions selected by each pinned Scala build
   (lila-ws now selects sbt 2.1.2 and Scala 3.10.1; the existing launcher and Java 21 work).
-- MongoDB Community 8.0.38 and Redis 8.2.11 with the recorded Lua metadata backport are
+- MongoDB Community 8.0.40 and Redis 8.2.11 with the recorded Lua metadata backport are
   installed under the development directory; no shared MongoDB/Redis service is
   reconfigured. MongoDB's archive is SHA-256 checked; sbt's launcher uses Maven's
   published SHA-1 checksum over HTTPS. Record the downloaded tools and lockfiles

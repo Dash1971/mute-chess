@@ -1,0 +1,13 @@
+speed,phase,continuing,sep_resignations,sep_turns,oct_resignations,oct_turns,confirmed,sampled
+Bullet,mid,0,454,8953,471,9115,12,30
+Bullet,mid,1,292,13269,317,13001,23,30
+Bullet,end,0,112,1526,108,1618,21,30
+Bullet,end,1,204,6635,213,7082,30,30
+Blitz,mid,0,1062,13078,1144,13172,13,30
+Blitz,mid,1,724,18318,699,19362,26,30
+Blitz,end,0,461,3911,469,3945,16,30
+Blitz,end,1,832,17649,780,17427,28,30
+Rapid,mid,0,406,5031,393,5074,18,30
+Rapid,mid,1,371,9884,347,10287,25,30
+Rapid,end,0,202,1622,182,1619,20,30
+Rapid,end,1,343,8739,355,8974,29,30

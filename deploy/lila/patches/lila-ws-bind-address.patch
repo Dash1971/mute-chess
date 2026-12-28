@@ -229,16 +229,16 @@ index 7900425..e056470 100644
            .closeFuture()
 diff --git a/security-dependencies.sbt b/security-dependencies.sbt
 new file mode 100644
-index 0000000..66b07e4
+index 0000000..13490c0
 --- /dev/null
 +++ b/security-dependencies.sbt
 @@ -0,0 +1,11 @@
 +// Retain the existing patched Jackson 2.x alignment (#232).
-+// Upstream supplies Netty 4.2.21.Final except Lettuce DNS transitives; align only those.
++// Upstream supplies Netty 4.2.22.Final except Lettuce DNS transitives; align only those.
 +ThisBuild / dependencyOverrides ++= {
 +  val jacksonVersion = "2.18.11"
 +  Seq("netty-codec-dns", "netty-resolver-dns")
-+    .map("io.netty" % _ % "4.2.21.Final") ++
++    .map("io.netty" % _ % "4.2.22.Final") ++
 +    Seq("jackson-annotations", "jackson-core", "jackson-databind")
 +    .map("com.fasterxml.jackson.core" % _ % jacksonVersion) ++
 +    Seq("jackson-datatype-jdk8", "jackson-datatype-jsr310")
