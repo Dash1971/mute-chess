@@ -124,8 +124,8 @@
   },
   "runtime": {
     "hostOS": {
-      "kernel": "7.0.0-48-generic",
-      "kernelPackageVersion": "7.0.0-48.48",
+      "kernel": "7.0.0-56-generic",
+      "kernelPackageVersion": "7.0.0-56.56",
       "python3-jwt": "2.10.1-4ubuntu1.5",
       "openjdk-21": "21.0.13.1+2-1~26.04.1",
       "securityNotices": [
