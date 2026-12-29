@@ -82,7 +82,7 @@ jobs:
         run: |
           python deploy/lila/native-fork.py checkout /tmp/lila
           git init /tmp/lila-ws
-          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git c67d5530b9470c1134cc566c474cf9500b21abb6
+          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git 3a69119a0e99179cd7043c7a52fa5657dab03438
           git -C /tmp/lila-ws checkout --detach FETCH_HEAD
           git -C /tmp/lila-ws apply --check "$GITHUB_WORKSPACE/deploy/lila/patches/lila-ws-bind-address.patch"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -115,7 +115,7 @@ jobs:
       - name: Prepare the pinned WebSocket presence sources
         run: |
           git init /tmp/lila-ws
-          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git c67d5530b9470c1134cc566c474cf9500b21abb6
+          git -C /tmp/lila-ws fetch --depth=1 https://github.com/lichess-org/lila-ws.git 3a69119a0e99179cd7043c7a52fa5657dab03438
           git -C /tmp/lila-ws checkout --detach FETCH_HEAD
           git -C /tmp/lila-ws apply "$GITHUB_WORKSPACE/deploy/lila/patches/lila-ws-bind-address.patch"
           python deploy/lila/ws-source.py /tmp/lila-ws deploy/lila/patches/lila-ws-bind-address.patch
@@ -149,7 +149,10 @@ jobs:
       - uses: sbt/setup-sbt@f9efdb0d6d5959d3e1510935d4ff64a65821a256 # v1
       - name: Check native Scala formatting, GIF parsing, study plan, forum permissions and user search
         working-directory: /tmp/lila
-        run: sbt -J-Xms128m -J-Xmx3g -J-Xss2m -J-XX:ActiveProcessorCount=2 -Dsbt.task.cpus=2 -Dsbt.supershell=false 'scalafmtCheckAll;security/testOnly lila.security.ModeratorOAuthTest lila.security.PermissionTest;core/testOnly lila.core.NostrNameTest;game/testOnly lila.game.NoSweatAnalysisGifTest;game/testOnly lila.game.NoSweatGameAdmissionTest;game/testOnly lila.game.NoSweatArenaAdmissionTest;chat/testOnly lila.chat.ChatPublicNameTest;round/testOnly lila.round.NoSweatPresetChatTest;round/testOnly lila.round.NoSweatAbandonTest;i18n/testOnly lila.i18n.NoSweatLanguagesTest;analyse/testOnly lila.analyse.NoSweatLocalAnalysisJsonTest;web/testOnly lila.web.NoSweatBrandingTest lila.web.NoSweatStructuredDataTest;web/testOnly lila.markdown.MarkdownTest;relay/testOnly lila.relay.RelaySourceAddressTest lila.relay.RelayFetchTest;bot/testOnly lila.bot.PublicBotActivityTest;tournament/testOnly lila.tournament.NoSweatArenaTest;compile;testOnly lila.app.NoSweatArenaRosterTest lila.app.NoSweatSignupNameTest;testOnly lila.i18n.NoSweatArenaLocaleTest;forum/testOnly lila.forum.ForumAccessTest;user/testOnly lila.user.NoSweatUserSearchTest;user/testOnly lila.user.NoSweatPlayerRatingsTest;testOnly lila.app.NoSweatInsightsTest;testOnly lila.i18n.NoSweatInsightsLocaleTest;testOnly lila.app.NoSweatStudyPlanTest;testOnly lila.app.NoSweatBotCatalogTest;testOnly lila.app.NoSweatFeaturesTest;testOnly lila.app.NoSweatDonationTest;user/testOnly lila.user.NoSweatBotIdentityTest;user/testOnly lila.user.NoSweatNostrIdentityTest;user/testOnly lila.user.PublicNameKeysTest;user/testOnly lila.user.PublicNameTest'
+        run: |
+          python "$GITHUB_WORKSPACE/deploy/lila/native-fork.py" prepare-version /tmp/lila
+          sbt -J-Xms128m -J-Xmx3g -J-Xss2m -J-XX:ActiveProcessorCount=2 -Dsbt.task.cpus=2 -Dsbt.supershell=false 'scalafmtCheckAll;security/testOnly lila.security.ModeratorOAuthTest lila.security.PermissionTest;core/testOnly lila.core.NostrNameTest;game/testOnly lila.game.NoSweatAnalysisGifTest;game/testOnly lila.game.NoSweatGameAdmissionTest;game/testOnly lila.game.NoSweatArenaAdmissionTest;chat/testOnly lila.chat.ChatPublicNameTest;round/testOnly lila.round.NoSweatPresetChatTest;round/testOnly lila.round.NoSweatAbandonTest;i18n/testOnly lila.i18n.NoSweatLanguagesTest;analyse/testOnly lila.analyse.NoSweatLocalAnalysisJsonTest;web/testOnly lila.web.NoSweatBrandingTest lila.web.NoSweatStructuredDataTest;web/testOnly lila.markdown.MarkdownTest;relay/testOnly lila.relay.RelaySourceAddressTest lila.relay.RelayFetchTest;bot/testOnly lila.bot.PublicBotActivityTest;tournament/testOnly lila.tournament.NoSweatArenaTest;compile;testOnly lila.app.NoSweatArenaRosterTest lila.app.NoSweatSignupNameTest;testOnly lila.i18n.NoSweatArenaLocaleTest;forum/testOnly lila.forum.ForumAccessTest;user/testOnly lila.user.NoSweatUserSearchTest;user/testOnly lila.user.NoSweatPlayerRatingsTest;testOnly lila.app.NoSweatInsightsTest;testOnly lila.i18n.NoSweatInsightsLocaleTest;testOnly lila.app.NoSweatStudyPlanTest;testOnly lila.app.NoSweatBotCatalogTest;testOnly lila.app.NoSweatFeaturesTest;testOnly lila.app.NoSweatDonationTest;user/testOnly lila.user.NoSweatBotIdentityTest;user/testOnly lila.user.NoSweatNostrIdentityTest;user/testOnly lila.user.PublicNameKeysTest;user/testOnly lila.user.PublicNameTest;stage'
+          python "$GITHUB_WORKSPACE/deploy/lila/native-fork.py" verify-version /tmp/lila
 
 
   native-gif:

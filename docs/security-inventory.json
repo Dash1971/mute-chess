@@ -6,11 +6,11 @@
   "upstreamPins": {
     "lila": {
       "repository": "https://github.com/lichess-org/lila",
-      "commit": "e3d5db6a1e911daca10dcb10c9cd7deeaf802ee1",
+      "commit": "04c1b027cd1e7bd9b38f0c098d0cc099fa07648a",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "f6e2cb48aa303388528dd134200a10169eba4473",
-        "tree": "17361f2fa0cca1fb55f43bbc6131e5b5b1e69353"
+        "commit": "82101dd0ff2b23ef79502edee326f149ef744e9c",
+        "tree": "b58fa204ebfadaa75f1ad1d3a437eddf91a47551"
       },
       "securityBackports": [
         {
@@ -84,11 +84,11 @@
           "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained in the 2 December verified release. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. See docs/records/release-2026-12-02.md; reverify this control for each later release."
         }
       ],
-      "targetStatus": "Undeployed upstream-sync release target (#447); require matching release/runtime security verification before treating as installed."
+      "targetStatus": "Undeployed upstream-sync release target (#473); require matching release/runtime security verification before treating as installed."
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",
-      "commit": "c67d5530b9470c1134cc566c474cf9500b21abb6",
+      "commit": "3a69119a0e99179cd7043c7a52fa5657dab03438",
       "localPatch": "deploy/lila/patches/lila-ws-bind-address.patch",
       "securityBackports": [
         {
@@ -249,6 +249,13 @@
     }
   },
   "knownAdvisoryDecisions": [
+    {
+      "ids": [
+        "GHSA-jmvp-64cm-2phq"
+      ],
+      "status": "fixed-in-pinned-source",
+      "evidence": "The pin contains upstream 7354d649da199bf81b569ddf3001fbd613ae4bd6 after the advisory range ending at a4c507bd. RawHtml.scala matches the corrected local and lichess.org asset and file restrictions. Retain this decision only with matching deployed source, RawHtmlTest and class evidence."
+    },
     {
       "ids": [
         "GHSA-f5v5-272f-4q4f"
