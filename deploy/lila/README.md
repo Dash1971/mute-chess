@@ -26,7 +26,7 @@ public deployment is described in [../public](../public/README.md).
   security overrides retain the existing dependency graph and native behavior;
   recheck the resolved/staged JARs and remove overrides once upstream selects
   equivalent patched versions. Ubuntu package updates do not replace bundled JARs.
-- Java 21 JDK, Node 24.22.1, pnpm 12.9.0 and sbt 2.0.11. Use the checked-in
+- Java 21 JDK, Node 24.22.1, pnpm 12.10.0 and sbt 2.0.11. Use the checked-in
   dependency lockfiles and the versions selected by each pinned Scala build
   (lila-ws now selects sbt 2.1.2 and Scala 3.10.1; the existing launcher and Java 21 work).
 - MongoDB Community 8.0.40 and Redis 8.2.11 with the recorded Lua metadata backport are

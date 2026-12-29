@@ -9,8 +9,8 @@
       "commit": "04c1b027cd1e7bd9b38f0c098d0cc099fa07648a",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "82101dd0ff2b23ef79502edee326f149ef744e9c",
-        "tree": "b58fa204ebfadaa75f1ad1d3a437eddf91a47551"
+        "commit": "8e0cef2b3727a402401a760401c882355c5ae60e",
+        "tree": "4dcca6dcee2aa7497c60531aef7bbbadcd0c85a6"
       },
       "securityBackports": [
         {
@@ -84,7 +84,7 @@
           "provenance": "Upstream 089ddcde and follow-up eaaf620, with native quiet-category creation filtering, are retained in the 2 December verified release. Gateway denies diagnostic GET and dedicated POST /diagnostic, but generic forum POST paths are not blanket-denied. See docs/records/release-2026-12-02.md; reverify this control for each later release."
         }
       ],
-      "targetStatus": "Undeployed upstream-sync release target (#473); require matching release/runtime security verification before treating as installed."
+      "targetStatus": "Native build tool target (#476); require matching release/runtime security verification before treating as installed."
     },
     "lila-ws": {
       "repository": "https://github.com/lichess-org/lila-ws",
@@ -231,7 +231,7 @@
     "fast-uri": "3.1.9",
     "minimatch": "11.0.9 (selected by upstream lock; obsolete 11.0.1 override removed)",
     "pip": "26.2.0",
-    "pnpm": "12.9.0",
+    "pnpm": "12.10.0",
     "lock": "native pnpm-lock.yaml and pnpm-workspace.yaml",
     "note": "cheerio/jsdom fetch and CSS/YAML/glob processing are build/test paths. pip is installation tooling. Node embedded Undici is a separate component.",
     "fast-xml-parser": {

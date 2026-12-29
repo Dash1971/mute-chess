@@ -29,8 +29,9 @@ if [[ ! -x "$task_root/tools/mongodb/bin/mongod" ]] || [[ $("$task_root/tools/mo
   mkdir -p "$task_root/tools/mongodb"
   tar -xzf "$task_root/tools/mongodb-8.0.40.tgz" --strip-components=1 -C "$task_root/tools/mongodb"
 fi
-if [[ ! -x "$task_root/tools/pnpm/node_modules/.bin/pnpm" ]]; then
-  npm install --prefix "$task_root/tools/pnpm" --no-audit --no-fund pnpm@12.9.0
+if [[ ! -x "$task_root/tools/pnpm/node_modules/.bin/pnpm" ]] ||
+   [[ $(cd "$task_root/tools/pnpm" && node -p "require('./node_modules/pnpm/package.json').version") != 12.10.0 ]]; then
+  npm install --prefix "$task_root/tools/pnpm" --no-audit --no-fund --save-exact --ignore-scripts pnpm@12.10.0
 fi
 if [[ ! -x "$task_root/tools/mongosh/node_modules/.bin/mongosh" ]]; then
   npm install --prefix "$task_root/tools/mongosh" --no-audit --no-fund mongosh@2.14.0
