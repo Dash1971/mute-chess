@@ -9,7 +9,7 @@
       "commit": "04c1b027cd1e7bd9b38f0c098d0cc099fa07648a",
       "fork": {
         "repository": "https://github.com/Dash1971/lila",
-        "commit": "e49aa385d6a49774f7dd063dded03dad74957a87",
+        "commit": "82101dd0ff2b23ef79502edee326f149ef744e9c",
         "tree": "b58fa204ebfadaa75f1ad1d3a437eddf91a47551"
       },
       "securityBackports": [
@@ -249,6 +249,13 @@
     }
   },
   "knownAdvisoryDecisions": [
+    {
+      "ids": [
+        "GHSA-jmvp-64cm-2phq"
+      ],
+      "status": "fixed-in-pinned-source",
+      "evidence": "The pin contains upstream 7354d649da199bf81b569ddf3001fbd613ae4bd6 after the advisory range ending at a4c507bd. RawHtml.scala matches the corrected local and lichess.org asset and file restrictions. Retain this decision only with matching deployed source, RawHtmlTest and class evidence."
+    },
     {
       "ids": [
         "GHSA-f5v5-272f-4q4f"

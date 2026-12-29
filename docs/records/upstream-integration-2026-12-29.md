@@ -8,3 +8,9 @@
 The native merge preserves both parents. The four conflicts involved Arena time validation, the donation link, accessible time selection and the friends dropdown. Keep the one-minute minimum in the new form APIs. Retain Mute donation visibility and escaped public names with upstream dropdown construction. The copied user action menu and top navigation follow the changed imports and patron helper. The copied home and setup sources are unchanged.
 
 The WebSocket patch retains the upstream watcher flag when reporting connections and still counts managed seats separately for restart cleanup. Existing tests cover presence and reset behavior. The application and WebSocket pins, native tree and reviewed source blobs are recorded in the companion inventory. Release acceptance requires separate staging and runtime evidence.
+
+## Security review
+
+The merged fork includes [the upstream image restriction](https://github.com/lichess-org/lila/commit/7354d649da199bf81b569ddf3001fbd613ae4bd6) after the last affected commit in [the rich-text advisory](https://github.com/lichess-org/lila/security/advisories/GHSA-jmvp-64cm-2phq). Its RawHtml.scala matches that fix. Only asset and file paths matching the restricted image pattern qualify for local image expansion. Verify RawHtmlTest and the packaged class with this release.
+
+The frozen source still selects pnpm 12.9.0. Keep [the build dependency advisory](https://github.com/advisories/GHSA-jg5c-8mvg-5wph) visible until the package manager is updated. The sync does not upgrade it.
