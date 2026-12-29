@@ -1,0 +1,11 @@
+# Dependency advisory review — 2026-12-23 JST
+
+The 2026-12-23 daily report reopened nine previously reviewed dependency notices because PR #471 deployed release `c99e966d4e80a6aa76217f24b1954529058825df` with native commit `f6e2cb48aa303388528dd134200a10169eba4473`. The reviewed classifier still required the preceding release. The application deployment's inventory and security verification match, but dependency decisions need an exact review against the new release.
+
+The active Lila lock retains the reviewed versions of css-what, DOMPurify, minimatch, the Node MongoDB driver and parse5. The active build verification confirms the compiled sanitizer and absence of a parse5 serving path. The new native source changes the premove implementation; it does not add a serving import of the reviewed Node tooling. These nine decisions may be carried forward only with exact release/native/package/advisory gates.
+
+Six newly indexed domutils notices (`GHSA-42h4-gpjh-8xhf`, `GHSA-5pwf-qwq7-cwxj`, `GHSA-67qx-9g9r-35qr`, `GHSA-f3vc-4w2g-4762`, `GHSA-pvqx-4ghw-x6gp`, `GHSA-qx47-vpjg-465w`) match domutils 3.2.2 in the active native lock. Its reverse dependencies are Cheerio, cheerio-select, css-select and htmlparser2. In the active native `ui` and `bin` source, `bin/flair/generate.ts` is the sole first-party importer of Cheerio/htmlparser2/domutils. It is an offline flair generator. No domutils package is installed in the serving release or adapter. Thus the affected lock version is not a public serving path. Reopen if the source, package set or advisory changes. The 4.1.0 fix is not compatible with Cheerio 1.2.0's domutils 3 dependency; do not represent this as patched.
+
+The separate critical pnpm notice `GHSA-jg5c-8mvg-5wph` matches pnpm 12.9.0 as a package-manager dependency. It concerns install-time writes when global virtual store is enabled and an attacker-controlled dependency is resolved. This is a build-host exposure, not a web request path. Keep it open pending an upgrade to pnpm 12.10.0 or later and a verified subsequent build; do not suppress it as a runtime-only finding.
+
+No application code, package versions, service configuration or scheduler is changed by this review. The active security verification and daily-report classifier must be refreshed against the precise release before any reviewed notice is cleared.
