@@ -36,3 +36,8 @@ The host package log shows a subsequent upgrade to 2.7.4-1ubuntu0.6 on
 December 26. The installed package query confirmed that version on December 29
 and `dpkg -V libexpat1` reported no differences. This supersedes the earlier
 target in #457. Runtime verification remains a separate release step.
+
+The host also installed linux-image-generic 7.0.0-56.56 on December 27.
+The running kernel reports 7.0.0-56-generic. The image package, headers for
+userspace, perf and tools-common match 7.0.0-56.56. Package verification
+reported no image differences. The reboot-required flag is absent.
